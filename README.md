@@ -25,6 +25,12 @@ There is nothing to install or build. To see it on your computer, run `python3 -
 Everything here can be read by anyone who opens the website. Do not add practice answers, recording scripts, teacher notes, passwords or customer information.
 `practice/cafe-order.html` has one mistake on purpose. Do not fix it here.
 
+## Hosting on GitHub Pages
+
+The site works under a project address such as `https://<account>.github.io/website-with-ai-course/`. All paths are relative; keep them that way. `.nojekyll` tells GitHub to serve the files as they are.
+To turn it on: Settings, Pages, Deploy from a branch, choose the branch and `/ (root)`. A free account needs a public repository.
+A public repository also shows every earlier version. To open only some lessons, publish from a new repository that holds only those files.
+
 ## Before it goes public
 
 - A native speaker checks the Khmer. It is an AI draft.
