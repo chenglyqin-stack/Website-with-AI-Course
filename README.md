@@ -31,10 +31,11 @@ The site works under a project address such as `https://<account>.github.io/webs
 To turn it on: Settings, Pages, Deploy from a branch, choose the branch and `/ (root)`. A free account needs a public repository.
 A public repository also shows every earlier version. To open only some lessons, publish from a new repository that holds only those files.
 
-## Before it goes public
+## Still to do
 
 - A native speaker checks the Khmer. It is an AI draft.
 - Remove the `robots` line from `index.html` if Google should find the site.
 
 Photos in `famous/`: Amazon Berkeley Objects, credit Amazon.com, CC BY 4.0. Keep the credit on those pages.
+Photos in `slides/`: from Start Bootstrap templates, MIT License. The example screenshots in lesson 8 keep the Amazon credit.
 Coffee photo: Rachel Michetti, CC0. Fonts: Outfit and Kantumruy Pro, SIL Open Font License.
