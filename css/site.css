@@ -124,6 +124,7 @@ mark { background:#FFE3B8; color:inherit; border-radius:.3em; padding:.05em .35e
 .soon .i { grid-row:1/3; width:3rem; height:3rem; color:var(--teal) }
 .soon .k, .soon .en { grid-column:2 }
 .door { display:flex; gap:1.1rem; align-items:center; background:var(--white); border:1px solid var(--line); border-radius:1rem; padding:1rem 1.3rem; color:var(--ink); font-weight:600; font-size:1.1rem; line-height:1.5 }
+button.door { width:100%; text-align:left }
 .door > .i { width:2.2rem; height:2.2rem; color:var(--teal) }
 .door > span:not(.tag) { flex:1 }
 .door > i { font-style:normal; font-size:1.5rem; color:var(--clay) }

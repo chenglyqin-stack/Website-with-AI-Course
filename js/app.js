@@ -150,11 +150,13 @@ function lessonPage(n) {
     <a class="back" href="#lessons">← ${pair("មេរៀនទាំងអស់", "All lessons")}</a>
     <div class="title">${stepTag(l.step)}<h1>${pair(`មេរៀនទី ${n}៖ ${l.title[0]}`, `Lesson ${n}: ${l.title[1]}`)}</h1></div>
     ${l.slides ? `<div class="deck"><iframe src="${l.slides}" title="Lesson ${n} slides" loading="lazy"></iframe></div>
-      <p class="deck-bar"><button type="button" class="main" data-slides="${l.slides}">${icon("full")}${pair("បើកស្លាយពេញអេក្រង់", "Open slides full screen")}</button><span class="hint">${pair("ចុចលើស្លាយ ដើម្បីទៅមុខ", "Click the slide to go on")}</span></p>`
+      <p class="deck-bar"><button type="button" class="main" data-open="${l.slides}">${icon("full")}${pair("បើកស្លាយពេញអេក្រង់", "Open slides full screen")}</button><span class="hint">${pair("ចុចលើស្លាយ ដើម្បីទៅមុខ", "Click the slide to go on")}</span></p>`
     : `<div class="soon">${icon("slides")}${pair("ស្លាយមេរៀននេះ មកដល់ឆាប់ៗ", "The slides for this lesson are coming soon")}</div>`}
     ${l.video ? `<p><a class="main" href="${l.video}">${pair("មើលវីដេអូមេរៀន", "Watch the lesson video")}</a></p>` : ""}
     <h2>${pair("លំហាត់", "Practice")}</h2>
     <a class="door" href="#practice-${n}">${icon("hand")}<span>${both(PRACTICES[n - 1].title)}</span><i>→</i></a>
+    ${l.demo ? `<h2>${pair("មើលឧទាហរណ៍", "See an example")}</h2>
+    <button type="button" class="door" data-open="${l.demo.page}">${icon("eye")}<span>${both(l.demo.title)}</span><i>→</i></button>` : ""}
     <h2>${pair("ពាក្យក្នុងមេរៀន", "Words in this lesson")}</h2>
     <div class="chips">${l.words.map(id => { const w = byId(WORDS, id); return `<a href="#word-${id}"><b>${w.en}</b> ${w.km}</a>`; }).join("")}</div>
     <h2>${pair("និយាយទៅ AI", "Say to the AI")}</h2>
@@ -446,7 +448,7 @@ view.addEventListener("click", e => {
   if (b.dataset.go) { clearInterval(tour); showStep(+b.dataset.go); }
   if (b.dataset.copy) copy(byId(PROMPTS, b.dataset.copy)[b.dataset.lang]);
   if (b.dataset.text) copy(b.dataset.text);
-  if (b.dataset.slides) { showFrame.src = b.dataset.slides; show.showModal(); showFrame.focus(); }
+  if (b.dataset.open) { showFrame.src = b.dataset.open; show.showModal(); showFrame.focus(); }
 });
 addEventListener("hashchange", route);
 addEventListener("resize", () => { $(".live") ? $(".live").refit() : fit(); });

@@ -10,6 +10,7 @@ const STEPS = [
 ];
 
 // slides: the file in slides/, or null while the lesson is not ready.
+// demo: a page to look at, opened over the site.
 // video: a link to the recorded lesson, or null.
 const LESSONS = [
   { n: 1, step: "all", title: ["រូបភាពរួម", "The whole picture"], does: ["មើលគេហទំព័រពិត 1", "Look at 1 real website"],
@@ -27,7 +28,8 @@ const LESSONS = [
   { n: 7, step: "launching", title: ["ដាក់អនឡាញ", "Go online"], does: ["ពិនិត្យលើ 3 អេក្រង់ ហើយមើលគ្រូដាក់អនឡាញ", "Check 3 screens, watch the teacher publish"],
     slides: "slides/lesson-7.html", video: null, words: ["publish", "domain", "cost", "seo-share-picture", "speed", "order-pay", "measure"], prompts: ["secret", "publish", "domain"] },
   { n: 8, step: "all", title: ["ធ្វើដោយខ្លួនឯង", "Build it yourself"], does: ["ធ្វើទាំង 5 ជំហាន សម្រាប់អាជីវកម្មរបស់អ្នក", "Do all 5 steps for your own business"],
-    slides: "slides/lesson-8.html", video: null, words: ["responsive", "check-it", "publish"], prompts: ["start", "ui", "build", "fix", "publish", "grow"] }
+    slides: "slides/lesson-8.html", video: null, words: ["responsive", "check-it", "publish"], prompts: ["start", "ui", "build", "fix", "publish", "grow"],
+    demo: { page: "famous/index.html", title: ["AI រៀនពីគេហទំព័រល្បី", "AI learns from famous websites"] } }
 ];
 
 const PROMPTS = [

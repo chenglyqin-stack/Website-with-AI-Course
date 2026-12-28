@@ -12,6 +12,7 @@ There is nothing to install or build. To see it on your computer, run `python3 -
 | Steps, lessons, sentences, practice, checklist | `js/content.js` |
 | Words | `js/words.js` |
 | Slides | `slides/lesson-1.html` and so on |
+| The two example websites in lesson 8 | `famous/` |
 | Colours and layout | `css/site.css` |
 | Pictures in the word library | `js/visuals.js`, `css/visuals.css` |
 
@@ -29,4 +30,5 @@ Everything here can be read by anyone who opens the website. Do not add practice
 - A native speaker checks the Khmer. It is an AI draft.
 - Remove the `robots` line from `index.html` if Google should find the site.
 
+Photos in `famous/`: Amazon Berkeley Objects, credit Amazon.com, CC BY 4.0. Keep the credit on those pages.
 Coffee photo: Rachel Michetti, CC0. Fonts: Outfit and Kantumruy Pro, SIL Open Font License.

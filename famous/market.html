@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="km" data-l="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ផ្សារ Sala · Sala Market</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/Outfit.ttf);font-weight:100 900}
+@font-face{font-family:Kan;src:url(fonts/KantumruyPro.ttf);font-weight:100 700}
+:root{--main:#1E7A74;--deep:#11514D;--soft:#DCEFEC;--hot:#B4501A;--bg:#F4F1EB;--card:#fff;--ink:#241B17;--mute:#6B5F57;--line:#E3DCD2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Outfit,Kan,sans-serif}
+html[data-l=km] .e,html[data-l=en] .k{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+img{display:block;max-width:100%}.w{max-width:1280px;margin:0 auto;padding:0 24px}
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:5px 12px}
+header{background:var(--card);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:28px;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:700;font-size:25px;color:var(--main);line-height:1.3;white-space:nowrap}
+.search{flex:1;display:flex;border:2px solid var(--main);border-radius:14px;overflow:hidden;max-width:680px;margin:0 auto}
+.search input{flex:1;min-width:0;border:0;padding:9px 16px;outline:0;background:#fff}
+.search button{background:var(--main);color:#fff;font-weight:600;padding:0 26px;min-height:44px}
+.acts{display:flex;gap:8px}.acts button{min-height:44px;padding:0 14px;border-radius:10px;font-weight:500;white-space:nowrap}.acts button:hover{background:var(--soft)}
+.n{display:inline-block;min-width:22px;text-align:center;background:var(--hot);color:#fff;border-radius:11px;font-size:13px;line-height:22px;margin-left:5px;padding:0 5px}.n:empty{display:none}
+.first{display:grid;grid-template-columns:220px minmax(0,1fr) 250px;gap:16px;margin:18px 0}
+.box{background:var(--card);border-radius:16px}
+.cats{padding:10px}.cats button{display:block;width:100%;text-align:left;min-height:44px;padding:6px 14px;border-radius:10px}.cats button:hover{background:var(--soft)}.cats [aria-pressed=true]{background:var(--soft);color:var(--deep);font-weight:600}
+.promo{background:var(--soft);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;min-height:330px;align-items:center}
+.promo div{padding:28px}.promo h1{font-size:34px;line-height:1.4;margin:0 0 8px;color:var(--deep)}.promo p{margin:0 0 18px}.promo img{width:100%;height:100%;object-fit:contain;background:#fff;max-height:400px}
+.btn{background:var(--main);color:#fff;border-radius:12px;font-weight:600;min-height:46px;padding:8px 24px}.btn:hover{background:var(--deep)}.btn.o{background:#fff;color:var(--deep);box-shadow:inset 0 0 0 2px var(--main)}
+.side{padding:18px}.side h2{font-size:18px;margin:0 0 8px}.mini{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;text-align:left;width:100%;padding:8px 0}.mini img{width:64px;height:64px;object-fit:contain;background:#fff}.mini b{display:block;font-weight:500;line-height:1.4;font-size:15px}
+.price{color:var(--hot);font-weight:700}
+.bar{display:flex;align-items:center;gap:12px;margin:26px 0 12px;flex-wrap:wrap}.bar h2{margin:0;font-size:24px;margin-right:auto}.bar select{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:0 12px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.p{background:var(--card);border-radius:14px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:box-shadow .2s}.p:hover{box-shadow:0 0 0 2px var(--main)}
+.p img{width:100%;aspect-ratio:1;object-fit:contain;padding:12px;background:#fff}.p>span{padding:0 14px 14px;display:block}.p b{font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55;min-height:3.1em}.p .price{font-size:22px;display:block;margin-top:4px}.p small{color:var(--mute);font-size:13px}
+.none{background:var(--card);border-radius:14px;padding:40px;text-align:center;grid-column:1/-1}
+dialog{border:0;padding:0;background:var(--card);color:inherit;width:min(900px,100vw);max-height:92dvh;border-radius:20px;overflow:auto}dialog::backdrop{background:#241b17a6}
+.x{position:sticky;top:0;float:right;width:48px;height:48px;font-size:28px;line-height:1;z-index:2;background:#fff;border-radius:50%}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:28px}.det>img{width:100%;aspect-ratio:1;object-fit:contain}.det h2{margin:0;font-size:26px;line-height:1.45}.det .price{font-size:34px}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}.ops button{border:1px solid var(--line);border-radius:10px;min-height:44px;padding:4px 16px}.ops [aria-pressed=true]{border-color:var(--main);background:var(--soft);font-weight:600}
+.q{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px}.q button{width:44px;height:44px;font-size:20px}.q span{min-width:30px;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.cart{padding:28px}.cart h2{margin:0 0 14px}.shop{border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-bottom:12px}.shop>b{display:block;padding:8px 0;color:var(--deep)}.li{display:grid;grid-template-columns:64px 1fr auto auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.li img{width:64px;height:64px;object-fit:contain}.li small{color:var(--mute);display:block}
+.sum{display:flex;justify-content:space-between;font-size:20px;font-weight:600;padding:12px 0}
+label{display:block;font-weight:500;margin-bottom:12px}label input,label textarea{display:block;width:100%;border:1px solid #b9aea2;border-radius:10px;padding:10px 14px;margin-top:4px;background:#fff}
+.err{color:#9b1c14;min-height:1.6em}
+.tabs{display:none}footer{padding:34px 0;color:var(--mute);font-size:14px}footer a{color:var(--deep)}
+@media(max-width:1100px){.first{grid-template-columns:200px minmax(0,1fr)}.side{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.promo h1{font-size:28px}}
+@media(max-width:700px){.w{padding:0 14px}.top{flex-wrap:wrap;gap:10px;padding-top:8px;padding-bottom:10px}.brand{margin-right:auto;font-size:22px}.search{order:3;flex-basis:100%}.search button{padding:0 18px}.acts [data-go]{display:none}
+.first{grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0}.cats{order:2;display:flex;overflow-x:auto;gap:4px;padding:6px}.cats button{width:auto;white-space:nowrap;flex:none}.promo{min-height:0;grid-template-columns:1.2fr 1fr}.promo div{padding:18px 0 18px 18px}.promo h1{font-size:23px}.promo p{font-size:15px;margin-bottom:12px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.p>span{padding:0 11px 12px}.p img{padding:8px}.bar h2{font-size:21px}
+dialog{max-width:100vw;width:100vw;margin:auto 0 0;border-radius:20px 20px 0 0}.det{grid-template-columns:1fr;gap:12px;padding:18px}.det>img{max-height:300px}.cart{padding:18px}.li{grid-template-columns:56px 1fr auto}.li .price{grid-column:2}.li .q{grid-row:1/3;grid-column:3}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:4}.tabs button{min-height:56px;font-weight:500}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="demo"><span class="k">គេហទំព័រគំរូសម្រាប់មេរៀន។ មិនមានការលក់ពិតទេ</span><span class="e">Demo website for a lesson. Nothing is really sold</span></div>
+<header><div class="w top"><a class="brand" href="#top" style="text-decoration:none">ផ្សារ Sala</a>
+<form class="search" role="search"><input id="s" type="search" aria-label="Search"><button><span class="k">ស្វែងរក</span><span class="e">Search</span></button></form>
+<div class="acts"><button data-go="orders"><span class="k">ការកុម្ម៉ង់</span><span class="e">Orders</span></button><button data-go="cart"><span class="k">កន្ត្រក</span><span class="e">Cart</span><i class="n" style="font-style:normal"></i></button><button id="lang">EN</button></div></div></header>
+<main class="w" id="top"><div class="first"><nav class="box cats" id="cats" aria-label="Categories"></nav><section class="box promo" id="promo"></section><aside class="box side" id="side"></aside></div>
+<div class="bar" id="feed"><h2 id="ttl"></h2><select id="sort" aria-label="Sort"></select></div><div class="grid" id="grid" aria-live="polite"></div></main>
+<footer><div class="w" id="foot"></div></footer>
+<nav class="tabs"><button data-go="home"><span class="k">ទំព័រដើម</span><span class="e">Home</span></button><button data-go="cart"><span class="k">កន្ត្រក</span><span class="e">Cart</span><i class="n" style="font-style:normal"></i></button><button data-go="orders"><span class="k">ការកុម្ម៉ង់</span><span class="e">Orders</span></button></nav>
+<dialog id="dlg"></dialog>
+<script src="products.js"></script><script>
+const $=s=>document.querySelector(s),P=window.PRODUCTS,C=window.CATS,L=()=>document.documentElement.dataset.l,t=(k,e)=>L()=='km'?k:e,nm=p=>t(p.km,p.en),
+esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),usd=n=>'$'+n.toFixed(2),by=id=>P.find(p=>p.id==id);
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return mem[k]||[]}},mem={},put=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let cart=get('sala-cart').filter(i=>by(i.id)),orders=get('sala-orders'),cat='all',q='',sort='pick',view=null;
+const dlg=$('#dlg'),show=h=>{dlg.innerHTML='<button class="x" data-close aria-label="Close">×</button>'+h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+function list(){let r=P.filter(p=>(cat=='all'||p.cat==cat)&&(p.km+' '+p.en+' '+p.shop).toLowerCase().includes(q.toLowerCase()));
+ if(sort=='low')r=[...r].sort((a,b)=>a.price-b.price);if(sort=='high')r=[...r].sort((a,b)=>b.price-a.price);return r}
+function draw(){
+ $('#lang').textContent=t('EN','ខ្មែរ');document.documentElement.lang=L();$('#s').placeholder=t('ចង់រកអ្វី?','What are you looking for?');
+ $('#cats').innerHTML=C.map(c=>`<button data-cat="${c.id}" aria-pressed="${c.id==cat}">${t(c.km,c.en)}</button>`).join('');
+ const h=by(window.PROMO);$('#promo').innerHTML=`<div><h1>${t('ហាងច្រើន ក្នុងផ្សារតែមួយ','Many shops, one market')}</h1><p>${t('ទិញពីហាងផ្សេងៗ បង់ម្តងគត់','Buy from different shops, check out once')}</p><button class="btn" data-p="${h.id}">${t('មើលទំនិញនេះ','See this item')}</button></div><img src="${h.img}" alt="${esc(nm(h))}">`;
+ $('#side').innerHTML=`<h2>${t('ក្រោម $20','Under $20')}</h2>`+P.filter(p=>p.price<20).slice(0,3).map(p=>`<button class="mini" data-p="${p.id}"><img src="${p.img}" alt=""><span><b>${esc(nm(p))}</b><span class="price">${usd(p.price)}</span></span></button>`).join('');
+ $('#sort').innerHTML=[['pick',t('ណែនាំ','Recommended')],['low',t('តម្លៃទាបមុន','Lowest price')],['high',t('តម្លៃខ្ពស់មុន','Highest price')]].map(o=>`<option value="${o[0]}"${o[0]==sort?' selected':''}>${o[1]}</option>`).join('');
+ feed();count();$('#foot').innerHTML=window.CREDIT}
+function feed(){const r=list(),c=C.find(c=>c.id==cat);$('#ttl').textContent=q?t('លទ្ធផល៖ ','Results: ')+q:t(c.km,c.en);
+ $('#grid').innerHTML=r.map(p=>`<button class="p" data-p="${p.id}"><img src="${p.img}" alt="${esc(nm(p))}" loading="lazy"><span><b>${esc(nm(p))}</b><span class="price">${usd(p.price)}</span><small>${esc(p.shop)}</small></span></button>`).join('')||`<div class="none"><p>${t('រកមិនឃើញទេ។ សាកពាក្យផ្សេង','Nothing found. Try another word')}</p><button class="btn" data-all>${t('មើលទំនិញទាំងអស់','See all items')}</button></div>`}
+function count(){const n=cart.reduce((a,i)=>a+i.n,0);document.querySelectorAll('.n').forEach(e=>e.textContent=n||'')}
+function det(){const p=by(view.id);show(`<div class="det"><img src="${p.img}" alt="${esc(nm(p))}"><div><small style="color:var(--mute)">${esc(p.shop)}</small><h2>${esc(nm(p))}</h2><div class="price">${usd(p.price)}</div><p>${esc(t(p.dk,p.de))}</p>${p.opts?`<b>${t('ជ្រើសរើស','Choose')}</b><div class="ops">${p.opts.map((o,i)=>`<button data-o="${i}" aria-pressed="${i==view.o}">${esc(t(o[0],o[1]))}</button>`).join('')}</div>`:''}<span class="q"><button data-v="-1" aria-label="Less">−</button><span>${view.n}</span><button data-v="1" aria-label="More">+</button></span><div class="two"><button class="btn o" data-add>${t('ដាក់ក្នុងកន្ត្រក','Add to cart')}</button><button class="btn" data-buy>${t('ទិញឥឡូវ','Buy now')}</button></div></div></div>`)}
+const total=()=>cart.reduce((a,i)=>a+by(i.id).price*i.n,0);
+function showCart(){const s={};cart.forEach((i,x)=>(s[by(i.id).shop]??=[]).push([i,x]));
+ show(`<div class="cart"><h2>${t('កន្ត្រក','Cart')}</h2>`+(cart.length?Object.entries(s).map(([k,v])=>`<div class="shop"><b>${esc(k)}</b>${v.map(([i,x])=>{const p=by(i.id),o=p.opts?.[i.o];return`<div class="li"><img src="${p.img}" alt=""><span>${esc(nm(p))}${o?`<small>${esc(t(o[0],o[1]))}</small>`:''}</span><span class="price">${usd(p.price*i.n)}</span><span class="q"><button data-c="${x},-1" aria-label="Less">−</button><span>${i.n}</span><button data-c="${x},1" aria-label="More">+</button></span></div>`}).join('')}</div>`).join('')+`<div class="sum"><span>${t('សរុប','Total')}</span><span class="price">${usd(total())}</span></div><form id="of" novalidate><label>${t('ឈ្មោះ','Name')}<input name="name" autocomplete="name"></label><label>${t('លេខទូរស័ព្ទ','Phone')}<input name="phone" type="tel" autocomplete="tel"></label><label>${t('អាសយដ្ឋាន','Address')}<textarea name="addr" rows="2"></textarea></label><div class="err" role="alert"></div><button class="btn" style="width:100%">${t('បញ្ជាក់ការកុម្ម៉ង់','Place order')}</button></form>`:`<p>${t('មិនទាន់មានទំនិញទេ','Your cart is empty')}</p><button class="btn" data-close>${t('ទៅមើលទំនិញ','Look at items')}</button>`)+'</div>')}
+function showOrders(ok){show(`<div class="cart"><h2>${ok?t('បានទទួលការកុម្ម៉ង់គំរូ','Demo order received'):t('ការកុម្ម៉ង់របស់ខ្ញុំ','My orders')}</h2>`+(orders.map(o=>`<div class="shop"><b>${esc(o.no)} · ${usd(o.total)}</b>${o.items.map(i=>`<div style="padding:4px 0">${esc(t(i.km,i.en))} × ${i.n}</div>`).join('')}</div>`).join('')||`<p>${t('មិនទាន់មានការកុម្ម៉ង់ទេ','No orders yet')}</p>`)+`<button class="btn" data-close>${t('ទិញបន្ត','Keep shopping')}</button></div>`)}
+function add(){const o=cart.find(i=>i.id==view.id&&i.o==view.o);o?o.n+=view.n:cart.push({...view});put('sala-cart',cart);count()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target==dlg)dlg.close();return}const d=b.dataset;
+ if(b.id=='lang'){document.documentElement.dataset.l=L()=='km'?'en':'km';draw()}
+ else if(d.cat){cat=d.cat;q=$('#s').value='';draw();if(innerWidth>700)$('#feed').scrollIntoView({block:'center'})}
+ else if('all'in d){cat='all';q=$('#s').value='';draw()}
+ else if(d.p){view={id:d.p,o:0,n:1};det()}
+ else if(d.o){view.o=+d.o;det()}
+ else if(d.v){view.n=Math.max(1,view.n+ +d.v);det()}
+ else if('add'in d){add();b.textContent=t('បានដាក់ហើយ ✓','Added ✓')}
+ else if('buy'in d){add();showCart()}
+ else if(d.c){const[x,n]=d.c.split(',').map(Number);cart[x].n+=n;if(cart[x].n<1)cart.splice(x,1);put('sala-cart',cart);count();showCart()}
+ else if('close'in d)dlg.close();
+ else if(d.go=='cart')showCart();else if(d.go=='orders')showOrders();else if(d.go=='home')scrollTo(0,0)});
+$('.search').onsubmit=e=>{e.preventDefault();q=$('#s').value.trim();cat='all';draw();$('#s').value=q;$('#feed').scrollIntoView({block:'center'})};
+$('#s').oninput=()=>{q=$('#s').value.trim();if(q)cat='all';feed()};
+$('#sort').onchange=e=>{sort=e.target.value;feed()};
+dlg.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),err=dlg.querySelector('.err');
+ if(!f.get('name').trim()||!f.get('addr').trim())return err.textContent=t('សូមបំពេញឈ្មោះ និងអាសយដ្ឋាន','Please fill in your name and address');
+ if(f.get('phone').replace(/\D/g,'').length<8)return err.textContent=t('សូមពិនិត្យលេខទូរស័ព្ទ','Please check the phone number');
+ orders.unshift({no:'S-'+(1001+orders.length),total:total(),items:cart.map(i=>({km:by(i.id).km,en:by(i.id).en,n:i.n}))});put('sala-orders',orders);cart=[];put('sala-cart',cart);count();showOrders(1)});
+draw();
+</script></body></html>
