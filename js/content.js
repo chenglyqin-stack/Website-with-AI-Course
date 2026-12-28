@@ -15,19 +15,19 @@ const LESSONS = [
   { n: 1, step: "all", title: ["រូបភាពរួម", "The whole picture"], does: ["មើលគេហទំព័រពិត 1", "Look at 1 real website"],
     slides: "slides/lesson-1.html", video: null, words: ["domain", "hosting-server", "prompt"], prompts: ["start"] },
   { n: 2, step: "planning", title: ["សរសេរផែនការ", "Write the plan"], does: ["សរសេរបញ្ជីអ្វីដែលចង់បាន ហើយឱ្យ AI វិភាគគំរូ", "List what you want, let AI study 1 demo"],
-    slides: null, video: null, words: ["prompt", "cost", "photo"], prompts: ["start", "demo", "cost"] },
+    slides: "slides/lesson-2.html", video: null, words: ["prompt", "cost", "photo"], prompts: ["start", "demo", "cost"] },
   { n: 3, step: "designing", title: ["ប្រព័ន្ធខាងក្នុង", "The core"], does: ["គូរគំនូសប្រព័ន្ធ 1 ជាមួយ AI", "Draw 1 diagram with AI"],
-    slides: null, video: null, words: ["frontend-backend", "database", "hosting-server", "firewall-https", "login-roles", "secret-key", "github", "backup-version"], prompts: ["core"] },
-  { n: 4, step: "designing", title: ["UI និង Responsive", "UI and responsive"], does: ["ឱ្យ AI រៀនពី UI ពិត 1 ដែលអ្នកចូលចិត្ត", "AI learns from 1 real UI you like"],
-    slides: null, video: null, words: ["ui", "header-menu", "hero", "button", "card", "form", "footer", "responsive", "3-screens", "colour", "font", "space", "2-languages"], prompts: ["ui", "responsive"] },
+    slides: "slides/lesson-3.html", video: null, words: ["frontend-backend", "database", "hosting-server", "firewall-https", "login-roles", "secret-key", "github", "backup-version"], prompts: ["core"] },
+  { n: 4, step: "designing", title: ["UI និង Responsive", "UI and responsive"], does: ["ឱ្យ AI រៀនពី UI 1 ដែលអ្នកចូលចិត្ត", "AI learns from 1 UI you like"],
+    slides: "slides/lesson-4.html", video: null, words: ["ui", "header-menu", "hero", "button", "card", "form", "footer", "responsive", "3-screens", "colour", "font", "space", "2-languages"], prompts: ["ui", "responsive"] },
   { n: 5, step: "developing", title: ["AI បង្កើត", "AI builds"], does: ["ឱ្យ AI បង្កើតហាងហាត់ កំណែទី 1", "Let AI build version 1 of a practice shop"],
-    slides: null, video: null, words: ["prompt", "backup-version", "github"], prompts: ["build", "change", "save"] },
-  { n: 6, step: "testing", title: ["សាក កែ និង Backup", "Test, update, back up"], does: ["កែទំព័រហាត់ដែលខូច។ Backup រួចសាកយកមកវិញ", "Fix the broken practice page. Back up, then restore"],
-    slides: null, video: null, words: ["bug", "check-it", "good-or-bad", "backup-version", "github"], prompts: ["fix", "screens", "backup"] },
+    slides: "slides/lesson-5.html", video: null, words: ["prompt", "backup-version", "github"], prompts: ["build", "change", "save"] },
+  { n: 6, step: "testing", title: ["សាក កែ និង Backup", "Test, fix, back up"], does: ["កែទំព័រហាត់ដែលខូច។ Backup រួចសាកយកមកវិញ", "Fix the broken practice page. Back up, then restore"],
+    slides: "slides/lesson-6.html", video: null, words: ["bug", "check-it", "good-or-bad", "backup-version", "github"], prompts: ["fix", "screens", "backup"] },
   { n: 7, step: "launching", title: ["ដាក់អនឡាញ", "Go online"], does: ["ពិនិត្យលើ 3 អេក្រង់ ហើយមើលគ្រូដាក់អនឡាញ", "Check 3 screens, watch the teacher publish"],
-    slides: null, video: null, words: ["publish", "domain", "cost", "seo-share-picture", "speed", "order-pay", "measure"], prompts: ["secret", "publish", "domain"] },
+    slides: "slides/lesson-7.html", video: null, words: ["publish", "domain", "cost", "seo-share-picture", "speed", "order-pay", "measure"], prompts: ["secret", "publish", "domain"] },
   { n: 8, step: "all", title: ["ធ្វើដោយខ្លួនឯង", "Build it yourself"], does: ["ធ្វើទាំង 5 ជំហាន សម្រាប់អាជីវកម្មរបស់អ្នក", "Do all 5 steps for your own business"],
-    slides: null, video: null, words: ["responsive", "check-it", "publish"], prompts: ["start", "ui", "build", "fix", "publish", "grow"] }
+    slides: "slides/lesson-8.html", video: null, words: ["responsive", "check-it", "publish"], prompts: ["start", "ui", "build", "fix", "publish", "grow"] }
 ];
 
 const PROMPTS = [
