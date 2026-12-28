@@ -273,7 +273,7 @@ const PROCESS = [
 
 // Lesson 9: the website inside Telegram. It has the same shape as a part of PROCESS.
 const TELEGRAM = { id: "telegram", title: ["ពីគេហទំព័រ ទៅ Telegram Mini App", "From website to Telegram Mini App"],
-  flow: [["chat", "Bot មានប៊ូតុងបើកហាង", "The bot has an “Open shop” button"], ["phone", "Mini App (Frontend)", "The customer orders"], ["gear", "Apps Script (Backend)", "Checks and counts"], ["database", "Google Sheets (Database)", "Saves the order"], ["person", "ក្រុមបុគ្គលិកទទួលសារ", "The staff group gets a message"]],
+  flow: [["chat", "ប៊ូតុងក្នុង Bot", "Opens the Mini App"], ["phone", "Mini App (Frontend)", "The customer orders"], ["gear", "Apps Script (Backend)", "Checks and counts"], ["database", "Google Sheets (Database)", "Saves the order"], ["person", "ក្រុមបុគ្គលិកទទួលសារ", "The staff group gets a message"]],
   after: { telegram: { wide: "lesson-9-wide", tall: "lesson-9-tall", text: ["គំរូ៖ Bot និង Mini App របស់ហាងតែ", "A sample: the bot and Mini App of a tea shop"] } },
   mistake: [["ដាក់ Bot Token ក្នុងទំព័រ ឬ GitHub", "Putting the bot token in the page or on GitHub"], ["ដាក់វាតែក្នុង Script properties។ លេចធ្លាយ? ប្តូរថ្មីនៅ @BotFather", "Keep it only in Script properties. Leaked? Make a new one in @BotFather"]],
   steps: [
