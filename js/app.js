@@ -28,7 +28,10 @@ const stepTag = id => {
   const s = byId(STEPS, id);
   return s ? `<span class="tag ${s.id}">${s.name}</span>` : `<span class="tag all">5 ជំហាន · All 5 steps</span>`;
 };
-const blanks = text => text.replace(/\[(.+?)\]/g, "<mark>$1</mark>");
+// [to fill in] is for the AI to write, so it keeps its brackets.
+const blanks = text => text.replace(/\[(?!ត្រូវបំពេញ|to fill in)(.+?)\]/g, "<mark>$1</mark>");
+const sayLines = ([km, en]) => `<div class="line"><p lang="km">${blanks(km)}</p><button type="button" data-text="${escape(km)}">${icon("copy")}ចម្លង</button></div>
+    <div class="line"><p lang="en">${blanks(en)}</p><button type="button" data-text="${escape(en)}">${icon("copy")}Copy</button></div>`;
 
 function promptCard(id, level = "h3") {
   const p = byId(PROMPTS, id);
@@ -192,8 +195,7 @@ function wordsPage(id) {
       <div class="vis">${picture(w.vis)}</div>
       <p class="about">${both(w.about)}</p>
       <div class="say"><small>និយាយទៅ AI · Say to the AI</small>
-        <div class="line"><p lang="km">${w.say[0]}</p><button type="button" data-text="${escape(w.say[0])}">${icon("copy")}ចម្លង</button></div>
-        <div class="line"><p lang="en">${w.say[1]}</p><button type="button" data-text="${escape(w.say[1])}">${icon("copy")}Copy</button></div>
+        ${sayLines(w.say)}
       </div>
       <nav class="pager" aria-label="Words">
         ${before ? `<a href="#word-${before.id}">← ${before.en}</a>` : "<span></span>"}
@@ -264,14 +266,16 @@ function practiceList() {
 
 function todoList(p) {
   return `<ol class="todo">${p.ask.map(a => `<li>${a.step ? stepTag(a.step) : ""}<p>${both(a.do)}</p>
-    ${a.link ? `<a class="main" href="#${a.link}">${a.link === "check" ? pair("បើកបញ្ជីពិនិត្យ", "Open the checklist") : pair("បើក 8 សំណួរ", "Open the 8 questions")}</a>` : ""}
+    ${a.link ? `<a class="main" href="#${a.link}">${a.link === "check" ? pair("បើកបញ្ជីពិនិត្យ", "Open the checklist") : both(PRACTICES[+a.link.split("-")[1] - 1].title)}</a>` : ""}
     ${a.copyPage ? `<button type="button" class="main" id="copy-page">${icon("copy")}${pair("ចម្លងកូដ", "Copy the code")}</button>` : ""}
     ${a.prompt ? promptCard(a.prompt) : ""}</li>`).join("")}</ol>`;
 }
 
 const practiceBody = {
-  tap: p => `<div class="ask" id="ask" aria-live="polite"></div>
-    <div class="vis tap" id="board">${p.on === "cafe" ? `<div class="fr pc" data-w="1000"><div class="fi">${cafe()}</div></div>` : systemMap([], true)}</div>`,
+  tap: p => `<div class="game"><div class="ask" id="ask" aria-live="polite"></div>
+    <div class="vis tap" id="board">${p.on === "cafe" ? `<div class="fr pc" data-w="1000"><div class="fi">${cafe()}</div></div>` : systemMap([], true)}</div></div>
+    ${p.tables ? `<h2>${both(p.tables.title)}</h2>
+    <div class="game"><div class="ask" id="table-ask" aria-live="polite"></div><div class="vis" id="table-board">${databaseDiagram(true)}</div></div>` : ""}`,
   plan: p => {
     const saved = memory.get("plan");
     return `<p class="lead">${pair("សរសេរខ្លីៗបាន។ ចម្លើយរក្សាទុកតែក្នុងឧបករណ៍នេះ។", "Short answers are fine. They are saved only on this device.")}</p>
@@ -318,6 +322,31 @@ function startTap(p) {
       const name = p.on === "cafe" ? { header: "Header", hero: "Hero", button: "Button", card: "Card", form: "Form", footer: "Footer" }[part.dataset.part] : $("b", part).textContent;
       toast(pair(`នេះជា ${name}។ សាកម្តងទៀត`, `That is ${name}. Try again`));
     }
+  };
+  show();
+  if (p.tables) startTables(p.tables.ask);
+}
+
+// Sort the pieces into tables: the line appears in its table once the student taps the right one.
+function startTables(list) {
+  const ask = $("#table-ask"), board = $("#table-board");
+  let at = 0;
+  const show = () => {
+    const now = list[at];
+    ask.innerHTML = now ? `<b class="num">${at + 1}/${list.length}</b><p>${both(now.q)}</p>`
+      : `${icon("check")}<p>${pair("ចប់ហើយ! នេះជា Database Diagram", "Done! This is a database diagram")}</p>${again}`;
+    if (!now) $("button", ask).onclick = () => { at = 0; list.forEach(x => { $(`[data-row="${x.row}"]`, board).hidden = true; }); mark(); show(); };
+  };
+  const mark = row => $$(".new", board).concat(row ?? []).forEach(x => x.classList.toggle("new", x === row));
+  board.onclick = e => {
+    const table = e.target.closest("[data-table]"), now = list[at];
+    if (!table || !now) return;
+    if (table.dataset.table !== now.table) return toast(pair("មិនមែនតារាងនេះទេ។ សាកម្តងទៀត", "Not this table. Try again"));
+    const row = $(`[data-row="${now.row}"]`, board);
+    row.hidden = false;
+    mark(row);
+    at++;
+    show();
   };
   show();
 }
@@ -393,16 +422,17 @@ const promptsPage = () => `<section class="page"><h1>${pair("និយាយទ�
 
 function checkPage() {
   const ticks = memory.get("check");
-  return `<section class="page"><h1>${pair("ពិនិត្យមុនដាក់អនឡាញ", "Check before you go online")}</h1>
+  return `<section class="page"><h1>${pair("សាក 6 យ៉ាង មុនដាក់អនឡាញ", "6 tests before you go online")}</h1>
+    <p class="lead">${pair("កែរួច ត្រូវសាកម្តងទៀត។", "Test again after every fix.")}</p>
     <div class="score"><div><i></i></div><p aria-live="polite"></p><button type="button" id="clear">${pair("ចាប់ផ្តើមថ្មី", "Start again")}</button></div>
-    <form class="checks">${CHECKS.map(g => `<fieldset><legend>${both(g.title)}</legend>${g.items.map(i => `<label><input type="checkbox" id="t-${i.id}" ${ticks[i.id] ? "checked" : ""}><span>${both(i.text)}</span></label>`).join("")}</fieldset>`).join("")}</form></section>`;
+    <form class="checks">${CHECKS.map(g => `<fieldset><legend>${g.test ? `<b class="num">${g.test}</b>` : ""}<span>${both(g.title)}</span></legend>${g.items.map(i => `<label><input type="checkbox" id="t-${i.id}" ${g.after ? "data-after" : ""} ${ticks[i.id] ? "checked" : ""}><span>${both(i.text)}</span></label>`).join("")}${g.say ? `<div class="say"><small>មិនជាប់? និយាយទៅ AI · Failed? Say to the AI</small>${sayLines(g.say)}</div>` : ""}</fieldset>`).join("")}</form></section>`;
 }
 function startCheck() {
-  const boxes = $$(".checks input");
+  const boxes = $$(".checks input"), before = boxes.filter(b => !("after" in b.dataset));
   const update = () => {
-    const done = boxes.filter(b => b.checked).length;
-    $(".score i").style.width = done / boxes.length * 100 + "%";
-    $(".score p").innerHTML = done === boxes.length ? pair("រួចរាល់ អាចដាក់អនឡាញបាន", "Ready to go online") : pair(`${done} ក្នុង ${boxes.length}`, `${done} of ${boxes.length} done`);
+    const done = before.filter(b => b.checked).length;
+    $(".score i").style.width = done / before.length * 100 + "%";
+    $(".score p").innerHTML = done === before.length ? pair("រួចរាល់ អាចដាក់អនឡាញបាន", "Ready to go online") : pair(`${done} ក្នុង ${before.length}`, `${done} of ${before.length} done`);
     memory.set("check", Object.fromEntries(boxes.filter(b => b.checked).map(b => [b.id.slice(2), true])));
   };
   $(".checks").onchange = update;

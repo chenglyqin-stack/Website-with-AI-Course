@@ -1,6 +1,6 @@
 // The word library. One entry per word: name, meaning, what to say to the AI, and the picture.
 // Text pairs are [Khmer, English]. In "vis", {{t:Khmer|English}} is a text pair, {{i:name}} an icon,
-// {{cafe:part}} the sample cafe page with one part marked, {{sys:part}} the system map (see visuals.js).
+// {{cafe:part}} the sample cafe page with one part marked, {{sys:part}} the system map, {{db}} the database diagram (see visuals.js).
 const WORD_GROUPS = [
   { id: "ai", km: "ធ្វើការជាមួយ AI", en: "Working with AI" },
   { id: "parts", km: "ផ្នែកនៃទំព័រ", en: "Parts of a page" },
@@ -126,6 +126,12 @@ const WORDS = [
     vis: `<div class="lang"><button>ខ្មែរ | EN</button><h4 data-k="កាហ្វេឆុងថ្មីៗ រាល់ព្រឹក" data-e="Fresh coffee every morning">កាហ្វេឆុងថ្មីៗ រាល់ព្រឹក</h4><p data-k="កុម្ម៉ង់មុន មកដល់យកបានភ្លាម។" data-e="Order first. Pick up when you arrive.">កុម្ម៉ង់មុន មកដល់យកបានភ្លាម។</p><span data-k="កុម្ម៉ង់ឥឡូវ" data-e="Order now">កុម្ម៉ង់ឥឡូវ</span></div>`
   },
   {
+    id: "design-diagram", group: "behind", en: "Design Diagram", km: "គំនូសប្រព័ន្ធ",
+    about: ["រូបដែលបង្ហាញផ្នែកទាំងអស់នៃគេហទំព័រ ហើយភ្ជាប់គ្នាយ៉ាងណា។ គូរវាមុនបង្កើត។", "A picture of all the parts of your website and how they connect. Draw it before you build."],
+    say: ["គូរ Design Diagram។ អ្វីត្រូវការឥឡូវ អ្វីមិនទាន់?", "Draw the design diagram. What is needed now, what is not yet?"],
+    vis: `{{sys:domain,frontend,hosting,github}}<p class="src">{{t:ពណ៌ទឹកក្រូច៖ ត្រូវការឥឡូវ សម្រាប់ទំព័រសាមញ្ញ|Orange: needed now, for a simple page}}</p>`
+  },
+  {
     id: "domain", group: "behind", en: "Domain", km: "អាសយដ្ឋាន",
     about: ["ឈ្មោះដែលភ្ញៀវវាយ ដូចជា myshop.com។ អ្នកជួលវាប្រចាំឆ្នាំ។ ត្រូវចុះឈ្មោះក្នុងនាមអ្នក។", "The name people type, like myshop.com. You rent it every year. Register it in your own name."],
     say: ["ខ្ញុំទិញ domain រួចហើយ។ ប្រាប់ខ្ញុំម្តងមួយជំហាន ដើម្បីភ្ជាប់វា។", "I bought a domain. Tell me one step at a time how to connect it."],
@@ -148,6 +154,30 @@ const WORDS = [
     about: ["ចងចាំផលិតផល ការកុម្ម៉ង់ និងស្តុក។ បិទម៉ាស៊ីនហើយបើកវិញ ទិន្នន័យនៅដដែល។", "Remembers products, orders and stock. Turn it off and on again, and the data is still there."],
     say: ["គេហទំព័រនេះចាំអ្វីខ្លះ? តើត្រូវការ database ឬទេ?", "What does this website remember? Does it need a database?"],
     vis: `{{sys:database}}`
+  },
+  {
+    id: "database-diagram", group: "behind", en: "Database Diagram", km: "គំនូសតារាងទិន្នន័យ",
+    about: ["រូបដែលបង្ហាញតារាងទាំងអស់របស់ហាង ហើយភ្ជាប់គ្នាយ៉ាងណា។ ជួរពណ៌ទឹកក្រូច គឺជាការភ្ជាប់។", "A picture of all the tables in your shop and how they link. The orange lines are the links."],
+    say: ["គូរ Database Diagram សម្រាប់ហាងខ្ញុំ។ បង្ហាញថា តារាងនីមួយៗកត់អ្វី ហើយភ្ជាប់គ្នាយ៉ាងណា។", "Draw a database diagram for my shop. Show what each table keeps and how they link."],
+    vis: `{{db}}`
+  },
+  {
+    id: "table", group: "behind", en: "Table", km: "តារាង",
+    about: ["តារាង 1 កត់រឿង 1 ប្រភេទ ដូចជាផលិតផល។ ជួរដេក 1 គឺផលិតផល 1។", "One table keeps one kind of thing, like products. One row is one product."],
+    say: ["បង្ហាញតារាងផលិតផល ជាមួយឧទាហរណ៍ 3 ជួរ។", "Show me the products table with 3 example rows."],
+    vis: `<table class="rt all"><tr><th>{{t:ភេសជ្ជៈ|Drink}}</th><th>{{t:តម្លៃ|Price}}</th><th>{{t:ស្តុក|Stock}}</th></tr><tr><td>{{t:ឡាតេ|Latte}}</td><td>$2.25</td><td>20</td></tr><tr><td>{{t:អេសប្រេសសូ|Espresso}}</td><td>$1.50</td><td>35</td></tr><tr><td>{{t:អាមេរិកាណូ|Americano}}</td><td>$1.75</td><td>12</td></tr></table>`
+  },
+  {
+    id: "field", group: "behind", en: "Field", km: "ចំណុចកត់ត្រា",
+    about: ["ចំណុចមួយដែលតារាងកត់ ដូចជាស្តុក ឬតម្លៃ។ វាជាជួរឈរ 1។", "One thing the table writes down, like stock or price. It is one column."],
+    say: ["បន្ថែមចំណុច [ថ្ងៃផុតកំណត់] ក្នុងតារាងផលិតផល។", "Add the field [expiry date] to the products table."],
+    vis: `<table class="rt all"><tr><th>{{t:ភេសជ្ជៈ|Drink}}</th><th>{{t:តម្លៃ|Price}}</th><th class="f">{{t:ស្តុក|Stock}}</th></tr><tr><td>{{t:ឡាតេ|Latte}}</td><td>$2.25</td><td class="f">20</td></tr><tr><td>{{t:អេសប្រេសសូ|Espresso}}</td><td>$1.50</td><td class="f">35</td></tr><tr><td>{{t:អាមេរិកាណូ|Americano}}</td><td>$1.75</td><td class="f">12</td></tr></table>`
+  },
+  {
+    id: "link", group: "behind", en: "Link (relationship)", km: "ការភ្ជាប់",
+    about: ["ការកុម្ម៉ង់ចង្អុលទៅភ្ញៀវ។ ដូច្នេះមិនបាច់សរសេរឈ្មោះ និងលេខម្តងទៀតទេ។", "The order points to the customer, so you never write the name and phone again."],
+    say: ["ភ្ជាប់ការកុម្ម៉ង់ទៅភ្ញៀវ ដើម្បីឱ្យខ្ញុំឃើញថា ភ្ញៀវម្នាក់កុម្ម៉ង់អ្វីខ្លះ។", "Link orders to customers, so I can see everything one customer ordered."],
+    vis: `<div class="lk"><div class="tb"><b>{{t:ការកុម្ម៉ង់|Order}}</b><span class="fd">#125 · $4.50</span><span class="to">{{t:→ Dara|Customer}}</span></div><i>→</i><div class="tb"><b>{{t:ភ្ញៀវ|Customer}}</b><span class="fd">Dara</span><span class="fd">012 345 678</span></div></div>`
   },
   {
     id: "login-roles", group: "behind", en: "Login + Roles", km: "ចូលគណនី និងសិទ្ធិ",
@@ -192,7 +222,7 @@ const WORDS = [
     vis: `<div class="find"><div class="gg">{{i:search}}<div><u>Kafe Sample · កាហ្វេនៅភ្នំពេញ</u><small>កាហ្វេឆុងថ្មីៗ។ កុម្ម៉ង់មុន មកដល់យកបានភ្លាម។</small></div></div><div class="tg"><img src="img/coffee.jpg" alt=""><b>Kafe Sample</b><small>កុម្ម៉ង់កាហ្វេមុន</small></div><div class="gg">{{i:pin}}<div><u>Google Maps</u><small>{{t:ដាក់តំណគេហទំព័រក្នុងទំព័រហាង|Add your website link to the shop’s page}}</small></div></div></div>`
   },
   {
-    id: "speed", group: "online", en: "Speed", km: "ល្បឿន",
+    id: "speed", group: "online", en: "Speed / lag", km: "ល្បឿន និងការគាំង",
     about: ["ទំព័រយឺត ភ្ញៀវចេញ។ មូលហេតុញឹកញាប់គឺរូបថតធំពេក។ គោលដៅ៖ ឃើញមាតិកាធំក្នុង 2.5 វិនាទី។", "A slow page loses people. The usual cause is photos that are too big. Goal: the main content shows within 2.5 seconds."],
     say: ["បង្រួមរូបទាំងអស់ឱ្យតូចជាង 300 KB ដោយមិនបាត់ភាពច្បាស់។", "Make every photo smaller than 300 KB and keep it sharp."],
     vis: `<div class="spd"><div class="bad"><b>5 MB</b><div class="ld"><s style="width:100%"></s></div>{{t:រូបពីកាមេរ៉ាផ្ទាល់|Photo straight from the camera}}</div><div class="good"><b>0.2 MB</b><div class="ld"><s style="width:8%"></s></div>{{t:រូបបង្រួមសម្រាប់គេហទំព័រ|Photo made smaller for the web}}</div></div>`

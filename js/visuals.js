@@ -22,6 +22,8 @@ const ICONS = {
   slides: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10.5 7.5v5l4-2.5z"/>',
   hand: '<path d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5l5 1.2c1.300.3 2 1.400 1.800 2.700L18.300 20H10.500L6 14.500c-.8-1 .5-2.300 1.500-1.600z"/>',
   full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  code: '<path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13.500 4l-3 16"/>',
+  disk: '<path d="M4 3h13l4 4v14H3V4a1 1 0 0 1 1-1zM7 3v6h9V3M7 21v-7h10v7"/>',
   close: '<path d="M5 5l14 14M19 5L5 19"/>'
 };
 
@@ -46,7 +48,7 @@ function cafe(mark) {
   </div>`;
 }
 
-// The system map: customer, domain, firewall, then the hosting with its three parts.
+// The system map: customer, domain, firewall, the hosting with its three parts, then the two saved copies.
 function systemMap(marks = [], tappable = false) {
   const tag = tappable ? "button" : "div";
   const node = (id, pic, name, sub) => `<${tag} class="nd ${marks.includes(id) ? "on" : ""}" data-part="${id}">${icon(pic)}<b>${name}</b><small>${sub}</small></${tag}>`;
@@ -57,7 +59,31 @@ function systemMap(marks = [], tappable = false) {
       <${tag} class="hl" data-part="hosting">${icon("server")}<b>Hosting + Server</b><small>កន្លែងជួល និងម៉ាស៊ីន</small></${tag}>
       <div class="top3">${node("frontend", "eye", "Frontend", "បញ្ជរ")}<i>⇄</i>${node("backend", "gear", "Backend", "ផ្ទះបាយ")}<i>⇄</i>${node("database", "database", "Database", "សៀវភៅ")}</div>
     </div>
+    <div class="two"><i>↓</i><i>↓</i>${node("github", "code", "GitHub", "រក្សាទុកកូដ")}${node("backup", "disk", "Backup", "ចម្លងទិន្នន័យ")}</div>
   </div>`;
+}
+
+// The database of the sample cafe. A row with "to" is a link to another table.
+// "given" rows are already filled in when the student sorts the rest in practice 3.
+const TABLES = [
+  { id: "customers", name: ["ភ្ញៀវ", "Customers"], rows: [
+    { id: "customer-name", text: ["ឈ្មោះ", "Name"], given: true }, { id: "phone", text: ["លេខទូរស័ព្ទ", "Phone"] }] },
+  { id: "orders", name: ["ការកុម្ម៉ង់", "Orders"], rows: [
+    { id: "time", text: ["ម៉ោង", "Time"], given: true }, { id: "total", text: ["តម្លៃសរុប", "Total"] }, { id: "status", text: ["ស្ថានភាព", "Status"] },
+    { id: "order-customer", to: ["ភ្ញៀវ", "Customers"] }, { id: "order-staff", to: ["បុគ្គលិក", "Staff"] }] },
+  { id: "staff", name: ["បុគ្គលិក", "Staff"], rows: [
+    { id: "staff-name", text: ["ឈ្មោះ", "Name"], given: true }, { id: "role", text: ["តួនាទី", "Role"] }] },
+  { id: "items", name: ["មុខក្នុងការកុម្ម៉ង់", "Order items"], rows: [
+    { id: "sale-price", text: ["តម្លៃថ្ងៃលក់", "Price that day"], given: true }, { id: "quantity", text: ["ចំនួន", "Quantity"] },
+    { id: "item-order", to: ["ការកុម្ម៉ង់", "Orders"] }, { id: "item-product", to: ["ផលិតផល", "Products"] }] },
+  { id: "products", name: ["ផលិតផល និងស្តុក", "Products and stock"], rows: [
+    { id: "drink", text: ["ឈ្មោះភេសជ្ជៈ", "Drink name"], given: true }, { id: "price", text: ["តម្លៃ", "Price"], given: true }, { id: "stock", text: ["ស្តុក", "Stock"] }] }
+];
+// game: tables can be tapped and start with only their given rows.
+function databaseDiagram(game = false) {
+  const tag = game ? "button" : "div";
+  return `<div class="db">${TABLES.map(t => `<${tag} class="tb" data-table="${t.id}"><b>${pair(...t.name)}</b>${t.rows.map(r =>
+    `<span class="${r.to ? "to" : "fd"}" data-row="${r.id}" ${game && !r.given ? "hidden" : ""}>${r.to ? pair("→ " + r.to[0], r.to[1]) : pair(...r.text)}</span>`).join("")}</${tag}>`).join("")}</div>`;
 }
 
 // Turns the {{...}} marks used in words.js into real HTML.
@@ -65,4 +91,5 @@ const picture = vis => vis
   .replace(/{{t:(.*?)\|(.*?)}}/g, (_, km, en) => pair(km, en))
   .replace(/{{i:(\w+)}}/g, (_, name) => icon(name))
   .replace(/{{cafe(?::(\w+))?}}/g, (_, part) => cafe(part))
+  .replace(/{{db}}/g, () => databaseDiagram())
   .replace(/{{sys:([\w,]+)}}/g, (_, parts) => systemMap(parts.split(",")));
