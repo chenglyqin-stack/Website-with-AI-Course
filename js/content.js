@@ -35,11 +35,11 @@ const LESSONS = [
 
 const PROMPTS = [
   { id: "start", step: "planning", title: ["ចាប់ផ្តើម", "Start"],
-    km: "{ហាងខ្ញុំឈ្មោះ [name:]។ }ខ្ញុំលក់ [sell:អ្វី] នៅ [place:កន្លែង]។ ភ្ញៀវរបស់ខ្ញុំមានបញ្ហា [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យពួកគេ [action:ធ្វើអ្វី] លើគេហទំព័រ។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើគេហទំព័រ។",
-    en: "{My shop is called [name:]. }I sell [sell:what] in [place:place]. My customers have this problem: [problem:problem]. I want them to [action:do what] on the website. Ask me one question at a time, then write a 1-page plan. Do not build the website yet." },
+    km: "ខ្ញុំមាន [អាជីវកម្ម ក្រុម ឬគំនិត] អំពី [sell:អ្វី] នៅ [place:កន្លែង]។ {ឈ្មោះ [name:]។ }ភ្ញៀវ ឬអ្នកប្រើ មានបញ្ហា [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យពួកគេ [action:ធ្វើអ្វី] លើគេហទំព័រ។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើគេហទំព័រ។",
+    en: "I have [a business, a team or an idea] about [sell:what] in [place:place]. {Its name is [name:]. }My customers or users have this problem: [problem:problem]. I want them to [action:do what] on the website. Ask me one question at a time, then write a 1-page plan. Do not build the website yet." },
   { id: "start-landing", step: "planning", kind: true, title: ["ចាប់ផ្តើម Landing page", "Start a landing page"],
-    km: "ខ្ញុំចង់ធ្វើ Landing page 1 ទំព័រ។ {ហាងខ្ញុំឈ្មោះ [name:]។ }ខ្ញុំលក់ [sell:អ្វី] នៅ [place:កន្លែង]។ ភ្ញៀវរបស់ខ្ញុំមានបញ្ហា [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យពួកគេ [action:ធ្វើអ្វី] លើគេហទំព័រ។ ត្រូវមាន៖ រូបថត មុខទំនិញ តម្លៃ ប៊ូតុង Telegram ទីតាំង និងម៉ោងបើក។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើគេហទំព័រ។",
-    en: "I want a one-page landing page. {My shop is called [name:]. }I sell [sell:what] in [place:place]. My customers have this problem: [problem:problem]. I want them to [action:do what] on the website. It needs: photos, products, prices, a Telegram button, the map and opening hours. Ask me one question at a time, then write a 1-page plan. Do not build the website yet." },
+    km: "ខ្ញុំចង់ធ្វើ Landing page 1 ទំព័រ។ ខ្ញុំមាន [អាជីវកម្ម ក្រុម ឬគំនិត] អំពី [sell:អ្វី] នៅ [place:កន្លែង]។ {ឈ្មោះ [name:]។ }ភ្ញៀវ ឬអ្នកប្រើ មានបញ្ហា [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យពួកគេ [action:ធ្វើអ្វី] លើគេហទំព័រ។ ត្រូវមាន៖ រូបថត មុខទំនិញ តម្លៃ ប៊ូតុង Telegram ទីតាំង និងម៉ោងបើក។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើគេហទំព័រ។",
+    en: "I want a one-page landing page. I have [a business, a team or an idea] about [sell:what] in [place:place]. {Its name is [name:]. }My customers or users have this problem: [problem:problem]. I want them to [action:do what] on the website. It needs: photos, products, prices, a Telegram button, the map and opening hours. Ask me one question at a time, then write a 1-page plan. Do not build the website yet." },
   { id: "start-shop", step: "planning", kind: true, title: ["ចាប់ផ្តើមហាងអនឡាញ", "Start an online shop"],
     km: "ខ្ញុំចង់ធ្វើហាងអនឡាញ ដែលមាន Frontend, Backend និង Database។ {ហាងខ្ញុំឈ្មោះ [name:]។ }ខ្ញុំលក់ [sell:អ្វី] នៅ [place:កន្លែង]។ ភ្ញៀវរបស់ខ្ញុំមានបញ្ហា [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យពួកគេ [action:ធ្វើអ្វី] លើគេហទំព័រ។ ត្រូវមាន៖ មុខទំនិញ កន្ត្រក ការកុម្ម៉ង់ ស្ថានភាព ស្តុក និងគណនីម្ចាស់ បុគ្គលិក។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើគេហទំព័រ។",
     en: "I want an online shop with a frontend, backend and database. {My shop is called [name:]. }I sell [sell:what] in [place:place]. My customers have this problem: [problem:problem]. I want them to [action:do what] on the website. It needs: products, a cart, orders, order status, stock, and owner and staff accounts. Ask me one question at a time, then write a 1-page plan. Do not build the website yet." },
@@ -53,8 +53,8 @@ const PROMPTS = [
     km: "ប្រាប់ថ្លៃចំណាយទាំងអស់ក្នុងមួយខែ និងមួយឆ្នាំ មុនធ្វើ។",
     en: "Tell me all the costs per month and per year before you build." },
   { id: "core", step: "designing", title: ["គូរ Design Diagram", "Draw the design diagram"],
-    km: "អានផែនការរបស់ខ្ញុំ។ គូរ Design Diagram 1 ដែលបង្ហាញថា Frontend, Backend, Database, GitHub, Hosting, Security និង Backup ភ្ជាប់គ្នាយ៉ាងណា។ សម្គាល់ថា អ្វីត្រូវការឥឡូវ អ្វីមិនទាន់ត្រូវការ ហើយហេតុអ្វី។ ប្រើពាក្យងាយៗ។ កុំទាន់ធ្វើគេហទំព័រ។",
-    en: "Read my plan. Draw 1 design diagram that shows how Frontend, Backend, Database, GitHub, Hosting, Security and Backup connect. Mark what I need now, what I do not need yet, and why. Use easy words. Do not build the website yet." },
+    km: "អានផែនការរបស់ខ្ញុំ។ គូរ Design Diagram 1 ដែលបង្ហាញថា Frontend, Backend, Database, GitHub, Hosting, Security និង Backup ភ្ជាប់គ្នាយ៉ាងណា។ សម្គាល់ថា អ្វីត្រូវការឥឡូវ អ្វីមិនទាន់ត្រូវការ ហើយហេតុអ្វី។ ខ្ញុំមិនមែនជាអ្នក IT ទេ។ សូមប្រើពាក្យងាយៗ។ កុំទាន់ធ្វើគេហទំព័រ។",
+    en: "Read my plan. Draw 1 design diagram that shows how Frontend, Backend, Database, GitHub, Hosting, Security and Backup connect. Mark what I need now, what I do not need yet, and why. I am not an IT person. Use easy words. Do not build the website yet." },
   { id: "database", step: "designing", title: ["គូរ Database Diagram", "Draw the database diagram"],
     km: "អានផែនការរបស់ខ្ញុំ។ គូរ Database Diagram 1 សម្រាប់ហាងខ្ញុំ៖ ផលិតផល ស្តុក ការកុម្ម៉ង់ ភ្ញៀវ និងបុគ្គលិក។ បង្ហាញថា តារាងនីមួយៗកត់អ្វី ហើយភ្ជាប់គ្នាយ៉ាងណា។ ដាក់ឧទាហរណ៍ 1 ជួរ ក្នុងតារាងនីមួយៗ។ ប្រាប់ថា តារាងណាត្រូវការឥឡូវ។ កុំទាន់ធ្វើគេហទំព័រ។",
     en: "Read my plan. Draw 1 database diagram for my shop: products, stock, orders, customers and staff. Show what each table keeps and how they link. Add 1 example row to each table. Tell me which tables I need now. Do not build the website yet." },
@@ -149,7 +149,7 @@ const SOURCES = { checked: ["ពិនិត្យនៅថ្ងៃទី 28 �
 // What the student can write about their own shop. It stays on their device and fills [id:...] in the prompts.
 const SHOP = [
   { id: "name", ask: ["ឈ្មោះហាង ឬគម្រោង", "Shop or project name"], hint: "Kafe Sample" },
-  { id: "sell", ask: ["លក់អ្វី?", "What do you sell?"], hint: "កាហ្វេ · coffee" },
+  { id: "sell", ask: ["លក់ ឬធ្វើអ្វី?", "What do you sell or do?"], hint: "កាហ្វេ · coffee" },
   { id: "place", ask: ["នៅឯណា?", "Where?"], hint: "ភ្នំពេញ · Phnom Penh" },
   { id: "problem", ask: ["មានបញ្ហាអ្វី?", "What is the problem?"], hint: "រង់ចាំយូរ · a long wait" },
   { id: "action", ask: ["ចង់ឱ្យគេហទំព័រជួយធ្វើអ្វី?", "What should the website help people do?"], hint: "កុម្ម៉ង់មុន · order first" }
