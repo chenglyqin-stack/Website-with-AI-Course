@@ -24,6 +24,16 @@ const ICONS = {
   full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   code: '<path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13.500 4l-3 16"/>',
   disk: '<path d="M4 3h13l4 4v14H3V4a1 1 0 0 1 1-1zM7 3v6h9V3M7 21v-7h10v7"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  route: '<circle cx="5" cy="19" r="2.500"/><circle cx="19" cy="5" r="2.500"/><path d="M7.500 19H16a3.500 3.500 0 0 0 0-7H8a3.500 3.500 0 0 1 0-7h8.500"/>',
+  page: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 9h14M9 13h6M9 17h6"/>',
+  cart: '<circle cx="9" cy="20" r="1.500"/><circle cx="18" cy="20" r="1.500"/><path d="M2 3h3l2.500 12h11.500l2-8H6"/>',
+  till: '<rect x="3" y="12" width="18" height="9" rx="1.500"/><path d="M6 12V7h8v5M8 3h10v4M17 7v5M10 16.500h4"/>',
+  list: '<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  pen: '<path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/>',
+  photo: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.800"/><path d="M4 18l5-4 3 2 4-5 4 5"/>',
+  camera: '<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.500" r="3.500"/>',
+  money: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.800"/><path d="M5.500 12h.01M18.500 12h.01"/>',
   close: '<path d="M5 5l14 14M19 5L5 19"/>'
 };
 
@@ -49,47 +59,46 @@ function cafe(mark) {
 }
 
 // The system map: customer, domain, firewall, the hosting with its three parts, then the two saved copies.
-function systemMap(marks = [], tappable = false) {
-  const tag = tappable ? "button" : "div";
-  const node = (id, pic, name, sub) => `<${tag} class="nd ${marks.includes(id) ? "on" : ""}" data-part="${id}">${icon(pic)}<b>${name}</b><small>${sub}</small></${tag}>`;
+// marks: the parts in orange. who: the person using it.
+function systemMap(marks = [], who = ["ភ្ញៀវ", "Customer"]) {
+  const node = (id, pic, name, sub) => `<div class="nd ${marks.includes(id) ? "on" : ""}">${icon(pic)}<b>${name}</b><small>${sub}</small></div>`;
   return `<div class="sys">
-    <div class="top3"><div class="nd">${icon("phone")}<b>ភ្ញៀវ</b><small>Customer</small></div><i>→</i>${node("domain", "home", "Domain", "អាសយដ្ឋាន")}<i>→</i>${node("firewall", "shield", "Firewall", "អ្នកយាម")}</div>
+    <div class="top3"><div class="nd">${icon("phone")}<b>${who[0]}</b><small>${who[1]}</small></div><i>→</i>${node("domain", "home", "Domain", "អាសយដ្ឋាន")}<i>→</i>${node("firewall", "shield", "Firewall", "អ្នកយាម")}</div>
     <i class="dn">↓</i>
     <div class="hst ${marks.includes("hosting") ? "on" : ""}">
-      <${tag} class="hl" data-part="hosting">${icon("server")}<b>Hosting + Server</b><small>កន្លែងជួល និងម៉ាស៊ីន</small></${tag}>
+      <div class="hl">${icon("server")}<b>Hosting + Server</b><small>កន្លែងជួល និងម៉ាស៊ីន</small></div>
       <div class="top3">${node("frontend", "eye", "Frontend", "បញ្ជរ")}<i>⇄</i>${node("backend", "gear", "Backend", "ផ្ទះបាយ")}<i>⇄</i>${node("database", "database", "Database", "សៀវភៅ")}</div>
     </div>
     <div class="two"><i>↓</i><i>↓</i>${node("github", "code", "GitHub", "រក្សាទុកកូដ")}${node("backup", "disk", "Backup", "ចម្លងទិន្នន័យ")}</div>
   </div>`;
 }
 
-// The database of the sample cafe. A row with "to" is a link to another table.
-// "given" rows are already filled in when the student sorts the rest in practice 3.
-const TABLES = [
-  { id: "customers", name: ["ភ្ញៀវ", "Customers"], rows: [
-    { id: "customer-name", text: ["ឈ្មោះ", "Name"], given: true }, { id: "phone", text: ["លេខទូរស័ព្ទ", "Phone"] }] },
-  { id: "orders", name: ["ការកុម្ម៉ង់", "Orders"], rows: [
-    { id: "time", text: ["ម៉ោង", "Time"], given: true }, { id: "total", text: ["តម្លៃសរុប", "Total"] }, { id: "status", text: ["ស្ថានភាព", "Status"] },
-    { id: "order-customer", to: ["ភ្ញៀវ", "Customers"] }, { id: "order-staff", to: ["បុគ្គលិក", "Staff"] }] },
-  { id: "staff", name: ["បុគ្គលិក", "Staff"], rows: [
-    { id: "staff-name", text: ["ឈ្មោះ", "Name"], given: true }, { id: "role", text: ["តួនាទី", "Role"] }] },
-  { id: "items", name: ["មុខក្នុងការកុម្ម៉ង់", "Order items"], rows: [
-    { id: "sale-price", text: ["តម្លៃថ្ងៃលក់", "Price that day"], given: true }, { id: "quantity", text: ["ចំនួន", "Quantity"] },
-    { id: "item-order", to: ["ការកុម្ម៉ង់", "Orders"] }, { id: "item-product", to: ["ផលិតផល", "Products"] }] },
-  { id: "products", name: ["ផលិតផល និងស្តុក", "Products and stock"], rows: [
-    { id: "drink", text: ["ឈ្មោះភេសជ្ជៈ", "Drink name"], given: true }, { id: "price", text: ["តម្លៃ", "Price"], given: true }, { id: "stock", text: ["ស្តុក", "Stock"] }] }
-];
-// game: tables can be tapped and start with only their given rows.
-function databaseDiagram(game = false) {
-  const tag = game ? "button" : "div";
-  return `<div class="db">${TABLES.map(t => `<${tag} class="tb" data-table="${t.id}"><b>${pair(...t.name)}</b>${t.rows.map(r =>
-    `<span class="${r.to ? "to" : "fd"}" data-row="${r.id}" ${game && !r.given ? "hidden" : ""}>${r.to ? pair("→ " + r.to[0], r.to[1]) : pair(...r.text)}</span>`).join("")}</${tag}>`).join("")}</div>`;
-}
+// The databases of the sample cafe. A row with "to" is a link to another table.
+const PRODUCTS = { name: ["មុខទំនិញ និងស្តុក", "Products and stock"], rows: [{ text: ["ឈ្មោះ", "Name"] }, { text: ["តម្លៃ", "Price"] }, { text: ["ស្តុក", "Stock"] }] };
+const STAFF = { name: ["បុគ្គលិក", "Staff"], rows: [{ text: ["ឈ្មោះ", "Name"] }, { text: ["តួនាទី", "Role"] }] };
+const TABLES = {
+  shop: [
+    { name: ["ភ្ញៀវ", "Customers"], rows: [{ text: ["ឈ្មោះ", "Name"] }, { text: ["លេខទូរស័ព្ទ", "Phone"] }] },
+    { name: ["ការកុម្ម៉ង់", "Orders"], rows: [{ text: ["ម៉ោង", "Time"] }, { text: ["តម្លៃសរុប", "Total"] }, { text: ["ស្ថានភាព", "Status"] }, { to: ["ភ្ញៀវ", "Customers"] }, { to: ["បុគ្គលិក", "Staff"] }] },
+    STAFF,
+    { name: ["មុខក្នុងការកុម្ម៉ង់", "Order items"], rows: [{ text: ["ចំនួន", "Quantity"] }, { text: ["តម្លៃថ្ងៃលក់", "Price that day"] }, { to: ["ការកុម្ម៉ង់", "Orders"] }, { to: ["មុខទំនិញ", "Products"] }] },
+    PRODUCTS
+  ],
+  pos: [
+    STAFF,
+    { name: ["ការលក់", "Sales"], rows: [{ text: ["ម៉ោង", "Time"] }, { text: ["តម្លៃសរុប", "Total"] }, { to: ["បុគ្គលិក", "Staff"] }] },
+    { name: ["ការបង់ប្រាក់", "Payments"], rows: [{ text: ["សាច់ប្រាក់ ឬ KHQR", "Cash or KHQR"] }, { text: ["ចំនួនលុយ", "Amount"] }, { to: ["ការលក់", "Sales"] }] },
+    { name: ["មុខដែលបានលក់", "Sale items"], rows: [{ text: ["ចំនួន", "Quantity"] }, { text: ["តម្លៃថ្ងៃលក់", "Price that day"] }, { to: ["ការលក់", "Sales"] }, { to: ["មុខទំនិញ", "Products"] }] },
+    PRODUCTS
+  ]
+};
+const databaseDiagram = kind => `<div class="db">${TABLES[kind].map(t => `<div class="tb"><b>${pair(...t.name)}</b>${t.rows.map(r =>
+  `<span class="${r.to ? "to" : "fd"}">${r.to ? pair("→ " + r.to[0], r.to[1]) : pair(...r.text)}</span>`).join("")}</div>`).join("")}</div>`;
 
 // Turns the {{...}} marks used in words.js into real HTML.
 const picture = vis => vis
   .replace(/{{t:(.*?)\|(.*?)}}/g, (_, km, en) => pair(km, en))
   .replace(/{{i:(\w+)}}/g, (_, name) => icon(name))
   .replace(/{{cafe(?::(\w+))?}}/g, (_, part) => cafe(part))
-  .replace(/{{db}}/g, () => databaseDiagram())
+  .replace(/{{db}}/g, () => databaseDiagram("shop"))
   .replace(/{{sys:([\w,]+)}}/g, (_, parts) => systemMap(parts.split(",")));

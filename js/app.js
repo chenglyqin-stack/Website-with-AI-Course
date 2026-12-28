@@ -1,4 +1,4 @@
-// Pages, moving between them, and the practice. All words live in content.js and words.js.
+// Pages, moving between them, and the process of making a website. All words live in content.js and words.js.
 {
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -8,7 +8,7 @@ const byId = (list, id) => list.find(x => x.id === id);
 const escape = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-// Small things the browser remembers for this student: plan answers and ticks.
+// Small things the browser remembers for this student: their shop, the kind of website and ticks.
 const memory = {
   get(key) { try { return JSON.parse(localStorage.getItem("wai-" + key)) ?? {}; } catch { return {}; } },
   set(key, value) { try { localStorage.setItem("wai-" + key, JSON.stringify(value)); } catch { /* works without it */ } }
@@ -16,7 +16,7 @@ const memory = {
 
 const NAV = [
   { id: "lessons", icon: "slides", km: "មេរៀន", en: "Lessons" },
-  { id: "practice", icon: "hand", km: "លំហាត់", en: "Practice" },
+  { id: "process", icon: "route", km: "ដំណើរការ", en: "Process" },
   { id: "words", icon: "book", km: "ពាក្យ", en: "Words" },
   { id: "prompts", icon: "chat", km: "និយាយទៅ AI", en: "Say to AI" },
   { id: "check", icon: "check", km: "ពិនិត្យ", en: "Check" }
@@ -33,12 +33,23 @@ const blanks = text => text.replace(/\[(?!ត្រូវបំពេញ|to fill
 const sayLines = ([km, en]) => `<div class="line"><p lang="km">${blanks(km)}</p><button type="button" data-text="${escape(km)}">${icon("copy")}ចម្លង</button></div>
     <div class="line"><p lang="en">${blanks(en)}</p><button type="button" data-text="${escape(en)}">${icon("copy")}Copy</button></div>`;
 
+// Puts what the student wrote about their shop into a prompt. show: as HTML, with the filled words marked.
+function fillPrompt(id, lang, show) {
+  const shop = memory.get("shop"), text = byId(PROMPTS, id)[lang];
+  const filled = text.replace(/{(.*?)}/g, (_, part) => shop[part.match(/\[(\w+):/)[1]]?.trim() ? part : "")
+    .replace(/\[(\w+):(.*?)]/g, (_, field, hint) => {
+      const own = shop[field]?.trim();
+      return own ? (show ? `<mark class="own">${escape(own)}</mark>` : own) : `[${hint}]`;
+    });
+  return show ? blanks(filled) : filled;
+}
+
 function promptCard(id, level = "h3") {
   const p = byId(PROMPTS, id);
   return `<article class="prompt ${p.step}">
     <${level}>${both(p.title)}</${level}>
-    <div class="line"><p lang="km">${blanks(p.km)}</p><button type="button" data-copy="${id}" data-lang="km">${icon("copy")}ចម្លង</button></div>
-    <div class="line"><p lang="en">${blanks(p.en)}</p><button type="button" data-copy="${id}" data-lang="en">${icon("copy")}Copy</button></div>
+    <div class="line"><p lang="km" data-prompt="${id}">${fillPrompt(id, "km", true)}</p><button type="button" data-copy="${id}" data-lang="km">${icon("copy")}ចម្លង</button></div>
+    <div class="line"><p lang="en" data-prompt="${id}">${fillPrompt(id, "en", true)}</p><button type="button" data-copy="${id}" data-lang="en">${icon("copy")}Copy</button></div>
   </article>`;
 }
 
@@ -123,6 +134,7 @@ function homePage() {
   <section class="page" id="lesson-list">
     <h2>${pair("8 មេរៀន", "8 lessons")}</h2>
     <div class="lessons">${groups.map(g => `<div class="group ${g.step}">${stepTag(g.step)}<ol>${g.items.map(lessonRow).join("")}</ol></div>`).join("")}</div>
+    <h2>${pair("ដំណើរការធ្វើគេហទំព័រ 3 ប្រភេទ", "How 3 kinds of website are made")}</h2>${kindDoors()}
   </section>`;
 }
 
@@ -156,14 +168,11 @@ function lessonPage(n) {
       <p class="deck-bar"><button type="button" class="main" data-open="${l.slides}">${icon("full")}${pair("បើកស្លាយពេញអេក្រង់", "Open slides full screen")}</button><span class="hint">${pair("ចុចលើស្លាយ ដើម្បីទៅមុខ", "Click the slide to go on")}</span></p>`
     : `<div class="soon">${icon("slides")}${pair("ស្លាយមេរៀននេះ មកដល់ឆាប់ៗ", "The slides for this lesson are coming soon")}</div>`}
     ${l.video ? `<p><a class="main" href="${l.video}">${pair("មើលវីដេអូមេរៀន", "Watch the lesson video")}</a></p>` : ""}
-    <h2>${pair("លំហាត់", "Practice")}</h2>
-    <a class="door" href="#practice-${n}">${icon("hand")}<span>${both(PRACTICES[n - 1].title)}</span><i>→</i></a>
+    ${lessonProcess(n)}
     ${l.demo ? `<h2>${pair("មើលឧទាហរណ៍", "See an example")}</h2>
     <button type="button" class="door" data-open="${l.demo.page}">${icon("eye")}<span>${both(l.demo.title)}</span><i>→</i></button>` : ""}
     <h2>${pair("ពាក្យក្នុងមេរៀន", "Words in this lesson")}</h2>
     <div class="chips">${l.words.map(id => { const w = byId(WORDS, id); return `<a href="#word-${id}"><b>${w.en}</b> ${w.km}</a>`; }).join("")}</div>
-    <h2>${pair("និយាយទៅ AI", "Say to the AI")}</h2>
-    <div class="prompts">${l.prompts.map(id => promptCard(id)).join("")}</div>
     <nav class="pager" aria-label="Lessons">
       ${before ? `<a href="#lesson-${n - 1}">← ${both(before.title)}</a>` : "<span></span>"}
       ${next ? `<a href="#lesson-${n + 1}">${both(next.title)} →</a>` : ""}
@@ -257,168 +266,117 @@ function startLive() {
   live.refit();
 }
 
-/* ---------- Practice ---------- */
+/* ---------- The process of making a website ---------- */
 
-function practiceList() {
-  return `<section class="page"><h1>${pair("លំហាត់", "Practice")}</h1>
-    <ol class="doors">${PRACTICES.map(p => `<li><a class="door" href="#practice-${p.n}"><b class="num">${p.n}</b><span>${both(p.title)}</span>${stepTag(LESSONS[p.n - 1].step)}<i>→</i></a></li>`).join("")}</ol></section>`;
-}
+const kindNow = () => byId(KINDS, memory.get("kind").id) ?? KINDS[0];
+const forKind = (list, kind) => list.filter(x => !x.only || x.only.includes(kind.id));
+const iconList = list => `<ul class="needs">${list.map(x => `<li>${icon(x.icon)}<span>${both(x.text)}</span></li>`).join("")}</ul>`;
+const chain = list => `<ol class="chain">${list.map(x => `<li>${x}</li>`).join("")}</ol>`;
 
-function todoList(p) {
-  return `<ol class="todo">${p.ask.map(a => `<li>${a.step ? stepTag(a.step) : ""}<p>${both(a.do)}</p>
-    ${a.link ? `<a class="main" href="#${a.link}">${a.link === "check" ? pair("បើកបញ្ជីពិនិត្យ", "Open the checklist") : both(PRACTICES[+a.link.split("-")[1] - 1].title)}</a>` : ""}
-    ${a.copyPage ? `<button type="button" class="main" id="copy-page">${icon("copy")}${pair("ចម្លងកូដ", "Copy the code")}</button>` : ""}
-    ${a.prompt ? promptCard(a.prompt) : ""}</li>`).join("")}</ol>`;
-}
-
-const practiceBody = {
-  tap: p => `<div class="game"><div class="ask" id="ask" aria-live="polite"></div>
-    <div class="vis tap" id="board">${p.on === "cafe" ? `<div class="fr pc" data-w="1000"><div class="fi">${cafe()}</div></div>` : systemMap([], true)}</div></div>
-    ${p.tables ? `<h2>${both(p.tables.title)}</h2>
-    <div class="game"><div class="ask" id="table-ask" aria-live="polite"></div><div class="vis" id="table-board">${databaseDiagram(true)}</div></div>` : ""}`,
-  plan: p => {
-    const saved = memory.get("plan");
-    return `<p class="lead">${pair("សរសេរខ្លីៗបាន។ ចម្លើយរក្សាទុកតែក្នុងឧបករណ៍នេះ។", "Short answers are fine. They are saved only on this device.")}</p>
-    <form class="plan" id="plan">${p.ask.map((q, i) => `<label for="q${i + 1}"><b class="num">${i + 1}</b><span>${both(q)}</span><textarea id="q${i + 1}" rows="2">${escape(saved["q" + (i + 1)] ?? "")}</textarea></label>`).join("")}
-      <div class="done"><button class="main" type="submit">${icon("copy")}${pair("ចម្លងផែនការទៅ AI", "Copy my plan for the AI")}</button><span id="left"></span></div></form>`;
+// What a step can show, by the name in its "show".
+const SHOW = {
+  list: (s, kind) => iconList(forKind(s.list, kind)),
+  flow: (s, kind) => chain(kind.flow.map(([pic, km, en]) => icon(pic) + pair(km, en))),
+  parts: (s, kind) => chain(s.parts[kind.id].map(both)),
+  map: (s, kind) => `<div class="vis">${systemMap(kind.uses, kind.who)}</div>`,
+  tables: (s, kind) => `<div class="vis">${databaseDiagram(kind.id)}</div>`,
+  functions: (s, kind) => `<div class="when"><div><h4>${pair("ឥឡូវ", "Now")}</h4><ul>${kind.now.map(x => `<li>${icon("check")}<span>${both(x)}</span></li>`).join("")}</ul></div>
+    <div class="later"><h4>${pair("ពេលក្រោយ", "Later")}</h4><ul>${kind.later.map(x => `<li><span>${both(x)}</span></li>`).join("")}</ul></div></div>`,
+  shop: () => {
+    const shop = memory.get("shop");
+    return `<form class="shop">${SHOP.map(q => `<label><span>${both(q.ask)}</span><input name="${q.id}" value="${escape(shop[q.id] ?? "")}" placeholder="${q.hint}" autocomplete="off"></label>`).join("")}
+      <p>${pair("ចម្លើយចូលក្នុងប្រយោគខាងក្រោម ហើយនៅតែក្នុងឧបករណ៍នេះ", "Your answers go into the sentence below and stay on this device")}</p></form>`;
   },
-  pick: () => `<div class="ask" id="ask" aria-live="polite"></div><div class="picks vis" id="board"></div>`,
-  page: p => `<div class="split"><div class="phone"><iframe src="${p.page}" title="Practice page with one mistake"></iframe></div>
-    <div><p class="lead">${pair("ទំព័រនេះមានកំហុសមួយ។ រកវា ហើយឱ្យ AI កែ។", "This page has one mistake. Find it, then let AI fix it.")}</p>${todoList(p)}</div></div>`,
-  todo: todoList
+  example: () => `<div class="try"><button type="button" class="door" data-open="practice/cafe-order.html">${icon("eye")}<span>${pair("មើលទំព័រដែលខូច៖ ចុច + ពីរដង រួច − ម្តង", "See a broken page: press + twice, then − once")}</span><i>→</i></button>
+    <button type="button" class="plain" data-page="practice/cafe-order.html">${icon("copy")}${pair("ចម្លងកូដរបស់វាទៅ AI", "Copy its code for the AI")}</button></div>`
 };
 
-function practicePage(n) {
-  const p = PRACTICES[n - 1];
-  return `<section class="page practice kind-${p.kind}">
-    <a class="back" href="#practice">← ${pair("លំហាត់ទាំងអស់", "All practice")}</a>
-    <div class="title">${stepTag(LESSONS[n - 1].step)}<h1>${pair(`${n}. ${p.title[0]}`, p.title[1])}</h1></div>
-    ${practiceBody[p.kind](p)}
-    ${p.then ? `<h2>${pair("ឥឡូវ ធ្វើជាមួយ AI", "Now do it with AI")}</h2><div class="prompts">${p.then.map(id => promptCard(id)).join("")}</div>` : ""}
-    <nav class="pager" aria-label="Practice"><a href="#lesson-${n}">← ${pair(`មេរៀនទី ${n}`, `Lesson ${n}`)}</a>${n < 8 ? `<a href="#practice-${n + 1}">${both(PRACTICES[n].title)} →</a>` : ""}</nav>
+function stepList(part, kind) {
+  return `<ol class="todo">${forKind(part.steps, kind).map(s => {
+    const prompt = typeof s.prompt === "object" ? s.prompt[kind.id] : s.prompt;
+    return `<li><p>${both(s.do)}</p>${s.show ? SHOW[s.show](s, kind) : ""}
+      ${s.link === "check" ? `<a class="main" href="#check">${pair("បើកបញ្ជីសាក 6 យ៉ាង", "Open the 6 tests")}</a>` : ""}${prompt ? promptCard(prompt, "h4") : ""}</li>`;
+  }).join("")}</ol>${partEnd(part, kind)}`;
+}
+
+const stepPhoto = (name, size) => name ? `<img class="${size}" src="img/steps/${name}.jpg" alt="" loading="lazy">` : "";
+
+// After the steps of a part: what it looks like when it is done, and the mistake most people make here.
+function partEnd(part, kind) {
+  const after = part.after?.[kind.id];
+  const [wrong, right] = part.mistake[kind.id] ?? part.mistake;
+  return `${after ? `<figure class="after"><figcaption><b>${pair("ពេលរួច វាមើលទៅដូចនេះ", "When it is done, it looks like this")}</b>${both(after.text)}</figcaption>
+      <div>${stepPhoto(after.wide, "wide")}${stepPhoto(after.tall, "tall")}</div>${kind.id === "landing" && part.id === "build" ? `<button type="button" class="door" data-open="examples/landing.html">${icon("eye")}<span>${pair("បើកទំព័រនេះសាក", "Open this page and try it")}</span><i>→</i></button>` : ""}</figure>` : ""}
+    <div class="mistake"><p><b>${pair("កំហុសញឹកញាប់", "Common mistake")}</b>${both(wrong)}</p><p><b>${pair("វិធីជៀសវាង", "How to avoid it")}</b>${both(right)}</p></div>`;
+}
+
+const kindTabs = kind => `<div class="kinds" role="group" aria-label="Kind of website">${KINDS.map(k =>
+  `<button type="button" data-kind="${k.id}" aria-pressed="${k === kind}">${icon(k.icon)}<span><b>${k.name}</b><small lang="km">${k.km}</small></span></button>`).join("")}</div>`;
+
+const kindDoors = () => `<ul class="kind-doors">${KINDS.map(k => `<li><a href="#process-${k.id}">${icon(k.icon)}<b>${k.name}</b><span class="k">${k.km}</span>
+  <p>${both(k.about)}</p><span class="facts"><span>${both(k.level)}</span><span>${icon("clock")}<span>${both(k.time)}</span></span><span>${icon("money")}<span>${k.cost[0] === k.cost[1] ? k.cost[0] : both(k.cost)}</span></span></span></a></li>`).join("")}</ul>`;
+
+// The part of the process that a lesson explains, under its slides. Lesson 8 does all of it.
+function lessonProcess(n) {
+  const title = `<h2>${pair("ដំណើរការធ្វើគេហទំព័រ", "How the website is made")}</h2>`;
+  const part = PROCESS.find(x => x.lesson === n);
+  if (!part) return title + kindDoors();
+  const kind = kindNow();
+  return `${title}<ol class="road">${PROCESS.map(x => `<li class="${x === part ? "now" : ""}" ${x === part ? 'aria-current="step"' : ""}><a href="#lesson-${x.lesson}">${icon(x.icon)}${both(x.title)}</a></li>`).join("")}</ol>
+    ${kindTabs(kind)}<h3 class="part-title">${both(part.title)}</h3>${stepList(part, kind)}
+    <a class="door" href="#process-${kind.id}">${icon("route")}<span>${pair(`មើលដំណើរការទាំងអស់៖ ${kind.name}`, `See the whole process: ${kind.name}`)}</span><i>→</i></a>`;
+}
+
+const processList = () => `<section class="page"><h1>${pair("ដំណើរការធ្វើគេហទំព័រ", "How a website is made")}</h1>
+  <p class="lead">${pair("ជ្រើស 1 ប្រភេទ ដើម្បីមើលគ្រប់ជំហាន។", "Choose one kind to see every step.")}</p>${kindDoors()}</section>`;
+
+const kindFacts = kind => `<div class="about">
+    <div>${icon("clock")}<h3>${pair("រយៈពេល", "Time")}</h3><strong>${both(kind.time)}</strong>${kind.estimate ? `<span class="guess">${pair("ប៉ាន់ស្មាន", "Estimate")}</span>` : ""}<p>${both(kind.timeNote)}</p></div>
+    <div>${icon("money")}<h3>${pair("ថ្លៃចំណាយ", "Money")}</h3><strong>${kind.cost[0] === kind.cost[1] ? kind.cost[0] : both(kind.cost)}</strong><p>${both(kind.costNote)}</p></div>
+    <div>${icon("person")}<h3>${pair("អ្នកណាគួររៀន", "Who should learn it")}</h3><strong>${both(kind.level)}</strong><p>${both(kind.first)}</p></div>
+  </div>
+  <details class="sources"><summary>${pair("តម្លៃ និងរយៈពេលមកពីណា?", "Where do these numbers come from?")}</summary><p>${both(SOURCES.ai)}</p><ul>${SOURCES.links.map(([name, url, what]) => `<li><a href="${url}" target="_blank" rel="noopener">${name}</a>${both(what)}</li>`).join("")}</ul><p>${both(SOURCES.checked)}</p></details>`;
+
+function processPage(kind) {
+  return `<section class="page process"><a class="back" href="#process">← ${pair("ទាំង 3 ប្រភេទ", "All 3 kinds")}</a>
+    <div class="title"><h1>${kind.name}<span class="en" lang="km">${kind.km}</span></h1><p class="lead">${both(kind.about)}</p></div>
+    ${kindTabs(kind)}
+    ${kindFacts(kind)}
+    ${PROCESS.map(part => `<section class="part"><header>${icon(part.icon)}<div>${part.step === "all" ? "" : stepTag(part.step)}<h2>${both(part.title)}</h2>
+      <a href="#lesson-${part.lesson}">${pair(`ស្លាយមេរៀនទី ${part.lesson}`, `Lesson ${part.lesson} slides`)}</a></div></header><div>${stepList(part, kind)}</div></section>`).join("")}
   </section>`;
 }
 
-const again = `<button type="button" class="main" id="again">${pair("ធ្វើម្តងទៀត", "Do it again")}</button>`;
+view.addEventListener("input", e => {
+  const form = e.target.closest(".shop");
+  if (!form) return;
+  memory.set("shop", Object.fromEntries(new FormData(form)));
+  $$("[data-prompt]").forEach(p => { p.innerHTML = fillPrompt(p.dataset.prompt, p.lang, true); });
+});
+view.addEventListener("submit", e => e.preventDefault());
 
-function startTap(p) {
-  const ask = $("#ask"), board = $("#board");
-  let at = 0;
-  const show = () => {
-    ask.innerHTML = at < p.ask.length
-      ? `<b class="num">${at + 1}/${p.ask.length}</b><p>${both(p.ask[at].q)}</p>`
-      : `${icon("check")}<p>${pair("ត្រឹមត្រូវទាំងអស់!", "All correct!")}</p>${again}`;
-    if (at >= p.ask.length) $("#again").onclick = () => { at = 0; $$(".found", board).forEach(x => x.classList.remove("found")); show(); };
-  };
-  board.onclick = e => {
-    const part = e.target.closest("[data-part]");
-    if (!part || at >= p.ask.length) return;
-    if (part.dataset.part === p.ask[at].part) {
-      $$(".found", board).forEach(x => x.classList.remove("found"));
-      part.classList.add("found");
-      at++;
-      show();
-    } else {
-      const name = p.on === "cafe" ? { header: "Header", hero: "Hero", button: "Button", card: "Card", form: "Form", footer: "Footer" }[part.dataset.part] : $("b", part).textContent;
-      toast(pair(`នេះជា ${name}។ សាកម្តងទៀត`, `That is ${name}. Try again`));
-    }
-  };
-  show();
-  if (p.tables) startTables(p.tables.ask);
+function chooseKind(id) {
+  memory.set("kind", { id });
+  if (location.hash.startsWith("#process")) { location.hash = "process-" + id; return; }
+  const at = $(".kinds").getBoundingClientRect().top; // keep the buttons under the finger
+  route();
+  scrollTo(0, scrollY + $(".kinds").getBoundingClientRect().top - at);
+  $(`[data-kind="${id}"]`).focus({ preventScroll: true });
 }
 
-// Sort the pieces into tables: the line appears in its table once the student taps the right one.
-function startTables(list) {
-  const ask = $("#table-ask"), board = $("#table-board");
-  let at = 0;
-  const show = () => {
-    const now = list[at];
-    ask.innerHTML = now ? `<b class="num">${at + 1}/${list.length}</b><p>${both(now.q)}</p>`
-      : `${icon("check")}<p>${pair("ចប់ហើយ! នេះជា Database Diagram", "Done! This is a database diagram")}</p>${again}`;
-    if (!now) $("button", ask).onclick = () => { at = 0; list.forEach(x => { $(`[data-row="${x.row}"]`, board).hidden = true; }); mark(); show(); };
-  };
-  const mark = row => $$(".new", board).concat(row ?? []).forEach(x => x.classList.toggle("new", x === row));
-  board.onclick = e => {
-    const table = e.target.closest("[data-table]"), now = list[at];
-    if (!table || !now) return;
-    if (table.dataset.table !== now.table) return toast(pair("មិនមែនតារាងនេះទេ។ សាកម្តងទៀត", "Not this table. Try again"));
-    const row = $(`[data-row="${now.row}"]`, board);
-    row.hidden = false;
-    mark(row);
-    at++;
-    show();
-  };
-  show();
-}
-
-function startPick(p) {
-  const ask = $("#ask"), board = $("#board");
-  let at = 0;
-  const show = () => {
-    if (at >= p.ask.length) {
-      ask.innerHTML = `${icon("check")}<p>${pair("ចប់ហើយ! ឥឡូវអ្នកដឹងថាត្រូវមើលអ្វី", "Done! Now you know what to look for")}</p>${again}`;
-      board.replaceChildren();
-      $("#again").onclick = () => { at = 0; show(); };
-      return;
-    }
-    ask.innerHTML = `<b class="num">${at + 1}/${p.ask.length}</b><p>${pair("ចុចលើមួយណា ដែលល្អជាង", "Tap the one that is better")}</p>`;
-    board.innerHTML = picture(byId(WORDS, p.ask[at].word).vis);
-    const pair2 = $(".gb", board);
-    if (at % 2 === 0) pair2.prepend($(".good", pair2)); // so the answer is not always on the right
-    $$("figcaption", board).forEach(x => x.remove());
-    $$("figure", board).forEach((f, i) => {
-      f.tabIndex = 0;
-      f.setAttribute("role", "button");
-      f.setAttribute("aria-label", i ? "Right picture" : "Left picture");
-      f.onclick = () => {
-        if (board.dataset.busy) return;
-        if (!f.classList.contains("good")) return toast(pair("មើលម្តងទៀត", "Look again"));
-        f.classList.add("found");
-        ask.innerHTML = `${icon("check")}<p>${both(p.ask[at].why)}</p><button type="button" class="main" id="next">${pair("បន្ទាប់", "Next")}</button>`;
-        board.dataset.busy = "1";
-        $("#next").focus({ preventScroll: true });
-        $("#next").onclick = () => { delete board.dataset.busy; at++; show(); };
-      };
-      f.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f.click(); } };
-    });
-    fit();
-  };
-  show();
-}
-
-function startPlan(p) {
-  const form = $("#plan"), left = $("#left");
-  const answers = () => Object.fromEntries($$("textarea", form).map(t => [t.id, t.value]));
-  const count = () => {
-    const empty = Object.values(answers()).filter(v => !v.trim()).length;
-    left.innerHTML = empty ? pair(`នៅសល់ ${empty} សំណួរ`, `${empty} left to answer`) : pair("គ្រប់ហើយ", "All answered");
-  };
-  form.oninput = () => { memory.set("plan", answers()); count(); };
-  form.onsubmit = e => {
-    e.preventDefault();
-    const a = answers();
-    if (!Object.values(a).some(v => v.trim())) { $("#q1").focus(); return toast(pair("សូមឆ្លើយយ៉ាងតិច 1 សំណួរ", "Please answer at least 1 question")); }
-    const lines = p.ask.map(([km, en], i) => `${i + 1}. ${km} (${en})\n${a["q" + (i + 1)].trim() || "-"}`);
-    copy(`នេះជាព័ត៌មានអំពីអាជីវកម្មរបស់ខ្ញុំ។ សូមធ្វើជាផែនការគេហទំព័រខ្លីមួយ ហើយសួរខ្ញុំ បើខ្វះអ្វី។ កុំទាន់បង្កើត។\nThis is about my business. Turn it into a short website plan and ask me if something is missing. Do not build yet.\n\n${lines.join("\n\n")}`);
-  };
-  count();
-}
-
-function startPage(p) {
-  $("#copy-page").onclick = async () => {
-    try {
-      const answer = await fetch(p.page);
-      if (!answer.ok) throw new Error(answer.status);
-      copy(await answer.text());
-    } catch { toast(pair("ចម្លងមិនបាន។ សូមសាកម្តងទៀត", "Could not copy the page. Please try again")); }
-  };
+async function copyPage(page) {
+  try {
+    const answer = await fetch(page);
+    if (!answer.ok) throw new Error(answer.status);
+    copy(await answer.text());
+  } catch { toast(pair("ចម្លងមិនបាន។ សូមសាកម្តងទៀត", "Could not copy the page. Please try again")); }
 }
 
 /* ---------- Prompts and checklist ---------- */
 
 const promptsPage = () => `<section class="page"><h1>${pair("និយាយទៅ AI", "Say to the AI")}</h1>
   <p class="lead">${pair("ចម្លង ដាក់ក្នុង ChatGPT ឬ Claude រួចប្តូរ <mark>ពាក្យពណ៌</mark> ជារបស់អ្នក។", "Copy into ChatGPT or Claude, then change the <mark>marked words</mark> to yours.")}</p>
-  ${STEPS.map(s => `<h2 class="step-title">${stepTag(s.id)}${s.km}</h2><div class="prompts">${PROMPTS.filter(p => p.step === s.id).map(p => promptCard(p.id)).join("")}</div>`).join("")}</section>`;
+  ${STEPS.map(s => `<h2 class="step-title">${stepTag(s.id)}${s.km}</h2><div class="prompts">${PROMPTS.filter(p => p.step === s.id && !p.kind).map(p => promptCard(p.id)).join("")}</div>`).join("")}</section>`;
 
 function checkPage() {
   const ticks = memory.get("check");
@@ -449,12 +407,9 @@ function route() {
   const lesson = n >= 1 && n <= LESSONS.length;
   let tab = page;
   if (page === "lesson" && lesson) { view.innerHTML = lessonPage(n); tab = "lessons"; }
-  else if (page === "practice" && lesson) {
-    const p = PRACTICES[n - 1];
-    view.innerHTML = practicePage(n);
-    ({ tap: startTap, pick: startPick, plan: startPlan, page: startPage })[p.kind]?.(p);
-  }
-  else if (page === "practice") view.innerHTML = practiceList();
+  else if (page === "process" && byId(KINDS, id)) { memory.set("kind", { id }); view.innerHTML = processPage(byId(KINDS, id)); }
+  else if (page === "process") view.innerHTML = processList();
+  else if (page === "practice") return location.replace(lesson ? "#lesson-" + n : "#process"); // links from before
   else if (page === "word" && byId(WORDS, id)) { view.innerHTML = wordsPage(id); startWords(); tab = "words"; }
   else if (page === "words" || page === "word") { view.innerHTML = wordsPage(); startWords(); tab = "words"; }
   else if (page === "prompts") view.innerHTML = promptsPage();
@@ -463,6 +418,8 @@ function route() {
   $$("#nav a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + tab));
   fit();
   if (page === "lessons") $("#lesson-list").scrollIntoView(); else scrollTo(0, 0);
+  const road = $(".road"), now = $(".road .now");
+  if (now) road.scrollLeft = now.offsetLeft - (road.clientWidth - now.offsetWidth) / 2;
 }
 
 $("#nav").innerHTML = NAV.map(x => `<a href="#${x.id}">${icon(x.icon)}<span><b lang="km">${x.km}</b><small lang="en">${x.en}</small></span></a>`).join("");
@@ -476,8 +433,10 @@ view.addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
   if (b.dataset.go) { clearInterval(tour); showStep(+b.dataset.go); }
-  if (b.dataset.copy) copy(byId(PROMPTS, b.dataset.copy)[b.dataset.lang]);
+  if (b.dataset.copy) copy(fillPrompt(b.dataset.copy, b.dataset.lang));
   if (b.dataset.text) copy(b.dataset.text);
+  if (b.dataset.page) copyPage(b.dataset.page);
+  if (b.dataset.kind) chooseKind(b.dataset.kind);
   if (b.dataset.open) { showFrame.src = b.dataset.open; show.showModal(); showFrame.focus(); }
 });
 addEventListener("hashchange", route);

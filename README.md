@@ -1,7 +1,7 @@
 # Website with AI Course
 
 The course website for students of coHub's Website with AI Course, in Khmer and English.
-It has the lesson slides, a practice for each lesson, a word library, sentences to copy into an AI, and a checklist for going online.
+It has the lesson slides, how three kinds of website are made step by step (landing page, online shop, POS system), a word library, sentences to copy into an AI, and a checklist for going online.
 
 There is nothing to install or build. To see it on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
@@ -9,7 +9,7 @@ There is nothing to install or build. To see it on your computer, run `python3 -
 
 | To change | Open |
 |---|---|
-| Steps, lessons, sentences, practice, checklist | `js/content.js` |
+| Steps, lessons, sentences, the three processes, checklist | `js/content.js` |
 | Words | `js/words.js` |
 | Slides | `slides/lesson-1.html` and so on |
 | The two example websites in lesson 8 | `famous/` |
@@ -22,7 +22,7 @@ There is nothing to install or build. To see it on your computer, run `python3 -
 
 ## Keep out of this folder
 
-Everything here can be read by anyone who opens the website. Do not add practice answers, recording scripts, teacher notes, passwords or customer information.
+Everything here can be read by anyone who opens the website. Do not add recording scripts, teacher notes, passwords or customer information.
 `practice/cafe-order.html` has one mistake on purpose. Do not fix it here.
 
 ## Hosting on GitHub Pages
@@ -39,3 +39,9 @@ A public repository also shows every earlier version. To open only some lessons,
 Photos in `famous/`: Amazon Berkeley Objects, credit Amazon.com, CC BY 4.0. Keep the credit on those pages.
 Photos in `slides/`: from Start Bootstrap templates, MIT License. The example screenshots in lesson 8 keep the Amazon credit.
 Coffee photo: Rachel Michetti, CC0. Fonts: Outfit and Kantumruy Pro, SIL Open Font License.
+
+## Pictures and numbers in the process pages
+
+- `img/steps/` holds screenshots of pages that were really made: `examples/landing.html` in this repo, and the sample data of the coHub shop system.
+- `examples/landing.html` uses 3 photos from "Business Casual" by Start Bootstrap (MIT licence). Keep the note at the top of the file.
+- Time and money are in `KINDS` and `SOURCES` in `js/content.js`. Checked on 28 December 2026. Where `estimate` is set, the time is our own estimate. Check the prices again before a new class.

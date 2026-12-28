@@ -1,5 +1,6 @@
 // Everything the course says, apart from the word library (words.js).
 // Text pairs are [Khmer, English]. In prompts, words in [square brackets] are blanks for the student.
+// [sell:what] fills itself from the shop form (SHOP). {...} only shows when the blank inside it is filled.
 
 const STEPS = [
   { id: "planning", name: "Planning", km: "រៀបផែនការ", does: ["សរសេរអ្វីដែលចង់បាន", "List what you want"] },
@@ -14,28 +15,37 @@ const STEPS = [
 // video: a link to the recorded lesson, or null.
 const LESSONS = [
   { n: 1, step: "all", title: ["រូបភាពរួម", "The whole picture"], does: ["មើលគេហទំព័រពិត 1", "Look at 1 real website"],
-    slides: "slides/lesson-1.html", video: null, words: ["domain", "hosting-server", "prompt"], prompts: ["start"] },
+    slides: "slides/lesson-1.html", video: null, words: ["domain", "hosting-server", "prompt"] },
   { n: 2, step: "planning", title: ["សរសេរផែនការ", "Write the plan"], does: ["សរសេរបញ្ជីអ្វីដែលចង់បាន ហើយឱ្យ AI វិភាគគំរូ", "List what you want, let AI study 1 demo"],
-    slides: "slides/lesson-2.html", video: null, words: ["prompt", "cost", "photo"], prompts: ["start", "demo", "cost"] },
+    slides: "slides/lesson-2.html", video: null, words: ["prompt", "cost", "photo"] },
   { n: 3, step: "designing", title: ["ប្រព័ន្ធខាងក្នុង", "The core"], does: ["គូរ 2 រូបជាមួយ AI៖ Design Diagram, Database Diagram", "Draw 2 diagrams with AI: design, database"],
-    slides: "slides/lesson-3.html", video: null, words: ["design-diagram", "frontend-backend", "hosting-server", "firewall-https", "login-roles", "secret-key", "github", "backup-version", "database-diagram", "database", "table", "field", "link"], prompts: ["core", "database"] },
+    slides: "slides/lesson-3.html", video: null, words: ["design-diagram", "frontend-backend", "hosting-server", "firewall-https", "login-roles", "secret-key", "github", "backup-version", "database-diagram", "database", "table", "field", "link"] },
   { n: 4, step: "designing", title: ["UI និង Responsive", "UI and responsive"], does: ["ឱ្យ AI រៀនពី UI 1 ដែលអ្នកចូលចិត្ត", "AI learns from 1 UI you like"],
-    slides: "slides/lesson-4.html", video: null, words: ["ui", "header-menu", "hero", "button", "card", "form", "footer", "responsive", "3-screens", "colour", "font", "space", "2-languages"], prompts: ["ui", "responsive"] },
-  { n: 5, step: "developing", title: ["AI បង្កើត", "AI builds"], does: ["ឱ្យ AI បង្កើតហាងហាត់ កំណែទី 1", "Let AI build version 1 of a practice shop"],
-    slides: "slides/lesson-5.html", video: null, words: ["prompt", "design-diagram", "database-diagram", "backup-version", "github"], prompts: ["build", "change", "save"] },
-  { n: 6, step: "testing", title: ["សាក កែ និង Backup", "Test, fix, back up"], does: ["កែទំព័រហាត់ដែលខូច។ Backup រួចសាកយកមកវិញ", "Fix the broken practice page. Back up, then restore"],
-    slides: "slides/lesson-6.html", video: null, words: ["bug", "check-it", "responsive", "speed", "good-or-bad", "backup-version", "github"], prompts: ["fix", "screens", "backup"] },
+    slides: "slides/lesson-4.html", video: null, words: ["ui", "header-menu", "hero", "button", "card", "form", "footer", "responsive", "3-screens", "colour", "font", "space", "2-languages"] },
+  { n: 5, step: "developing", title: ["AI បង្កើត", "AI builds"], does: ["ឱ្យ AI បង្កើតគេហទំព័រ កំណែទី 1", "Let AI build version 1 of the website"],
+    slides: "slides/lesson-5.html", video: null, words: ["prompt", "design-diagram", "database-diagram", "backup-version", "github"] },
+  { n: 6, step: "testing", title: ["សាក កែ និង Backup", "Test, fix, back up"], does: ["សាក 6 យ៉ាង កែកំហុស។ Backup រួចសាកយកមកវិញ", "Do 6 tests, fix mistakes. Back up, then restore"],
+    slides: "slides/lesson-6.html", video: null, words: ["bug", "check-it", "responsive", "speed", "good-or-bad", "backup-version", "github"] },
   { n: 7, step: "launching", title: ["ដាក់អនឡាញ", "Go online"], does: ["ពិនិត្យលើ 3 អេក្រង់ ហើយមើលគ្រូដាក់អនឡាញ", "Check 3 screens, watch the teacher publish"],
-    slides: "slides/lesson-7.html", video: null, words: ["publish", "domain", "cost", "seo-share-picture", "speed", "order-pay", "measure"], prompts: ["proof", "secret", "publish", "domain"] },
+    slides: "slides/lesson-7.html", video: null, words: ["publish", "domain", "cost", "seo-share-picture", "speed", "order-pay", "measure"] },
   { n: 8, step: "all", title: ["ធ្វើដោយខ្លួនឯង", "Build it yourself"], does: ["ធ្វើទាំង 5 ជំហាន សម្រាប់អាជីវកម្មរបស់អ្នក។ ចុងក្រោយ មើល AI រៀនពីគេហទំព័រល្បី", "Do all 5 steps for your own business. Last, see AI learn from famous websites"],
-    slides: "slides/lesson-8.html", video: null, words: ["responsive", "check-it", "publish"], prompts: ["start", "core", "database", "ui", "build", "fix", "publish", "grow"],
+    slides: "slides/lesson-8.html", video: null, words: ["responsive", "check-it", "publish"],
     demo: { page: "famous/index.html", title: ["AI រៀនពីគេហទំព័រល្បី", "AI learns from famous websites"] } }
 ];
 
 const PROMPTS = [
   { id: "start", step: "planning", title: ["ចាប់ផ្តើម", "Start"],
-    km: "ខ្ញុំលក់ [អ្វី]។ [អ្នកណា] តែងតែជួបបញ្ហា [អ្វី]។ ខ្ញុំចង់ឱ្យគេអាច [ធ្វើអ្វី]។",
-    en: "I sell [what]. [Who] often has this problem: [what]. I want them to be able to [do what]." },
+    km: "{ហាងខ្ញុំឈ្មោះ [name:]។ }ខ្ញុំលក់ [sell:អ្វី] នៅ [place:កន្លែង]។ ភ្ញៀវរបស់ខ្ញុំមានបញ្ហា [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យពួកគេ [action:ធ្វើអ្វី] លើគេហទំព័រ។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើគេហទំព័រ។",
+    en: "{My shop is called [name:]. }I sell [sell:what] in [place:place]. My customers have this problem: [problem:problem]. I want them to [action:do what] on the website. Ask me one question at a time, then write a 1-page plan. Do not build the website yet." },
+  { id: "start-landing", step: "planning", kind: true, title: ["ចាប់ផ្តើម Landing page", "Start a landing page"],
+    km: "ខ្ញុំចង់ធ្វើ Landing page 1 ទំព័រ។ {ហាងខ្ញុំឈ្មោះ [name:]។ }ខ្ញុំលក់ [sell:អ្វី] នៅ [place:កន្លែង]។ ភ្ញៀវរបស់ខ្ញុំមានបញ្ហា [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យពួកគេ [action:ធ្វើអ្វី] លើគេហទំព័រ។ ត្រូវមាន៖ រូបថត មុខទំនិញ តម្លៃ ប៊ូតុង Telegram ទីតាំង និងម៉ោងបើក។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើគេហទំព័រ។",
+    en: "I want a one-page landing page. {My shop is called [name:]. }I sell [sell:what] in [place:place]. My customers have this problem: [problem:problem]. I want them to [action:do what] on the website. It needs: photos, products, prices, a Telegram button, the map and opening hours. Ask me one question at a time, then write a 1-page plan. Do not build the website yet." },
+  { id: "start-shop", step: "planning", kind: true, title: ["ចាប់ផ្តើមហាងអនឡាញ", "Start an online shop"],
+    km: "ខ្ញុំចង់ធ្វើហាងអនឡាញ ដែលមាន Frontend, Backend និង Database។ {ហាងខ្ញុំឈ្មោះ [name:]។ }ខ្ញុំលក់ [sell:អ្វី] នៅ [place:កន្លែង]។ ភ្ញៀវរបស់ខ្ញុំមានបញ្ហា [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យពួកគេ [action:ធ្វើអ្វី] លើគេហទំព័រ។ ត្រូវមាន៖ មុខទំនិញ កន្ត្រក ការកុម្ម៉ង់ ស្ថានភាព ស្តុក និងគណនីម្ចាស់ បុគ្គលិក។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើគេហទំព័រ។",
+    en: "I want an online shop with a frontend, backend and database. {My shop is called [name:]. }I sell [sell:what] in [place:place]. My customers have this problem: [problem:problem]. I want them to [action:do what] on the website. It needs: products, a cart, orders, order status, stock, and owner and staff accounts. Ask me one question at a time, then write a 1-page plan. Do not build the website yet." },
+  { id: "start-pos", step: "planning", kind: true, title: ["ចាប់ផ្តើម POS", "Start a POS"],
+    km: "ខ្ញុំចង់ធ្វើ POS សម្រាប់លក់នៅបញ្ជរ។ {ហាងខ្ញុំឈ្មោះ [name:]។ }ខ្ញុំលក់ [sell:អ្វី] នៅ [place:កន្លែង]។ បញ្ហាឥឡូវ៖ [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យប្រព័ន្ធជួយ [action:ធ្វើអ្វី]។ ត្រូវមាន៖ ចុចលក់ តម្លៃសរុប លុយអាប់ សាច់ប្រាក់ ឬ KHQR វិក្កយបត្រ ស្តុក ចំណូលប្រចាំថ្ងៃ និងគណនីម្ចាស់ បុគ្គលិក។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើប្រព័ន្ធ។",
+    en: "I want a POS for selling at the counter. {My shop is called [name:]. }I sell [sell:what] in [place:place]. The problem now: [problem:problem]. I want the system to help with: [action:what]. It needs: tap to sell, total, change, cash or KHQR, receipts, stock, daily sales, and owner and staff accounts. Ask me one question at a time, then write a 1-page plan. Do not build the system yet." },
   { id: "demo", step: "planning", title: ["ឱ្យ AI វិភាគគំរូ", "Let AI study a demo"],
     km: "ខ្ញុំចូលចិត្តគេហទំព័រនេះ៖ [តំណ]។ សូមវិភាគថា វាមានទំព័រអ្វីខ្លះ ភ្ញៀវធ្វើអ្វីបាន ហើយអ្វីដែលសមនឹងអាជីវកម្មរបស់ខ្ញុំ។ កុំទាន់បង្កើត។",
     en: "I like this website: [link]. Study which pages it has, what customers can do, and what fits my business. Do not build yet." },
@@ -48,15 +58,24 @@ const PROMPTS = [
   { id: "database", step: "designing", title: ["គូរ Database Diagram", "Draw the database diagram"],
     km: "អានផែនការរបស់ខ្ញុំ។ គូរ Database Diagram 1 សម្រាប់ហាងខ្ញុំ៖ ផលិតផល ស្តុក ការកុម្ម៉ង់ ភ្ញៀវ និងបុគ្គលិក។ បង្ហាញថា តារាងនីមួយៗកត់អ្វី ហើយភ្ជាប់គ្នាយ៉ាងណា។ ដាក់ឧទាហរណ៍ 1 ជួរ ក្នុងតារាងនីមួយៗ។ ប្រាប់ថា តារាងណាត្រូវការឥឡូវ។ កុំទាន់ធ្វើគេហទំព័រ។",
     en: "Read my plan. Draw 1 database diagram for my shop: products, stock, orders, customers and staff. Show what each table keeps and how they link. Add 1 example row to each table. Tell me which tables I need now. Do not build the website yet." },
+  { id: "database-pos", step: "designing", kind: true, title: ["គូរ Database Diagram សម្រាប់ POS", "Draw the database diagram for a POS"],
+    km: "អានផែនការរបស់ខ្ញុំ។ គូរ Database Diagram 1 សម្រាប់ POS៖ មុខទំនិញ ស្តុក ការលក់ ការបង់ប្រាក់ និងបុគ្គលិក។ បង្ហាញថា តារាងនីមួយៗកត់អ្វី ហើយភ្ជាប់គ្នាយ៉ាងណា។ ដាក់ឧទាហរណ៍ 1 ជួរ ក្នុងតារាងនីមួយៗ។ កុំទាន់ធ្វើប្រព័ន្ធ។",
+    en: "Read my plan. Draw 1 database diagram for a POS: products, stock, sales, payments and staff. Show what each table keeps and how they link. Add 1 example row to each table. Do not build the system yet." },
   { id: "ui", step: "designing", title: ["ឱ្យ AI រៀនពី UI", "Let AI learn from a UI"],
     km: "នេះជា UI ដែលខ្ញុំចូលចិត្ត [រូបលើទូរស័ព្ទ និងកុំព្យូទ័រ]។ រៀនពីប្លង់ ពណ៌ ចន្លោះ និងអក្សរ។ កុំចម្លងរូប logo ឬអក្សររបស់គេ។ ប្រើផែនការរបស់ខ្ញុំ ធ្វើរូបសាក 2 នៃអេក្រង់ដំបូង ទាំងលើទូរស័ព្ទ និងកុំព្យូទ័រ ឱ្យខ្ញុំជ្រើស។ កុំទាន់ធ្វើទំព័រពេញ។",
     en: "This is a UI I like [phone and computer pictures]. Learn the layout, colours, spacing and text. Do not copy their photos, logo or words. Use my plan and make 2 previews of the first screen, on phone and computer, for me to choose. Do not build the full page yet." },
+  { id: "ui-pos", step: "designing", kind: true, title: ["ឱ្យ AI រៀនពី UI សម្រាប់ POS", "Let AI learn from a UI, for a POS"],
+    km: "នេះជាអេក្រង់ POS ដែលខ្ញុំចូលចិត្ត [រូបអេក្រង់]។ រៀនពីប្លង់ ពណ៌ និងទំហំប៊ូតុង។ កុំចម្លង logo ឬរូបរបស់គេ។ ប្រើផែនការរបស់ខ្ញុំ ធ្វើរូបសាក 2 នៃអេក្រង់លក់ លើថេប្លេត និងទូរស័ព្ទ ឱ្យខ្ញុំជ្រើស។ ប៊ូតុងធំ ចុចលឿន។ កុំទាន់ធ្វើពេញ។",
+    en: "This is a POS screen I like [screenshot]. Learn the layout, colours and button size. Do not copy their logo or photos. Use my plan and make 2 previews of the selling screen, on tablet and phone, for me to choose. Big buttons, fast to tap. Do not build it all yet." },
   { id: "responsive", step: "designing", title: ["ត្រូវនឹងគ្រប់អេក្រង់", "Fit every screen"],
     km: "ធ្វើឱ្យ Responsive៖ ទូរស័ព្ទ ថេប្លេត និងកុំព្យូទ័រ។",
     en: "Make it responsive: phone, tablet and computer." },
   { id: "build", step: "developing", title: ["ឱ្យ AI បង្កើត", "Let AI build"],
     km: "អានផែនការ Design Diagram, Database Diagram និង UI ដែលខ្ញុំភ្ជាប់។ ប្រាប់ខ្ញុំសិនថា អ្នកយល់អ្វីពីរូបទាំង 2។ បន្ទាប់មក ធ្វើតែកំណែទី 1 ឱ្យ Responsive។ ប្រើតែរូប និងតម្លៃរបស់ខ្ញុំ។ អ្វីដែលខ្វះ សរសេរថា [ត្រូវបំពេញ]។ ធ្វើម្តងមួយផ្នែក ហើយបង្ហាញខ្ញុំមុនធ្វើបន្ត។",
     en: "Read the plan, design diagram, database diagram and UI I attached. First tell me what you understand from the 2 diagrams. Then build only version 1, responsive. Use only my photos and prices. Write [to fill in] for anything missing. Build one part at a time and show me before you go on." },
+  { id: "build-landing", step: "developing", kind: true, title: ["ឱ្យ AI បង្កើត Landing page", "Let AI build the landing page"],
+    km: "អានផែនការ Design Diagram និង UI ដែលខ្ញុំភ្ជាប់។ ប្រាប់ខ្ញុំសិនថា អ្នកយល់អ្វី។ បន្ទាប់មក ធ្វើតែកំណែទី 1 ឱ្យ Responsive។ ប្រើតែរូប និងតម្លៃរបស់ខ្ញុំ។ អ្វីដែលខ្វះ សរសេរថា [ត្រូវបំពេញ]។ ធ្វើម្តងមួយផ្នែក ហើយបង្ហាញខ្ញុំមុនធ្វើបន្ត។",
+    en: "Read the plan, design diagram and UI I attached. First tell me what you understand. Then build only version 1, responsive. Use only my photos and prices. Write [to fill in] for anything missing. Build one part at a time and show me before you go on." },
   { id: "change", step: "developing", title: ["កែឱ្យល្អជាងមុន", "Improve"],
     km: "នៅត្រង់ [កន្លែងណា] ខ្ញុំចង់បាន [បែបណា]។ កុំប៉ះកន្លែងផ្សេង។",
     en: "At [where], I want [what]. Do not touch the rest." },
@@ -81,6 +100,9 @@ const PROMPTS = [
   { id: "publish", step: "launching", title: ["រៀបចំដាក់អនឡាញ", "Get ready to publish"],
     km: "រៀបចំគេហទំព័រជាឯកសារ index.html តែមួយ សម្រាប់ដាក់អនឡាញ។",
     en: "Prepare the website as one index.html file, ready to publish." },
+  { id: "host", step: "launching", title: ["ជ្រើស hosting សម្រាប់ប្រព័ន្ធ", "Choose hosting for a system"],
+    km: "ប្រព័ន្ធរបស់ខ្ញុំមាន Frontend, Backend និង Database។ ប្រៀបធៀប hosting 2 កន្លែង៖ ថ្លៃក្នុងមួយខែ ភាពងាយ សុវត្ថិភាព និង Backup។ ណែនាំ 1 ហើយប្រាប់ហេតុផល។ បន្ទាប់មក នាំខ្ញុំម្តងមួយជំហាន។ កុំឱ្យខ្ញុំដាក់ពាក្យសម្ងាត់ក្នុងការសន្ទនា។",
+    en: "My system has a frontend, backend and database. Compare 2 hosting choices: cost per month, how easy, security and backup. Recommend 1 and say why. Then lead me one step at a time. Never ask me to put a password in the chat." },
   { id: "domain", step: "launching", title: ["ភ្ជាប់ domain", "Connect a domain"],
     km: "ខ្ញុំទិញ domain រួចហើយ។ ប្រាប់ខ្ញុំម្តងមួយជំហាន ដើម្បីភ្ជាប់វា។",
     en: "I bought a domain. Tell me one step at a time how to connect it." },
@@ -89,84 +111,145 @@ const PROMPTS = [
     en: "[How many] people use it now. Next I want [one thing]." }
 ];
 
-// kind: tap (find the part), plan (8 questions), pick (good or not good), page (the broken page), todo (steps to do).
-const PRACTICES = [
-  { n: 1, kind: "tap", on: "cafe", title: ["រកផ្នែកនៃទំព័រ", "Find the parts of a page"], ask: [
-    { part: "header", q: ["ចុចលើ Header", "Tap the header"] },
-    { part: "hero", q: ["ចុចលើ Hero ផ្នែកធំខាងលើ", "Tap the hero, the big part at the top"] },
-    { part: "button", q: ["ចុចលើប៊ូតុងសំខាន់", "Tap the main button"] },
-    { part: "card", q: ["ចុចលើកាតផលិតផលមួយ", "Tap one product card"] },
-    { part: "form", q: ["ចុចលើ Form ប្រអប់បំពេញ", "Tap the form"] },
-    { part: "footer", q: ["ចុចលើ Footer", "Tap the footer"] }
+// The three kinds of website a student can follow. uses: the parts of the system map it needs.
+// now / later: its functions. flow: what happens when someone uses it.
+const KINDS = [
+  { id: "landing", icon: "page", name: "Landing page", km: "ទំព័រណែនាំ 1 ទំព័រ", about: ["បង្ហាញហាង មុខទំនិញ និងតម្លៃ។ ភ្ញៀវចុច Telegram មកអ្នក", "Shows your shop, products and prices. Customers tap to reach you on Telegram"],
+    level: ["រៀនមុនគេ", "Learn this first"], first: ["អ្នកទើបចាប់ផ្តើម ឬហាងដែលមិនទាន់មានគេហទំព័រ", "Beginners, and shops with no website yet"],
+    time: ["1 ទៅ 4 ម៉ោង", "1 to 4 hours"], timeNote: ["កំណែដំបូង ពេលរូបថត និងតម្លៃរួចរាល់។ ជួលគេធ្វើ៖ 1 ទៅ 3 សប្តាហ៍", "First version, when photos and prices are ready. An agency: 1 to 3 weeks"],
+    cost: ["$0", "$0"], costNote: ["Hosting ឥតគិតថ្លៃ។ ចង់បាន .com៖ ប្រហែល $11 ទៅ $13 ក្នុង 1 ឆ្នាំ", "Free hosting. Your own .com: about $11 to $13 a year"],
+    who: ["ភ្ញៀវ", "Customer"], uses: ["domain", "hosting", "frontend", "github", "backup"],
+    now: [["រូបថត និងឈ្មោះហាង", "Photo and shop name"], ["មុខទំនិញ និងតម្លៃ", "Products and prices"], ["ប៊ូតុង Telegram និងទូរស័ព្ទ", "Telegram and phone buttons"], ["ទីតាំង និងម៉ោងបើក", "Map and opening hours"]],
+    later: [["ការកុម្ម៉ង់ក្នុងគេហទំព័រ", "Orders inside the website"], ["គណនីភ្ញៀវ", "Customer accounts"]],
+    flow: [["phone", "ភ្ញៀវបើកតំណ", "Customer opens the link"], ["eye", "មើលរូប និងតម្លៃ", "Sees photos and prices"], ["chat", "ចុច Telegram", "Taps Telegram"], ["check", "អ្នកឆ្លើយ និងលក់", "You reply and sell"]] },
+  { id: "shop", icon: "cart", name: "Online shop", km: "ហាងអនឡាញ មាន Frontend និង Backend", about: ["ភ្ញៀវកុម្ម៉ង់ក្នុងគេហទំព័រ។ ប្រព័ន្ធចាំការកុម្ម៉ង់ និងស្តុក", "Customers order on the website. The system remembers orders and stock"],
+    level: ["រៀនទី 2", "Learn this second"], first: ["ហាងដែលមាន landing page ហើយ និងមានការកុម្ម៉ង់ច្រើន រហូតឆ្លើយ Telegram មិនទាន់", "Shops with a landing page and too many orders to answer on Telegram"],
+    time: ["ប្រហែល 1 ទៅ 3 សប្តាហ៍", "About 1 to 3 weeks"], estimate: true, timeNote: ["នេះជាការប៉ាន់ស្មានរបស់យើង រួមទាំងការសាក។ ជួលគេធ្វើហាងតូច៖ 4 ទៅ 10 សប្តាហ៍", "Our estimate, with testing. An agency, for a small shop: 4 to 10 weeks"],
+    cost: ["ចាប់ពីប្រហែល $7 ក្នុង 1 ខែ", "From about $7 a month"], costNote: ["Hosting តូចបំផុតដែលដំណើរការ Backend និងកន្លែងទុកទិន្នន័យ។ បូក .com", "The smallest hosting that runs a backend, plus a little storage. Add the .com"],
+    who: ["ភ្ញៀវ", "Customer"], uses: ["domain", "firewall", "hosting", "frontend", "backend", "database", "github", "backup"],
+    now: [["មុខទំនិញ ដាក់ក្នុងកន្ត្រក", "Products and a cart"], ["កុម្ម៉ង់ និងគិតតម្លៃសរុប", "Order, with the total"], ["ស្ថានភាព៖ ថ្មី កំពុងធ្វើ រួច", "Status: new, making, ready"], ["ស្តុកចុះដោយខ្លួនឯង", "Stock goes down by itself"], ["គណនីម្ចាស់ និងបុគ្គលិក", "Owner and staff accounts"]],
+    later: [["កាតសមាជិក", "Member card"], ["ហាងច្រើនក្នុងគេហទំព័រ 1", "Many shops in one website"]],
+    flow: [["cart", "ភ្ញៀវកុម្ម៉ង់", "Customer orders"], ["gear", "Backend គិតលុយ និងពិនិត្យស្តុក", "Backend counts the total, checks stock"], ["database", "Database កត់ទុក", "Database saves it"], ["person", "បុគ្គលិកឃើញ ហើយរៀបចំ", "Staff see it and prepare"]] },
+  { id: "pos", icon: "till", name: "POS system", km: "ប្រព័ន្ធគិតលុយក្នុងហាង", about: ["បុគ្គលិកចុចលក់នៅបញ្ជរ។ ម្ចាស់មើលចំណូល និងស្តុក", "Staff sell at the counter. The owner sees sales and stock"],
+    level: ["រៀនចុងក្រោយ", "Learn this last"], first: ["ហាងដែលលក់នៅបញ្ជរ មានបុគ្គលិក និងធ្លាប់ធ្វើគេហទំព័រ 1 ហើយ", "Shops that sell at a counter with staff, after making 1 website"],
+    time: ["ប្រហែល 3 ទៅ 6 សប្តាហ៍", "About 3 to 6 weeks"], estimate: true, timeNote: ["នេះជាការប៉ាន់ស្មានរបស់យើង រួមទាំងការសាក 1 សប្តាហ៍។ ជួលគេធ្វើប្រព័ន្ធផ្ទាល់ខ្លួន៖ 3 ទៅ 6 ខែ ឬយូរជាងនេះ", "Our estimate, with 1 week of testing. A custom system from an agency: 3 to 6 months or more"],
+    cost: ["ចាប់ពីប្រហែល $7 ក្នុង 1 ខែ", "From about $7 a month"], costNote: ["ដូចហាងអនឡាញ។ ថេប្លេត និងម៉ាស៊ីនបោះពុម្ពវិក្កយបត្រ សួរតម្លៃនៅហាងក្បែរអ្នក", "The same as an online shop. For a tablet and receipt printer, ask a shop near you"],
+    who: ["បុគ្គលិក", "Staff"], uses: ["domain", "firewall", "hosting", "frontend", "backend", "database", "github", "backup"],
+    now: [["ចុចមុខទំនិញ ដើម្បីលក់", "Tap a product to sell it"], ["តម្លៃសរុប និងលុយអាប់", "Total and change"], ["សាច់ប្រាក់ ឬ KHQR", "Cash or KHQR"], ["វិក្កយបត្រ", "Receipt"], ["ស្តុក និងចំណូលប្រចាំថ្ងៃ", "Stock and daily sales"], ["គណនីម្ចាស់ និងបុគ្គលិក", "Owner and staff accounts"]],
+    later: [["ហាងច្រើនសាខា", "More than one branch"], ["ពិន្ទុសមាជិក", "Member points"]],
+    flow: [["person", "បុគ្គលិកចុចមុខទំនិញ", "Staff tap the products"], ["gear", "Backend គិតសរុប និងលុយអាប់", "Backend counts total and change"], ["money", "ភ្ញៀវបង់ប្រាក់", "Customer pays"], ["database", "Database កត់ការលក់ និងស្តុក", "Database saves the sale and stock"], ["eye", "ម្ចាស់មើលចំណូល", "Owner sees the sales"]] }
+];
+
+// Where the time and money above come from. Check them again before each new class.
+const SOURCES = { checked: ["ពិនិត្យនៅថ្ងៃទី 28 ខែធ្នូ ឆ្នាំ 2026", "Checked on 28 December 2026"],
+  ai: ["Claude៖ មានកំណែឥតគិតថ្លៃ ឬ Pro $20 ក្នុង 1 ខែ", "Claude: free version, or Pro at $20 a month"],
+  links: [["we.inc", "https://we.inc/blog/how-long-does-it-take-to-build-a-website", ["រយៈពេលធ្វើគេហទំព័រ", "Time to build"]], ["Render", "https://render.com/pricing", ["Hosting ដែលដំណើរការ Backend", "Hosting that runs a backend"]],
+    ["Cloudflare", "https://developers.cloudflare.com/workers/platform/pricing/", ["Hosting សម្រាប់ទំព័រធម្មតា", "Hosting for a simple page"]], ["Claude", "https://claude.com/pricing", ["តម្លៃ AI", "AI price"]]] };
+
+// What the student can write about their own shop. It stays on their device and fills [id:...] in the prompts.
+const SHOP = [
+  { id: "name", ask: ["ឈ្មោះហាង", "Shop name"], hint: "Kafe Sample" },
+  { id: "sell", ask: ["លក់អ្វី?", "What do you sell?"], hint: "កាហ្វេ · coffee" },
+  { id: "place", ask: ["នៅឯណា?", "Where?"], hint: "ភ្នំពេញ · Phnom Penh" },
+  { id: "problem", ask: ["មានបញ្ហាអ្វី?", "What is the problem?"], hint: "រង់ចាំយូរ · a long wait" },
+  { id: "action", ask: ["ចង់ឱ្យគេហទំព័រជួយធ្វើអ្វី?", "What should the website help people do?"], hint: "កុម្ម៉ង់មុន · order first" }
+];
+
+// How a website is made, part by part. lesson: the slides that explain it.
+// In a step, only: the kinds it is for (all if missing). prompt: one id, or one for each kind.
+// after: what it looks like when the part is done, real pages only, in img/steps/. mistake: [what goes wrong, how to avoid it].
+// show: list, map, flow, tables, functions, shop, example or parts (see app.js).
+const PROCESS = [
+  { id: "need", step: "all", lesson: 1, icon: "list", title: ["អ្វីដែលអ្នកត្រូវការ", "What you need"],
+    mistake: [["ចាប់ផ្តើមមុនមានរូបថត និងតម្លៃ។ AI នឹងដាក់អ្វីដែលវាស្មាន", "Starting before you have photos and prices. The AI fills in guesses"], ["ដាក់រូប និងតម្លៃក្នុងថត 1 មុន", "Put photos and prices in 1 folder first"]],
+    steps: [
+    { do: ["រៀបចំរបស់ទាំងនេះសិន", "Get these ready first"], show: "list", list: [
+      { icon: "chat", text: ["គណនី Claude ឬ ChatGPT", "A Claude or ChatGPT account"] },
+      { icon: "computer", text: ["កុំព្យូទ័រ 1 និងទូរស័ព្ទ 1", "1 computer and 1 phone"], only: ["landing", "shop"] },
+      { icon: "tablet", text: ["ថេប្លេត ឬកុំព្យូទ័រ នៅបញ្ជរ", "A tablet or computer at the counter"], only: ["pos"] },
+      { icon: "camera", text: ["រូបថតពិត 5 សន្លឹក", "5 real photos"] },
+      { icon: "money", text: ["មុខទំនិញ 5 និងតម្លៃ", "5 products with prices"], only: ["landing"] },
+      { icon: "money", text: ["មុខទំនិញ តម្លៃ និងចំនួនស្តុក", "Products, prices and stock count"], only: ["shop", "pos"] },
+      { icon: "pin", text: ["ទីតាំង ម៉ោងបើក និងលេខទូរស័ព្ទ", "Place, opening hours and phone number"], only: ["landing", "shop"] },
+      { icon: "person", text: ["ឈ្មោះបុគ្គលិក និងអ្វីដែលម្នាក់ៗធ្វើបាន", "Staff names, and what each one may do"], only: ["shop", "pos"] },
+      { icon: "check", text: ["របៀបទទួលប្រាក់៖ សាច់ប្រាក់ KHQR", "How you take money: cash, KHQR"], only: ["shop", "pos"] },
+      { icon: "server", text: ["ថវិកាប្រចាំខែ សម្រាប់ hosting", "A monthly budget for hosting"], only: ["shop", "pos"] }
+    ] }
   ] },
-  { n: 2, kind: "plan", title: ["ឆ្លើយ 8 សំណួរ ធ្វើជាផែនការ", "Answer 8 questions, get your plan"], ask: [
-    ["អ្នកលក់អ្វី? និយាយក្នុងមួយប្រយោគ", "What do you sell, in one sentence?"],
-    ["ភ្ញៀវរបស់អ្នកជានរណា?", "Who is your customer?"],
-    ["ពួកគេជួបបញ្ហាអ្វី?", "What problem do they have?"],
-    ["ផលិតផល 2 ឬ 3 មុខ និងតម្លៃ", "2 or 3 products, with prices"],
-    ["ភ្ញៀវគួរធ្វើរឿងមួយណា?", "What one action should they take?"],
-    ["ពួកគេទាក់ទងអ្នកតាមណា?", "How do they contact you?"],
-    ["ហេតុអ្វីគេទុកចិត្តអ្នក? (តែការពិត)", "Why should they trust you? Real proof only"],
-    ["អ្នកចូលចិត្តគេហទំព័រមួយណា? ព្រោះអ្វី?", "Which website do you like, and why?"]
+  { id: "plan", step: "planning", lesson: 2, icon: "pen", title: ["សរសេរផែនការ", "Write the plan"],
+    mistake: [["ចង់បានគ្រប់យ៉ាងក្នុងពេលតែមួយ", "Wanting everything at once"], ["ជ្រើសតែអ្វីដែលត្រូវការឥឡូវ។ ឯទៀតទុកពេលក្រោយ", "Choose only what you need now. The rest can wait"]],
+    steps: [
+    { do: ["សរសេរអំពីហាងរបស់អ្នក (មិនបំពេញក៏បាន)", "Write about your shop (you can leave it empty)"], show: "shop" },
+    { do: ["ជ្រើសមុខងារ៖ ឥឡូវ ឬពេលក្រោយ", "Choose the functions: now or later"], show: "functions" },
+    { do: ["ផ្ញើទៅ AI។ វាសួរ អ្នកឆ្លើយ", "Send this to the AI. It asks, you answer"], prompt: { landing: "start-landing", shop: "start-shop", pos: "start-pos" } },
+    { do: ["សួរថ្លៃចំណាយ មុនធ្វើ", "Ask the cost before you build"], prompt: "cost", only: ["shop", "pos"] },
+    { do: ["អានផែនការ ហើយកែអ្វីដែលខុស", "Read the plan and correct what is wrong"] }
   ] },
-  { n: 3, kind: "tap", on: "map", title: ["អ្នកណាធ្វើការងារនេះ?", "Who does this job?"], ask: [
-    { part: "domain", q: ["ឈ្មោះដែលភ្ញៀវវាយ ដូចជា myshop.com", "The name people type, like myshop.com"] },
-    { part: "frontend", q: ["អ្វីដែលភ្ញៀវមើលឃើញ និងចុច", "What customers see and tap"] },
-    { part: "database", q: ["ចងចាំការកុម្ម៉ង់ និងស្តុក", "Remembers the orders and the stock"] },
-    { part: "backend", q: ["គណនាតម្លៃសរុប នៅកន្លែងដែលភ្ញៀវកែមិនបាន", "Counts the total where customers cannot change it"] },
-    { part: "firewall", q: ["រារាំងអ្នករំខាន មុនចូលដល់ហាង", "Stops troublemakers before they reach the shop"] },
-    { part: "hosting", q: ["កន្លែងជួល ដែលឱ្យគេហទំព័របើក 24 ម៉ោង", "The rented space that keeps the site open 24 hours"] },
-    { part: "github", q: ["ចាំគ្រប់កំណែនៃកូដ", "Remembers every version of the code"] },
-    { part: "backup", q: ["ច្បាប់ចម្លងទិន្នន័យ នៅកន្លែងផ្សេង", "A copy of the data, kept somewhere else"] }
-  ],
-  // row: the line that appears (see TABLES in visuals.js). table: the right answer.
-  tables: { title: ["ដាក់ក្នុងតារាងត្រឹមត្រូវ", "Put it in the right table"], ask: [
-    { row: "phone", table: "customers", q: ["លេខទូរស័ព្ទភ្ញៀវ ទុកក្នុងតារាងណា?", "The customer’s phone number: which table?"] },
-    { row: "stock", table: "products", q: ["ស្តុកនៅសល់ប៉ុន្មាន?", "How much stock is left?"] },
-    { row: "total", table: "orders", q: ["តម្លៃសរុបនៃការកុម្ម៉ង់", "The total of an order"] },
-    { row: "status", table: "orders", q: ["ការកុម្ម៉ង់ថ្មី កំពុងធ្វើ ឬរួចរាល់?", "Is the order new, being made, or ready?"] },
-    { row: "role", table: "staff", q: ["ជាម្ចាស់ ឬជាអ្នកលក់?", "Owner or seller?"] },
-    { row: "quantity", table: "items", q: ["ការកុម្ម៉ង់នេះ យកឡាតេប៉ុន្មានកែវ?", "How many lattes are in this order?"] },
-    { row: "order-customer", table: "customers", q: ["ភ្ជាប់ «ការកុម្ម៉ង់» ទៅតារាងណា ដើម្បីដឹងថាអ្នកណាកុម្ម៉ង់?", "Link Orders to which table, to know who ordered?"] },
-    { row: "order-staff", table: "staff", q: ["ភ្ជាប់ «ការកុម្ម៉ង់» ទៅតារាងណា ដើម្បីដឹងថាអ្នកណាទទួល?", "Link Orders to which table, to know who took the order?"] },
-    { row: "item-product", table: "products", q: ["ភ្ជាប់ «មុខក្នុងការកុម្ម៉ង់» ទៅតារាងណា ដើម្បីដឹងថាភេសជ្ជៈអ្វី?", "Link Order items to which table, to know which drink?"] },
-    { row: "item-order", table: "orders", q: ["ចុងក្រោយ៖ ភ្ជាប់ «មុខក្នុងការកុម្ម៉ង់» ទៅតារាងណា ដើម្បីដឹងថាជារបស់ការកុម្ម៉ង់មួយណា?", "Last: link Order items to which table, to know which order they belong to?"] }
-  ] }, then: ["core", "database"] },
-  { n: 4, kind: "pick", title: ["មួយណាល្អជាង?", "Which one is better?"], ask: [
-    { word: "good-or-bad", why: ["លើទូរស័ព្ទ ត្រូវអានបានដោយមិនពង្រីក", "On a phone you must be able to read without zooming"] },
-    { word: "colour", why: ["ពណ៌សំខាន់មួយ ធ្វើឱ្យឃើញប៊ូតុងភ្លាម", "One main colour makes the button easy to see"] },
-    { word: "font", why: ["អក្សរខ្មែរត្រូវការទំហំ និងចន្លោះបន្ទាត់", "Khmer text needs size and space between lines"] },
-    { word: "space", why: ["ចន្លោះទទេជួយឱ្យឃើញអ្វីដែលសំខាន់", "Empty space shows what matters"] },
-    { word: "photo", why: ["រូបថតភ្លឺ និងច្បាស់ ធ្វើឱ្យគេទុកចិត្ត", "A bright, sharp photo builds trust"] }
-  ], then: ["ui"] },
-  { n: 5, kind: "todo", title: ["បង្កើតហាងហាត់ កំណែទី 1", "Build version 1 of a practice shop"], ask: [
-    { do: ["យកផែនការពីលំហាត់ទី 2 ដាក់ក្នុង AI", "Copy your plan from practice 2 into the AI"], link: "practice-2" },
-    { do: ["ដាក់ Design Diagram, Database Diagram និង UI ដែលអ្នកជ្រើស", "Add your design diagram, database diagram and the UI you chose"] },
-    { do: ["ឱ្យ AI អានសិន ហើយបង្កើតតែមួយផ្នែក", "Let AI read first, then build one part only"], prompt: "build" },
-    { do: ["បើកលើទូរស័ព្ទ ហើយមើល", "Open it on your phone and look"] },
-    { do: ["ល្អហើយ រក្សាទុកកំណែ មុនធ្វើផ្នែកបន្ទាប់", "Happy with it? Save this version before the next part"], prompt: "save" }
+  { id: "core", step: "designing", lesson: 3, icon: "server", title: ["Design Diagram និង Database Diagram", "Design diagram and database diagram"],
+    mistake: { landing: [["បង់ថ្លៃ Database ដែលមិនត្រូវការ", "Paying for a database you do not need"], ["ប្រើ Telegram សិន", "Use Telegram first"]],
+      shop: [["ឱ្យ AI បង្កើតភ្លាម ដោយគ្មាន diagram", "Letting AI build at once, with no diagram"], ["គូរ diagram 2 មុន ហើយពិនិត្យថា ការកុម្ម៉ង់ 1 ត្រូវកត់អ្វីខ្លះ", "Draw the 2 diagrams first. Check what 1 order must save"]],
+      pos: [["ការលក់មិនកត់ថា អ្នកណាលក់ និងនៅម៉ោងណា", "A sale does not say who sold it and when"], ["ដាក់បុគ្គលិក និងម៉ោង ក្នុងតារាងការលក់", "Put staff and time in the sales table"]] },
+    steps: [
+    { do: ["មើលថា ផ្នែកទាំងអស់ភ្ជាប់គ្នាយ៉ាងណា", "See how it all connects"], show: "flow" },
+    { do: ["គូរ Design Diagram។ ពណ៌ទឹកក្រូច គឺត្រូវការ", "Draw the design diagram. Orange means needed"], show: "map", prompt: "core" },
+    { do: ["គូរ Database Diagram។ ជួរពណ៌ទឹកក្រូច គឺការភ្ជាប់", "Draw the database diagram. Orange lines are links"], show: "tables", prompt: { shop: "database", pos: "database-pos" }, only: ["shop", "pos"] },
+    { do: ["Database៖ មិនទាន់ត្រូវការ។ ភ្ញៀវផ្ញើសារមក Telegram ដោយផ្ទាល់", "Database: not needed yet. Customers write to you on Telegram"], only: ["landing"] }
   ] },
-  { n: 6, kind: "page", title: ["កែទំព័រដែលខូច", "Fix the broken page"], page: "practice/cafe-order.html", ask: [
-    { do: ["ចុច + ពីរដង រួចចុច − ម្តង។ មើលតម្លៃសរុប", "Tap + twice, then − once. Look at the total"] },
-    { do: ["ចម្លងកូដនៃទំព័រ ដាក់ក្នុង AI", "Copy the code of the page into the AI"], copyPage: true },
-    { do: ["ប្រាប់ AI ថាអ្នកចុចអ្វី ហើយឃើញអ្វី", "Tell the AI what you pressed and what you saw"], prompt: "fix" },
-    { do: ["សាកម្តងទៀត។ + ពីរដង និង − ម្តង ត្រូវបានតម្លៃ 1 កែវ", "Try again. + twice and − once must give the price of 1 cup"] },
-    { do: ["សាក 6 យ៉ាង លើហាងហាត់របស់អ្នក", "Do the 6 tests on your own practice shop"], link: "check" },
-    { do: ["Backup ម្តង ហើយសាកយកមកវិញ", "Back up once, then try restoring it"], prompt: "backup" }
+  { id: "ui", step: "designing", lesson: 4, icon: "photo", title: ["UI និង Responsive", "UI and responsive"],
+    after: { landing: { wide: "landing-ui-pc", tall: "landing-ui-ph", text: ["UI ដែលបានជ្រើស លើកុំព្យូទ័រ និងទូរស័ព្ទ", "The chosen UI on a computer and a phone"] },
+      shop: { wide: "shop-ui-pc", tall: "shop-ui-ph", text: ["ទំព័រហាង លើកុំព្យូទ័រ និងទូរស័ព្ទ", "The shop page on a computer and a phone"] },
+      pos: { wide: "pos-ui-pc", tall: "pos-ui-ph", text: ["អេក្រង់លក់ លើថេប្លេត និងទូរស័ព្ទ", "The selling screen on a tablet and a phone"] } },
+    mistake: { landing: [["ស្អាតលើកុំព្យូទ័រ តែអានពិបាកលើទូរស័ព្ទ", "Nice on a computer, hard to read on a phone"], ["មើលលើទូរស័ព្ទមុន", "Look at it on a phone first"]],
+      shop: [["ស្អាតលើកុំព្យូទ័រ តែអានពិបាកលើទូរស័ព្ទ", "Nice on a computer, hard to read on a phone"], ["មើលលើទូរស័ព្ទមុន", "Look at it on a phone first"]],
+      pos: [["ប៊ូតុងតូច។ បុគ្គលិកចុចខុសពេលមមាញឹក", "Small buttons. Staff tap the wrong one when it is busy"], ["ប៊ូតុងធំ មានរូប និងតម្លៃ", "Big buttons with a photo and price"]] },
+    steps: [
+    { do: ["រក UI 1 ដែលអ្នកចូលចិត្ត។ ថតអេក្រង់លើទូរស័ព្ទ និងកុំព្យូទ័រ", "Find 1 UI you like. Take a screenshot on a phone and a computer"], only: ["landing", "shop"] },
+    { do: ["រក POS 1 ដែលមើលងាយ។ ថតអេក្រង់", "Find 1 POS that is easy to read. Take a screenshot"], only: ["pos"] },
+    { do: ["ឱ្យ AI រៀនពីវា រួចជ្រើស 1 ក្នុងចំណោម 2", "Let AI learn from it, then choose 1 of 2"], prompt: { landing: "ui", shop: "ui", pos: "ui-pos" } },
+    { do: ["ធ្វើឱ្យត្រូវនឹងគ្រប់អេក្រង់", "Make it fit every screen"], prompt: "responsive" }
   ] },
-  { n: 7, kind: "todo", title: ["ពិនិត្យមុនដាក់អនឡាញ", "Check before you go online"], ask: [
-    { do: ["បើកគេហទំព័ររបស់អ្នកលើទូរស័ព្ទ ថេប្លេត និងកុំព្យូទ័រ", "Open your website on a phone, a tablet and a computer"], prompt: "screens" },
-    { do: ["គូសបញ្ជីពិនិត្យឱ្យគ្រប់", "Tick every line of the checklist"], link: "check" },
+  { id: "build", step: "developing", lesson: 5, icon: "gear", title: ["ឱ្យ AI បង្កើត", "Let AI build"],
+    after: { landing: { wide: "landing-build-pc", tall: "landing-build-ph", text: ["ម៉ឺនុយ តម្លៃ ទីតាំង និងប៊ូតុង Telegram រួចរាល់", "Menu, prices, place and Telegram button are ready"] },
+      shop: { wide: "shop-build-pc", tall: "shop-build-ph", text: ["កន្ត្រកដំណើរការ ហើយគិតតម្លៃសរុប", "The cart works and counts the total"] },
+      pos: { wide: "pos-build-pc", text: ["ចុចមុខទំនិញ។ តម្លៃសរុបចេញ", "Tap the products. The total appears"] } },
+    mistake: [["កែ 5 កន្លែងក្នុង 1 សារ រួចរកកំហុសមិនឃើញ", "Changing 5 places in 1 message, then you cannot find the mistake"], ["កែម្តង 1 កន្លែង។ ល្អហើយ រក្សាទុក", "Change 1 place at a time. When it is good, save"]],
+    steps: [
+    { do: ["ឱ្យ AI អានឯកសារទាំងអស់សិន", "Let AI read everything first"], prompt: { landing: "build-landing", shop: "build", pos: "build" } },
+    { do: ["ធ្វើម្តងមួយផ្នែក។ មើល រួចចាំបន្ត", "One part at a time. Look, then go on"], show: "parts", parts: {
+      landing: [["Header + Hero", "Top of the page"], ["មុខទំនិញ និងតម្លៃ", "Products and prices"], ["ប៊ូតុង Telegram", "Telegram button"], ["Footer", "Hours and place"]],
+      shop: [["ទំព័រមុខទំនិញ", "Product page"], ["កន្ត្រក និងការកុម្ម៉ង់", "Cart and order"], ["Database និងស្តុក", "Database and stock"], ["ទំព័របុគ្គលិក", "Staff page"], ["គណនី និងសិទ្ធិ", "Accounts and roles"]],
+      pos: [["អេក្រង់លក់", "Selling screen"], ["បង់ប្រាក់ និងលុយអាប់", "Payment and change"], ["Database និងស្តុក", "Database and stock"], ["វិក្កយបត្រ", "Receipt"], ["ចំណូលប្រចាំថ្ងៃ", "Daily sales"], ["គណនី និងសិទ្ធិ", "Accounts and roles"]] } },
+    { do: ["ចង់កែ? ប្រាប់តែ 1 កន្លែង", "Want a change? Say only 1 place"], prompt: "change" },
+    { do: ["ល្អហើយ? រក្សាទុក មុនធ្វើបន្ត", "Happy? Save it before you go on"], prompt: "save" }
+  ] },
+  { id: "test", step: "testing", lesson: 6, icon: "check", title: ["សាក កែ និង Backup", "Test, fix, back up"],
+    after: { landing: { tall: "landing-test-ph", text: ["ចុចប៊ូតុង។ សារត្រៀមរួចសម្រាប់ Telegram", "Tap the button. The Telegram message is ready"] },
+      shop: { wide: "shop-test-pc", tall: "shop-sent-ph", text: ["ភ្ញៀវបានលេខ #1។ បុគ្គលិកឃើញការកុម្ម៉ង់ដដែល", "The customer gets #1. Staff see the same order"] },
+      pos: { wide: "pos-test-pc", text: ["ចំណូលថ្ងៃនេះ ត្រូវនឹងអ្វីដែលបានលក់", "Today’s sales match what was sold"] } },
+    mistake: [["ជឿថា AI និយាយថារួច", "Believing the AI when it says “done”"], ["ចុចដោយដៃខ្លួនឯង ពីដើមដល់ចប់", "Press everything yourself, from start to end"]],
+    steps: [
+    { do: ["សាកដូចជាភ្ញៀវពិត", "Test it like a real customer"], show: "list", link: "check", only: ["landing"], list: [
+      { icon: "phone", text: ["បើកលើទូរស័ព្ទ ហើយបង្វិលផ្តេក", "Open it on a phone, then turn it"] }, { icon: "chat", text: ["ចុច Telegram និងលេខទូរស័ព្ទ", "Tap Telegram and the phone number"] }, { icon: "money", text: ["ប្រៀបធៀបតម្លៃ ជាមួយបញ្ជីរបស់អ្នក", "Compare prices with your list"] }] },
+    { do: ["សាកដូចជាភ្ញៀវ រួចដូចជាបុគ្គលិក", "Test as a customer, then as staff"], show: "list", link: "check", only: ["shop"], list: [
+      { icon: "cart", text: ["កុម្ម៉ង់ 1 ដល់ចប់។ តម្លៃសរុបត្រូវទេ?", "Order once to the end. Is the total right?"] }, { icon: "database", text: ["ស្តុកចុះ 1 ទេ?", "Did the stock go down by 1?"] }, { icon: "key", text: ["ចូលជាបុគ្គលិក។ ត្រូវកែតម្លៃមិនបាន", "Sign in as staff. You must not be able to change prices"] }] },
+    { do: ["សាកលក់មួយថ្ងៃ ដោយមិនប្រើលុយពិត", "Pretend to sell for a day, without real money"], show: "list", link: "check", only: ["pos"], list: [
+      { icon: "till", text: ["លក់ 3 មុខ។ សរុប និងលុយអាប់ត្រូវទេ?", "Sell 3 things. Are total and change right?"] }, { icon: "money", text: ["ចំណូលក្នុងប្រព័ន្ធ ស្មើលុយក្នុងថតទេ?", "Do the sales equal the money in the drawer?"] }, { icon: "key", text: ["ចូលជាបុគ្គលិក។ ត្រូវកែតម្លៃមិនបាន", "Sign in as staff. You must not be able to change prices"] }, { icon: "share", text: ["បិទអ៊ីនធឺណិត។ ការលក់បាត់ទេ?", "Turn off the internet. Is a sale lost?"] }] },
+    { do: ["ឃើញកំហុស? ប្រាប់ AI ថាអ្នកធ្វើអ្វី ហើយឃើញអ្វី", "Found a mistake? Tell the AI what you did and what you saw"], prompt: "fix", show: "example" },
+    { do: ["Backup រួចសាកយកមកវិញម្តង", "Back up, then try restoring it once"], prompt: "backup" }
+  ] },
+  { id: "launch", step: "launching", lesson: 7, icon: "upload", title: ["ដាក់អនឡាញ", "Go online"],
+    mistake: { landing: [["ភ្លេចចុច Claim។ ទំព័របាត់", "Forgetting to press Claim. The page is gone"], ["ចុច Claim ក្នុង 60 នាទី", "Press Claim within 60 minutes"]],
+      shop: [["ដាក់លើ hosting ដែលមិនរក្សាទិន្នន័យ។ ការកុម្ម៉ង់បាត់", "Hosting that does not keep data. Orders are lost"], ["សួរថា ទិន្នន័យនៅទេ ក្រោយបើកឡើងវិញ? រួចសាក", "Ask: is the data still there after a restart? Then try it"]],
+      pos: [["បោះបង់បញ្ជីក្រដាសនៅថ្ងៃដំបូង", "Throwing away the paper list on day 1"], ["ប្រើទាំង 2 រយៈពេល 1 សប្តាហ៍", "Use both for 1 week"]] },
+    steps: [
     { do: ["ឱ្យ AI ពិនិត្យ ហើយបង្ហាញភស្តុតាង", "Let AI check, and show proof"], prompt: "proof" },
-    { do: ["មើលគ្រូដាក់អនឡាញ រួចសាកតំណលើទូរស័ព្ទរបស់អ្នក", "Watch the teacher publish, then try the link on your phone"] }
-  ] },
-  { n: 8, kind: "todo", title: ["គេហទំព័រសម្រាប់អាជីវកម្មរបស់អ្នក", "A website for your own business"], ask: [
-    { step: "planning", do: ["ឆ្លើយ 8 សំណួរ សម្រាប់អាជីវកម្មពិត", "Answer the 8 questions for your real business"], link: "practice-2" },
-    { step: "designing", do: ["គូរ Design Diagram និង Database Diagram", "Draw the design diagram and the database diagram"], link: "practice-3" },
-    { step: "designing", do: ["បង្ហាញ UI ដែលអ្នកចូលចិត្តទៅ AI", "Show the AI a UI you like"], prompt: "ui" },
-    { step: "developing", do: ["បង្កើតម្តងមួយផ្នែក", "Build one part at a time"], prompt: "build" },
-    { step: "testing", do: ["សាក 6 យ៉ាង រួចឱ្យមនុស្សពិត 1 នាក់សាក", "Do the 6 tests, then let 1 real person try"], link: "check", prompt: "fix" },
-    { step: "launching", do: ["ដាក់អនឡាញ រួចបើកតំណលើទូរស័ព្ទ", "Go online, then open the link on your phone"], prompt: "publish" }
+    { do: ["យកឯកសារ index.html", "Get the index.html file"], prompt: "publish", only: ["landing"] },
+    { do: ["អូសវាទៅ cloudflare.com/drop ហើយចុច Claim ក្នុង 60 នាទី", "Drag it to cloudflare.com/drop and press Claim within 60 minutes"], only: ["landing"] },
+    { do: ["ជ្រើស hosting ដែលដំណើរការ Backend និង Database បាន", "Choose hosting that can run the backend and the database"], prompt: "host", only: ["shop", "pos"] },
+    { do: ["ភ្ជាប់ឈ្មោះ domain របស់អ្នក", "Connect your own domain name"], prompt: "domain", only: ["landing", "shop"] },
+    { do: ["បើកតំណលើទូរស័ព្ទ រួចផ្ញើឱ្យភ្ញៀវ 3 នាក់", "Open the link on your phone, then send it to 3 customers"], only: ["landing"] },
+    { do: ["បើកតំណលើទូរស័ព្ទ រួចកុម្ម៉ង់ពិត 1", "Open the link on your phone and place 1 real order"], only: ["shop"] },
+    { do: ["ប្រើជាមួយបញ្ជីក្រដាស 1 សប្តាហ៍ រួចប្រៀបធៀប", "Use it next to your paper list for 1 week, then compare"], only: ["pos"] }
   ] }
 ];
 

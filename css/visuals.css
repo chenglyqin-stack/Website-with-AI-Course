@@ -208,9 +208,6 @@
 .vis .tb b { display:block; background:#1E7A74; color:#fff; padding:.6rem 1rem; line-height:1.45; font-size:1.1rem }
 .vis .tb>span { display:block; padding:.5rem 1rem; line-height:1.45; border-top:1px solid #E6E0D8 }
 .vis .tb .to { background:#FBE8D8; color:#8C4413; font-weight:700 }
-.vis .tb .new { box-shadow:inset .4rem 0 0 #D67A34 }
-.vis button.tb { min-height:9rem; display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start }
-.vis button.tb:hover { box-shadow:0 0 0 .25rem rgba(30,122,116,.2) }
 .vis .lk { display:grid; grid-template-columns:1fr auto 1fr; gap:1rem; align-items:center; max-width:40rem; font-size:1.15rem }
 .vis .lk i { font:400 2.4rem/1 Outfit,"DejaVu Sans"; color:#D67A34 }
 .vis .rt.all th:first-child { background:#1E7A74 }
@@ -221,7 +218,6 @@
   .vis .db { grid-template-columns:1fr 1fr; gap:.6rem }
   .vis .tb b { font-size:.95rem; padding:.5rem .7rem }
   .vis .tb>span { font-size:.92rem; padding:.4rem .7rem }
-  .vis button.tb { min-height:7rem }
   .vis .lk { gap:.4rem }
   .vis .lk i { font-size:1.6rem }
 }
