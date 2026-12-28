@@ -27,7 +27,7 @@ Everything here can be read by anyone who opens the website. Do not add practice
 
 ## Hosting on GitHub Pages
 
-The site works under a project address such as `https://<account>.github.io/website-with-ai-course/`. All paths are relative; keep them that way. `.nojekyll` tells GitHub to serve the files as they are.
+The site is live at https://chenglyqin-stack.github.io/Website-with-AI-Course/ (the capital letters matter). Every push to this branch updates it. All paths are relative; keep them that way. `.nojekyll` tells GitHub to serve the files as they are.
 To turn it on: Settings, Pages, Deploy from a branch, choose the branch and `/ (root)`. A free account needs a public repository.
 A public repository also shows every earlier version. To open only some lessons, publish from a new repository that holds only those files.
 
