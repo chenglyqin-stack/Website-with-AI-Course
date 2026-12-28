@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kafe Sample · Order before you come</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FBFAF7;color:#241B17;font:16px/1.6 "Kantumruy Pro",Outfit,sans-serif}
+main,header,footer{max-width:560px;margin:0 auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;min-height:60px}
+header b{font-size:18px}header a{color:#11514D;font-weight:600;padding:10px 0}
+.hero{background:#1E7A74;color:#fff;border-radius:16px;padding:24px 20px}
+.hero h1{font-size:25px;line-height:1.5;margin:0 0 4px}
+small{display:block;font-family:Outfit,sans-serif;font-size:14px;line-height:1.45;color:#6B5F57}.hero small{color:#DCEFEC}
+h2{font-size:20px;margin:26px 0 8px}
+.d{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border-top:1px solid #E6E0D8;padding:12px 0}
+.cup{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:44px;height:44px;border-radius:10px;border:1px solid #1E7A74;background:#fff;color:#11514D;font-size:22px;cursor:pointer}
+.q span{min-width:24px;text-align:center;font-weight:600}
+label{display:block;font-weight:600;margin-top:18px}
+input{width:100%;height:48px;border:1px solid #8b7f76;border-radius:10px;padding:0 14px;font:inherit;background:#fff}
+.sum{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:18px 0 10px}
+#go{width:100%;min-height:54px;border:0;border-radius:12px;background:#A8551C;color:#fff;font:700 18px "Kantumruy Pro",Outfit,sans-serif;cursor:pointer}
+#msg{white-space:pre-line;min-height:28px;color:#9b2c1c;margin:8px 0 0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #D67A34;outline-offset:2px}
+footer{color:#6B5F57;font-size:14px;padding-top:22px;padding-bottom:30px}
+@media(min-width:860px){main,header,footer{max-width:1040px}.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:52px;align-items:start}.side{position:sticky;top:24px}.cols>div>:first-child{margin-top:26px}}
+</style>
+</head>
+<body>
+<header><b>Kafe Sample</b><a href="#menu">ម៉ឺនុយ</a></header>
+<main>
+<section class="hero"><h1>កុម្ម៉ង់មុន មកដល់យកបានភ្លាម</h1><small>Order first, pick up when you arrive</small></section>
+<div class="cols"><div><h2 id="menu">ម៉ឺនុយ <small>Menu</small></h2>
+<div id="list"></div>
+</div><div class="side"><label for="name">ឈ្មោះអ្នកយក <small>Name for pick-up</small></label>
+<input id="name" maxlength="40" autocomplete="name">
+<div class="sum"><span>សរុប</span><span id="total">$0.00</span></div>
+<button id="go" type="button">កុម្ម៉ង់តាម Telegram</button>
+<p id="msg" role="status"></p></div></div>
+</main>
+<footer>ហាងគំរូសម្រាប់ថ្នាក់រៀន coHub។ មិនមែនហាងពិតទេ។<small>A sample shop for the coHub class. Not a real shop.</small></footer>
+<script>
+// Change these lines for your own shop.
+const SHOP = { telegram: "" };   // your Telegram username, without @
+const DRINKS = [
+  { km: "អេសប្រេសសូ", en: "Espresso", price: 1.50, photo: "50% 40%" },
+  { km: "ឡាតេ", en: "Latte", price: 2.25, photo: "20% 60%" },
+  { km: "អាមេរិកាណូ", en: "Americano", price: 1.75, photo: "60% 90%" }
+];
+
+const count = DRINKS.map(() => 0);
+let total = 0;
+const el = id => document.getElementById(id);
+
+DRINKS.forEach((d, i) => {
+  const row = document.createElement("div");
+  row.className = "d";
+  row.innerHTML = `<img class="cup" src="../img/coffee.jpg" alt="" style="object-position:${d.photo}">
+    <div><b>${d.km}</b><small>${d.en} · $${d.price.toFixed(2)}</small></div>
+    <div class="q"><button type="button" aria-label="Remove ${d.en}">−</button><span>0</span><button type="button" aria-label="Add ${d.en}">+</button></div>`;
+  const [less, more] = row.querySelectorAll("button");
+  less.onclick = () => change(i, -1, row);
+  more.onclick = () => change(i, 1, row);
+  el("list").append(row);
+});
+
+function change(i, by, row) {
+  if (count[i] + by < 0 || count[i] + by > 20) return;
+  count[i] += by;
+  row.querySelector("span").textContent = count[i];
+  if (by > 0) total += DRINKS[i].price;
+  el("total").textContent = "$" + total.toFixed(2);
+  el("msg").textContent = "";
+}
+
+el("go").onclick = () => {
+  const lines = DRINKS.map((d, i) => count[i] ? `${count[i]} x ${d.en}` : "").filter(Boolean);
+  const name = el("name").value.trim();
+  if (!lines.length) return el("msg").textContent = "សូមជ្រើសភេសជ្ជៈយ៉ាងតិច ១ កែវ។ Please choose at least 1 drink.";
+  if (!name) { el("name").focus(); return el("msg").textContent = "សូមសរសេរឈ្មោះអ្នកយក។ Please write a name."; }
+  const text = `Order for ${name}\n${lines.join("\n")}\nTotal $${total.toFixed(2)}`;
+  if (!SHOP.telegram) return el("msg").textContent = "ទំព័រគំរូ។ ហាងនឹងទទួលសារនេះ៖\nSample page. The shop would receive this:\n\n" + text;
+  window.open(`https://t.me/${SHOP.telegram}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+/* Pictures in the word library. Every rule sits inside .vis so it cannot touch the rest of the site. */
+.vis .fr { overflow:hidden; background:#fff; position:relative; border:1px solid #CFC6BB; border-radius:.8rem }
+.vis .fr.pc { border-top:1.3rem solid #E6E0D8 }
+.vis .fr.pc:before { content:"● ● ●"; position:absolute; left:.7rem; top:-1.22rem; font-size:.6rem; color:#a99e92; letter-spacing:.1em }
+.vis .fr.ph { border:.4rem solid #241B17; border-radius:1.5rem }
+.vis .fr.tab { border:.5rem solid #241B17; border-radius:1.1rem }
+.vis .fi { transform-origin:0 0 }
+.vis .ms { container-type:inline-size; background:#fff; color:#2a1a12; font-size:18px; line-height:1.6 }
+.vis .ms * { box-sizing:border-box }
+.vis .mh { display:flex; justify-content:space-between; align-items:center; padding:16px 32px; font-size:20px }
+.vis .mn i { font-style:normal; margin-left:28px }
+.vis .bg { display:none; font-size:30px; line-height:1 }
+.vis .mr { display:grid; grid-template-columns:1fr 1fr; background:#7A2C1C; color:#fff; align-items:center }
+.vis .mr>div { padding:32px }
+.vis .mr h4 { font-size:40px; line-height:1.45; margin:0 }
+.vis .mr p { margin:10px 0 18px }
+.vis .mr img { height:330px; object-fit:cover }
+.vis .mb { display:inline-block; background:#fff; color:#7A2C1C; font-weight:700; border-radius:10px; padding:10px 26px }
+.vis .mg { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding:28px 32px }
+.vis .mc { border:1px solid #eadfd6; border-radius:12px; overflow:hidden; padding-bottom:12px; position:relative }
+.vis .mc img { height:130px; object-fit:cover; margin-bottom:8px }
+.vis .mc b,.vis .mc small { display:block; padding:0 14px; line-height:1.5 }
+.vis .mc small { color:#7a6a60 }
+.vis .mc strong { display:block; padding:2px 14px; color:#7A2C1C }
+.vis .mf { display:grid; grid-template-columns:auto 1fr 1fr auto; gap:18px; align-items:end; padding:22px 32px; background:#F7EFE8 }
+.vis .mf b { font-size:22px; align-self:center }
+.vis .mf label { font-size:15px }
+.vis .mf label span { display:block; background:#fff; border:1px solid #cdbcae; border-radius:8px; padding:8px 14px; font-size:18px }
+.vis .mf .mb { background:#7A2C1C; color:#fff }
+.vis .mo { display:flex; justify-content:space-between; padding:18px 32px; background:#2a1a12; color:#fff; font-size:16px }
+@container (max-width:900px) {
+  .vis .mg { grid-template-columns:1fr 1fr }
+  .vis .mr h4 { font-size:32px }
+  .vis .mf { grid-template-columns:1fr 1fr }
+  .vis .mf b { grid-column:1/-1 }
+  .vis .mf .mb { grid-column:1/-1; text-align:center }
+}
+@container (max-width:560px) {
+  .vis .mh { padding:14px 18px }
+  .vis .mn { display:none }
+  .vis .bg { display:block }
+  .vis .mr { grid-template-columns:1fr }
+  .vis .mr img { order:-1; height:210px }
+  .vis .mr>div { padding:20px 18px }
+  .vis .mr h4 { font-size:28px }
+  .vis .mb { display:block; text-align:center }
+  .vis .mg { grid-template-columns:1fr; padding:18px; gap:14px }
+  .vis .mc { display:grid; grid-template-columns:120px 1fr; column-gap:4px; padding:0 }
+  .vis .mc img { grid-row:1/4; height:100px; margin:0 }
+  .vis .mc b { padding-top:10px }
+  .vis .mf { grid-template-columns:1fr; padding:18px }
+  .vis .mo { flex-direction:column; gap:4px; padding:18px }
+}
+.vis .fx .mh:not([data-on]),.vis .fx .mr:not([data-on]):not(:has([data-on])),.vis .fx .mc:not([data-on]),.vis .fx .mf:not([data-on]),.vis .fx .mo:not([data-on]) { opacity:.22 }
+.vis .fx [data-on] { outline:6px solid #D67A34; outline-offset:-6px }
+.vis .fx .mb[data-on] { outline-offset:6px }
+.vis .fx .mr:has([data-on]) { background:#d9c3bc }
+.vis .fx .mr:has([data-on])>img,.vis .fx .mr:has([data-on]) h4,.vis .fx .mr:has([data-on]) p { opacity:.3 }
+.vis .ctl { display:flex; gap:.7rem }
+.vis .ctl button { display:flex; gap:.6rem; align-items:center; text-align:left; border:2px solid #CFC6BB; background:#fff; border-radius:.8rem; padding:.4rem .9rem; line-height:1.35; min-height:3rem }
+.vis .ctl .cur { border-color:#1E7A74; background:#DCEFEC }
+.vis .live input { width:calc(100% - 6rem); accent-color:#A8551C; height:2.4rem; vertical-align:middle; margin:.3rem 0 }
+.vis .live output { display:inline-block; width:5.6rem; text-align:right; font:600 1rem Outfit; color:#A8551C }
+.vis .lw { height:25rem; overflow:hidden; display:flex; justify-content:center; align-items:flex-start }
+.vis .three { display:grid; grid-template-columns:1200fr 620fr 400fr; gap:1.1rem; align-items:end }
+.vis figure { margin:0; min-width:0 }
+.vis figcaption { margin-top:.5rem; font-weight:600; line-height:1.4 }
+.vis .three .pc { max-height:24rem }
+.vis .three .tab { max-height:26rem }
+.vis .three .ph { max-height:28rem }
+.vis .gb { display:grid; grid-template-columns:15rem 15rem; gap:3rem; justify-content:center }
+.vis .gb .fr { height:29rem }
+.vis .gb.wide { grid-template-columns:1fr 1fr; gap:1.6rem }
+.vis .gb figcaption .k,.vis .gb figcaption .en { display:inline; margin-left:.3rem }
+.vis .gb .bad figcaption { color:#9b1c14 }
+.vis .gb .good figcaption { color:#1F6B3A }
+.vis .ck { display:grid; grid-template-columns:1fr 1fr; gap:1rem }
+.vis .ck div { display:grid; grid-template-columns:2.4rem 1fr 1.5rem; gap:.9rem; align-items:center; background:#FFFDF9; border:1px solid #E6E0D8; border-radius:1rem; padding:1.2rem 1.1rem; line-height:1.5 }
+.vis .ck .i { width:2.2rem; height:2.2rem; color:#1E7A74 }
+.vis .bx { width:1.5rem; height:1.5rem; border:2px solid #1E7A74; border-radius:.35rem }
+.vis .ck b { font-size:1.12rem }
+.vis .dc { border-radius:1rem; overflow:hidden; background:#fff; border:1px solid #E6E0D8; height:27rem }
+.vis .dc img { height:12rem; object-fit:cover }
+.vis .dc>div { padding:1.4rem }
+.vis .dc h4 { font-size:1.65rem; line-height:1.45; margin:0; color:#241B17 }
+.vis .dc p { font-size:1.05rem; line-height:1.8; margin:.4rem 0 1rem }
+.vis .dc span { display:inline-block; background:#7A2C1C; color:#fff; border-radius:.6rem; padding:.5rem 1.4rem; font-weight:700 }
+.vis .c1.x { background:#ffef5e }
+.vis .c1.x h4 { color:#e3009b }
+.vis .c1.x p { color:#0a7d1c }
+.vis .c1.x span { background:#1746ff; color:#ff0 }
+.vis .c2.x h4 { font-size:1.1rem; line-height:1.05 }
+.vis .c2.x p { font-size:.72rem; line-height:1.1; color:#8a8078 }
+.vis .c3.x>div { padding:.2rem }
+.vis .c3.x h4 { line-height:1.3 }
+.vis .c3.x p { margin:0; line-height:1.4 }
+.vis .c3.x span { padding:0 .3rem; border-radius:0 }
+.vis .c4.x img { filter:blur(4px) brightness(.38) saturate(.5); object-position:0 100%; transform:scale(1.1) }
+.vis .lang { background:#fff; border:1px solid #E6E0D8; border-radius:1.2rem; padding:2rem 2.4rem 3rem }
+.vis .lang button { float:right; border:2px solid #7A2C1C; background:#fff; color:#7A2C1C; border-radius:2rem; padding:.4rem 1.2rem; font-weight:700; min-height:2.8rem }
+.vis .lang h4 { clear:both; font-size:2.6rem; line-height:1.45; margin:0; padding-top:1.4rem }
+.vis .lang p { font-size:1.3rem }
+.vis .lang span { display:inline-block; background:#7A2C1C; color:#fff; border-radius:.7rem; padding:.7rem 2rem; font-weight:700 }
+.vis .sys { text-align:center }
+.vis .top3 { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:.7rem; align-items:center }
+.vis .sys i { font:400 1.8rem/1 Outfit,"DejaVu Sans"; color:#8a7d72; font-style:normal }
+.vis .dn { display:block; margin:.8rem 0 }
+.vis .nd,.vis .hst { background:#FFFDF9; border:2px solid #E0D8CD; border-radius:1rem; padding:1.1rem .6rem; color:#7d7168 }
+.vis .nd .i { width:2.5rem; height:2.5rem }
+.vis .nd b,.vis .nd small { display:block; line-height:1.5 }
+.vis .nd b { font-size:1.15rem; margin-top:.3rem }
+.vis .hst { padding:1rem 1.2rem 1.3rem; background:#F3EEE7 }
+.vis .hl { display:flex; gap:.7rem; align-items:center; margin-bottom:.8rem }
+.vis .nd.on,.vis .hst.on { border-color:#D67A34; background:#FBE8D8; color:#241B17; box-shadow:0 0 0 .3rem rgba(214,122,52,.2) }
+.vis .nd.on .i,.vis .hst.on .hl .i { color:#A8551C }
+.vis .rt { width:100%; border-collapse:separate; border-spacing:.45rem; font-size:1.12rem; line-height:1.5 }
+.vis .rt th { background:#1E7A74; color:#fff; border-radius:.7rem; padding:.7rem }
+.vis .rt th .en { color:#DCEFEC }
+.vis .rt th:first-child { background:none }
+.vis .rt td { background:#FFFDF9; border-radius:.7rem; padding:.75rem 1rem; border:1px solid #E6E0D8 }
+.vis .rt .y,.vis .rt .n { text-align:center; font:700 1.7rem/1 "DejaVu Sans" }
+.vis .rt .y { background:#E3F2E7; color:#1F6B3A }
+.vis .rt .n { background:#FBE3E0; color:#9b1c14 }
+.vis .src { color:#6B5F57; margin:.6rem .5rem 0; font-size:.95rem; line-height:1.5 }
+.vis .kw { display:grid; gap:1.4rem }
+.vis .kw div { display:flex; gap:1.4rem; align-items:center; border-radius:1.2rem; padding:2.2rem; font-size:1.4rem; line-height:1.5 }
+.vis .kw .i { width:4rem; height:4rem }
+.vis .kw .bad,.vis .spd .bad { background:#FBE3E0; color:#8C1D18 }
+.vis .kw .good,.vis .spd .good { background:#E3F2E7; color:#1F5535 }
+.vis .kw .en,.vis .spd .en { color:inherit }
+.vis .kw .k { display:inline }
+.vis .vs { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:.8rem; align-items:center; text-align:center }
+.vis .vs div { border-radius:1rem; padding:2.4rem .6rem; background:#EFEBE5; font:700 2.2rem/1.3 Outfit,"DejaVu Sans" }
+.vis .vs small { display:block; font:500 1.02rem/1.6 "Kantumruy Pro",Outfit }
+.vis .vs .ok { background:#E3F2E7; color:#1F5535 }
+.vis .vs .no { background:#FBE3E0; color:#8C1D18 }
+.vis .vs i { font-style:normal; font-size:1.8rem; color:#8a7d72 }
+.vis .vs p { grid-column:3/6; border:3px solid #1F6B3A; border-top:0; border-radius:0 0 1rem 1rem; padding:1rem; margin:0; display:flex; gap:.8rem; justify-content:center; align-items:center; text-align:left; color:#1F5535; font-weight:600; line-height:1.4 }
+.vis .stp { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem }
+.vis .stp div { background:#FFFDF9; border:1px solid #E6E0D8; border-radius:1.1rem; padding:1.4rem; position:relative }
+.vis .stp em { position:absolute; right:1.2rem; top:.9rem; font:700 2rem/1.2 Outfit; color:#A8551C }
+.vis .stp .i { width:3rem; height:3rem; color:#1E7A74 }
+.vis .stp b { display:block; font-size:1.2rem; line-height:1.55; margin-top:.8rem }
+.vis .find { display:grid; grid-template-columns:1.25fr 1fr; gap:1.1rem }
+.vis .gg { background:#fff; border:1px solid #E6E0D8; border-radius:1rem; padding:1.3rem; display:flex; gap:1rem; line-height:1.5 }
+.vis .gg .i { width:2.2rem; height:2.2rem; color:#A8551C }
+.vis .gg u { text-decoration:none; color:#1a4fb5; font-weight:600; font-size:1.15rem }
+.vis .gg small { display:block }
+.vis .tg { grid-column:2; grid-row:1/3; background:#fff; border:1px solid #E6E0D8; border-radius:1rem; overflow:hidden; padding-bottom:1rem }
+.vis .tg img { height:13rem; object-fit:cover }
+.vis .tg b,.vis .tg small { display:block; padding:.3rem 1rem 0 }
+.vis .spd { display:grid; gap:1.3rem }
+.vis .spd>div { border-radius:1.2rem; padding:1.6rem 2rem; font-size:1.2rem; line-height:1.5 }
+.vis .spd b { font:700 2.6rem/1.2 Outfit }
+.vis .ld { height:1.4rem; background:#fff; border-radius:1rem; overflow:hidden; margin:.7rem 0 }
+.vis .ld s { display:block; height:100%; background:currentColor; border-radius:1rem }
+.vis .fun { display:grid; gap:.8rem; justify-items:center }
+.vis .fun div { background:#1E7A74; color:#fff; border-radius:1rem; padding:1rem 1.6rem; text-align:center; line-height:1.45; font-size:1.15rem }
+.vis .fun div:nth-child(2) { background:#11514D }
+.vis .fun div:nth-child(3) { background:#A8551C }
+.vis .fun b { font:700 2.4rem/1.2 Outfit }
+.vis .fun .en { color:#fff }
+@media screen and (max-width:600px) {
+  .vis .three { grid-template-columns:1fr 1fr }
+  .vis .three figure:first-child { grid-column:1/-1 }
+  .vis .gb,.vis .gb.wide { grid-template-columns:1fr 1fr; gap:.8rem }
+  .vis .gb .fr { height:20rem }
+  .vis .ck,.vis .stp,.vis .find { grid-template-columns:1fr }
+  .vis .tg { grid-column:auto; grid-row:auto }
+  .vis .ctl button { flex:1; flex-direction:column; gap:.2rem; padding:.5rem .3rem; text-align:center; font-size:.92rem }
+  .vis .top3 { gap:.25rem }
+  .vis .nd { padding:.7rem .2rem }
+  .vis .nd b { font-size:.86rem }
+  .vis .nd small { font-size:.8rem }
+  .vis .sys i { font-size:1.1rem }
+  .vis .hst { padding:.8rem .5rem }
+  .vis .rt { font-size:.92rem; border-spacing:.25rem }
+  .vis .rt td,.vis .rt th { padding:.5rem }
+  .vis .kw div { padding:1.2rem; font-size:1.1rem }
+  .vis .kw .i { width:2.6rem; height:2.6rem }
+  .vis .dc { height:auto; min-height:21rem }
+  .vis .dc img { height:7rem }
+  .vis .dc>div { padding:.8rem }
+  .vis .dc h4 { font-size:1.2rem }
+  .vis .dc p { font-size:.92rem }
+  .vis .dc span { padding:.4rem .8rem; font-size:.92rem }
+  .vis .vs { gap:.3rem }
+  .vis .vs div { font-size:1.3rem; padding:1.1rem .2rem }
+  .vis .vs small { font-size:.8rem }
+  .vis .lang { padding:1.2rem }
+  .vis .lang h4 { font-size:1.8rem }
+}
+.vis img { display:block; width:100% }
+.vis figure { margin:0; min-width:0 }
+.vis .en { color:inherit; opacity:.8 }
+/* The same cafe page as a drawing: boxes and lines, before colour and photos */
+.vis .wire .ms * { background:none; color:transparent; border-color:#A9B8B6 }
+.vis .wire .mh, .vis .wire .mr, .vis .wire .mf, .vis .wire .mo { border:2px solid #A9B8B6 }
+.vis .wire :is(.mh b, .mn i, h4 span, p span, .mc b span, .mc small span, .mc strong span, .mf b, .mo span) { background:#D5DEDC; border-radius:6px; box-decoration-break:clone; -webkit-box-decoration-break:clone }
+.vis .wire .mb { background:#1E7A74 }
+.vis .wire img { object-position:-9999px 0 !important; background:linear-gradient(to top right,transparent calc(50% - 1.5px),#A9B8B6 calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)),linear-gradient(to bottom right,transparent calc(50% - 1.5px),#A9B8B6 calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)),#EEF3F2 !important }

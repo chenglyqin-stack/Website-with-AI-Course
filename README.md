@@ -1,0 +1,32 @@
+# Website with AI Course
+
+The course website for students of coHub's Website with AI Course, in Khmer and English.
+It has the lesson slides, a practice for each lesson, a word library, sentences to copy into an AI, and a checklist for going online.
+
+There is nothing to install or build. To see it on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
+
+## Where things are
+
+| To change | Open |
+|---|---|
+| Steps, lessons, sentences, practice, checklist | `js/content.js` |
+| Words | `js/words.js` |
+| Slides | `slides/lesson-1.html` and so on |
+| Colours and layout | `css/site.css` |
+| Pictures in the word library | `js/visuals.js`, `css/visuals.css` |
+
+**Add the slides of a lesson:** put the file in `slides/`, then in `js/content.js` change that lesson's `slides: null` to `slides: "slides/lesson-2.html"`.
+
+**Add a recorded lesson:** change that lesson's `video: null` to the link of the video.
+
+## Keep out of this folder
+
+Everything here can be read by anyone who opens the website. Do not add practice answers, recording scripts, teacher notes, passwords or customer information.
+`practice/cafe-order.html` has one mistake on purpose. Do not fix it here.
+
+## Before it goes public
+
+- A native speaker checks the Khmer. It is an AI draft.
+- Remove the `robots` line from `index.html` if Google should find the site.
+
+Coffee photo: Rachel Michetti, CC0. Fonts: Outfit and Kantumruy Pro, SIL Open Font License.
