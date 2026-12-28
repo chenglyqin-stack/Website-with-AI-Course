@@ -211,9 +211,10 @@ function fit(f){const w=+f.dataset.w,i=f.firstElementChild,s=f.clientWidth/w;i.s
 function all(){$(".fr:not([data-live])").forEach(fit);if(window.setLive)setLive()}addEventListener("resize",all);document.fonts.ready.then(all);all();
 $(".lang button").forEach(b=>b.onclick=e=>{e.stopPropagation();const l=e.target.parentElement;l.classList.toggle("e");const on=l.classList.contains("e");$("[data-e]",l).forEach(x=>{x.dataset.k=x.dataset.k||x.textContent;x.textContent=on?x.dataset.e:x.dataset.k})});
 const S=$(".s");let c=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));const wide=()=>innerWidth>=1000;
-function show(n,full){c=n;S.forEach((s,i)=>s.classList.toggle("now",i===c));$(".r",S[c]).forEach(x=>x.classList.toggle("h",!full));history.replaceState(null,"","#"+(c+1))}
+function show(n,full){c=n;S.forEach((s,i)=>s.classList.toggle("now",i===c));$(".r",S[c]).forEach(x=>x.classList.toggle("h",!full));try{history.replaceState(null,"","#"+(c+1))}catch{}}
+function full(){try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p)p.catch(()=>{})}catch{}}
 function next(){const h=$(".r.h",S[c]);if(h.length)h[0].classList.remove("h");else if(c<S.length-1)show(c+1)}
 function back(){const v=$(".r:not(.h)",S[c]);if($(".r.h",S[c]).length&&v.length)v.at(-1).classList.add("h");else if(c>0)show(c-1,true)}
 show(c,/[?&]all/.test(location.search));
-addEventListener("keydown",e=>{if(!wide()||e.target.matches("input"))return;const k=e.key;if(["ArrowRight","PageDown"," ","ArrowDown"].includes(k)){e.preventDefault();next()}else if(["ArrowLeft","PageUp","ArrowUp"].includes(k)){e.preventDefault();back()}else if(k==="a"||k==="A")show(c,true);else if(k==="f"||k==="F")document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()});
+addEventListener("keydown",e=>{if(!wide()||e.target.matches("input"))return;const k=e.key;if(["ArrowRight","PageDown"," ","ArrowDown"].includes(k)){e.preventDefault();next()}else if(["ArrowLeft","PageUp","ArrowUp"].includes(k)){e.preventDefault();back()}else if(k==="a"||k==="A")show(c,true);else if(k==="f"||k==="F")full()});
 addEventListener("click",e=>{if(wide()&&!e.target.closest("button,input,a"))next()});</script></body></html>
