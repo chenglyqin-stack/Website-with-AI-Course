@@ -1,6 +1,7 @@
 # Website with AI Course
 
 The course website for students of coHub's Website with AI Course, in Khmer and English.
+It is for business owners, CEOs, management teams, and people who want to build technology with AI but have no IT background.
 It has the lesson slides, how three kinds of website are made step by step (landing page, online shop, POS system), a word library, sentences to copy into an AI, and a checklist for going online.
 
 There is nothing to install or build. To see it on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000.

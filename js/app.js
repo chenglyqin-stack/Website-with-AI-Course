@@ -116,6 +116,7 @@ function homePage() {
   <section class="hero">
     <div class="intro">
       <h1>${pair("គេហទំព័រជាមួយ AI", "Website with AI Course")}</h1>
+      <p>${pair("សម្រាប់ម្ចាស់អាជីវកម្ម CEO ក្រុមគ្រប់គ្រង និងអ្នកចង់បង្កើតបច្ចេកវិទ្យាដោយ AI តែគ្មានមូលដ្ឋាន IT។", "For business owners, CEOs, management teams, and people who want to build technology with AI but have no IT background.")}</p>
       <p>${pair("ចុចជំហាននីមួយៗ ដើម្បីមើលហាងកាហ្វេមួយ ក្លាយជាគេហទំព័រ។", "Tap each step to see a cafe become a website.")}</p>
     </div>
     <div class="stage vis" data-step="5">

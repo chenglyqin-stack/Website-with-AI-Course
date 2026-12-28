@@ -28,7 +28,7 @@ const LESSONS = [
     slides: "slides/lesson-6.html", video: null, words: ["bug", "check-it", "responsive", "speed", "good-or-bad", "backup-version", "github"] },
   { n: 7, step: "launching", title: ["ដាក់អនឡាញ", "Go online"], does: ["ពិនិត្យលើ 3 អេក្រង់ ហើយមើលគ្រូដាក់អនឡាញ", "Check 3 screens, watch the teacher publish"],
     slides: "slides/lesson-7.html", video: null, words: ["publish", "domain", "cost", "seo-share-picture", "speed", "order-pay", "measure"] },
-  { n: 8, step: "all", title: ["ធ្វើដោយខ្លួនឯង", "Build it yourself"], does: ["ធ្វើទាំង 5 ជំហាន សម្រាប់អាជីវកម្មរបស់អ្នក។ ចុងក្រោយ មើល AI រៀនពីគេហទំព័រល្បី", "Do all 5 steps for your own business. Last, see AI learn from famous websites"],
+  { n: 8, step: "all", title: ["ធ្វើដោយខ្លួនឯង", "Build it yourself"], does: ["ធ្វើទាំង 5 ជំហាន សម្រាប់អាជីវកម្ម ឬគំនិតរបស់អ្នក។ ចុងក្រោយ មើល AI រៀនពីគេហទំព័រល្បី", "Do all 5 steps for your own business or idea. Last, see AI learn from famous websites"],
     slides: "slides/lesson-8.html", video: null, words: ["responsive", "check-it", "publish"],
     demo: { page: "famous/index.html", title: ["AI រៀនពីគេហទំព័រល្បី", "AI learns from famous websites"] } }
 ];
@@ -47,8 +47,8 @@ const PROMPTS = [
     km: "ខ្ញុំចង់ធ្វើ POS សម្រាប់លក់នៅបញ្ជរ។ {ហាងខ្ញុំឈ្មោះ [name:]។ }ខ្ញុំលក់ [sell:អ្វី] នៅ [place:កន្លែង]។ បញ្ហាឥឡូវ៖ [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យប្រព័ន្ធជួយ [action:ធ្វើអ្វី]។ ត្រូវមាន៖ ចុចលក់ តម្លៃសរុប លុយអាប់ សាច់ប្រាក់ ឬ KHQR វិក្កយបត្រ ស្តុក ចំណូលប្រចាំថ្ងៃ និងគណនីម្ចាស់ បុគ្គលិក។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើប្រព័ន្ធ។",
     en: "I want a POS for selling at the counter. {My shop is called [name:]. }I sell [sell:what] in [place:place]. The problem now: [problem:problem]. I want the system to help with: [action:what]. It needs: tap to sell, total, change, cash or KHQR, receipts, stock, daily sales, and owner and staff accounts. Ask me one question at a time, then write a 1-page plan. Do not build the system yet." },
   { id: "demo", step: "planning", title: ["ឱ្យ AI វិភាគគំរូ", "Let AI study a demo"],
-    km: "ខ្ញុំចូលចិត្តគេហទំព័រនេះ៖ [តំណ]។ សូមវិភាគថា វាមានទំព័រអ្វីខ្លះ ភ្ញៀវធ្វើអ្វីបាន ហើយអ្វីដែលសមនឹងអាជីវកម្មរបស់ខ្ញុំ។ កុំទាន់បង្កើត។",
-    en: "I like this website: [link]. Study which pages it has, what customers can do, and what fits my business. Do not build yet." },
+    km: "ខ្ញុំចូលចិត្តគេហទំព័រនេះ៖ [តំណ]។ សូមវិភាគថា វាមានទំព័រអ្វីខ្លះ ភ្ញៀវធ្វើអ្វីបាន ហើយអ្វីដែលសមនឹងអាជីវកម្ម ឬគំនិតរបស់ខ្ញុំ។ កុំទាន់បង្កើត។",
+    en: "I like this website: [link]. Study which pages it has, what customers can do, and what fits my business or idea. Do not build yet." },
   { id: "cost", step: "planning", title: ["សួរថ្លៃចំណាយ", "Ask the cost"],
     km: "ប្រាប់ថ្លៃចំណាយទាំងអស់ក្នុងមួយខែ និងមួយឆ្នាំ មុនធ្វើ។",
     en: "Tell me all the costs per month and per year before you build." },
@@ -114,8 +114,8 @@ const PROMPTS = [
 // The three kinds of website a student can follow. uses: the parts of the system map it needs.
 // now / later: its functions. flow: what happens when someone uses it.
 const KINDS = [
-  { id: "landing", icon: "page", name: "Landing page", km: "ទំព័រណែនាំ 1 ទំព័រ", about: ["បង្ហាញហាង មុខទំនិញ និងតម្លៃ។ ភ្ញៀវចុច Telegram មកអ្នក", "Shows your shop, products and prices. Customers tap to reach you on Telegram"],
-    level: ["រៀនមុនគេ", "Learn this first"], first: ["អ្នកទើបចាប់ផ្តើម ឬហាងដែលមិនទាន់មានគេហទំព័រ", "Beginners, and shops with no website yet"],
+  { id: "landing", icon: "page", name: "Landing page", km: "ទំព័រណែនាំ 1 ទំព័រ", about: ["បង្ហាញអ្វីដែលអ្នកលក់ ឬធ្វើ។ គេចុច Telegram មកអ្នក", "Shows what you sell or do. People tap to reach you on Telegram"],
+    level: ["រៀនមុនគេ", "Learn this first"], first: ["ចាប់ផ្តើមពីនេះ មានអាជីវកម្ម ឬទើបមានគំនិតក៏បាន។ មិនបាច់ចេះ IT", "Start here, with a business or only an idea. No IT background needed"],
     time: ["1 ទៅ 4 ម៉ោង", "1 to 4 hours"], timeNote: ["កំណែដំបូង ពេលរូបថត និងតម្លៃរួចរាល់។ ជួលគេធ្វើ៖ 1 ទៅ 3 សប្តាហ៍", "First version, when photos and prices are ready. An agency: 1 to 3 weeks"],
     cost: ["$0", "$0"], costNote: ["Hosting ឥតគិតថ្លៃ។ ចង់បាន .com៖ ប្រហែល $11 ទៅ $13 ក្នុង 1 ឆ្នាំ", "Free hosting. Your own .com: about $11 to $13 a year"],
     who: ["ភ្ញៀវ", "Customer"], uses: ["domain", "hosting", "frontend", "github", "backup"],
@@ -123,7 +123,7 @@ const KINDS = [
     later: [["ការកុម្ម៉ង់ក្នុងគេហទំព័រ", "Orders inside the website"], ["គណនីភ្ញៀវ", "Customer accounts"]],
     flow: [["phone", "ភ្ញៀវបើកតំណ", "Customer opens the link"], ["eye", "មើលរូប និងតម្លៃ", "Sees photos and prices"], ["chat", "ចុច Telegram", "Taps Telegram"], ["check", "អ្នកឆ្លើយ និងលក់", "You reply and sell"]] },
   { id: "shop", icon: "cart", name: "Online shop", km: "ហាងអនឡាញ មាន Frontend និង Backend", about: ["ភ្ញៀវកុម្ម៉ង់ក្នុងគេហទំព័រ។ ប្រព័ន្ធចាំការកុម្ម៉ង់ និងស្តុក", "Customers order on the website. The system remembers orders and stock"],
-    level: ["រៀនទី 2", "Learn this second"], first: ["ហាងដែលមាន landing page ហើយ និងមានការកុម្ម៉ង់ច្រើន រហូតឆ្លើយ Telegram មិនទាន់", "Shops with a landing page and too many orders to answer on Telegram"],
+    level: ["រៀនទី 2", "Learn this second"], first: ["អ្នកដែលធ្វើ landing page រួច ហើយចង់ទទួលការកុម្ម៉ង់ក្នុងគេហទំព័រ", "People who made a landing page and now want to take orders on the website"],
     time: ["ប្រហែល 1 ទៅ 3 សប្តាហ៍", "About 1 to 3 weeks"], estimate: true, timeNote: ["នេះជាការប៉ាន់ស្មានរបស់យើង រួមទាំងការសាក។ ជួលគេធ្វើហាងតូច៖ 4 ទៅ 10 សប្តាហ៍", "Our estimate, with testing. An agency, for a small shop: 4 to 10 weeks"],
     cost: ["ចាប់ពីប្រហែល $7 ក្នុង 1 ខែ", "From about $7 a month"], costNote: ["Hosting តូចបំផុតដែលដំណើរការ Backend និងកន្លែងទុកទិន្នន័យ។ បូក .com", "The smallest hosting that runs a backend, plus a little storage. Add the .com"],
     who: ["ភ្ញៀវ", "Customer"], uses: ["domain", "firewall", "hosting", "frontend", "backend", "database", "github", "backup"],
@@ -131,7 +131,7 @@ const KINDS = [
     later: [["កាតសមាជិក", "Member card"], ["ហាងច្រើនក្នុងគេហទំព័រ 1", "Many shops in one website"]],
     flow: [["cart", "ភ្ញៀវកុម្ម៉ង់", "Customer orders"], ["gear", "Backend គិតលុយ និងពិនិត្យស្តុក", "Backend counts the total, checks stock"], ["database", "Database កត់ទុក", "Database saves it"], ["person", "បុគ្គលិកឃើញ ហើយរៀបចំ", "Staff see it and prepare"]] },
   { id: "pos", icon: "till", name: "POS system", km: "ប្រព័ន្ធគិតលុយក្នុងហាង", about: ["បុគ្គលិកចុចលក់នៅបញ្ជរ។ ម្ចាស់មើលចំណូល និងស្តុក", "Staff sell at the counter. The owner sees sales and stock"],
-    level: ["រៀនចុងក្រោយ", "Learn this last"], first: ["ហាងដែលលក់នៅបញ្ជរ មានបុគ្គលិក និងធ្លាប់ធ្វើគេហទំព័រ 1 ហើយ", "Shops that sell at a counter with staff, after making 1 website"],
+    level: ["រៀនចុងក្រោយ", "Learn this last"], first: ["អ្នកដែលធ្វើគេហទំព័រ 1 រួច ហើយចង់ធ្វើប្រព័ន្ធលក់នៅបញ្ជរ", "People who made 1 website and now want a system for selling at a counter"],
     time: ["ប្រហែល 3 ទៅ 6 សប្តាហ៍", "About 3 to 6 weeks"], estimate: true, timeNote: ["នេះជាការប៉ាន់ស្មានរបស់យើង រួមទាំងការសាក 1 សប្តាហ៍។ ជួលគេធ្វើប្រព័ន្ធផ្ទាល់ខ្លួន៖ 3 ទៅ 6 ខែ ឬយូរជាងនេះ", "Our estimate, with 1 week of testing. A custom system from an agency: 3 to 6 months or more"],
     cost: ["ចាប់ពីប្រហែល $7 ក្នុង 1 ខែ", "From about $7 a month"], costNote: ["ដូចហាងអនឡាញ។ ថេប្លេត និងម៉ាស៊ីនបោះពុម្ពវិក្កយបត្រ សួរតម្លៃនៅហាងក្បែរអ្នក", "The same as an online shop. For a tablet and receipt printer, ask a shop near you"],
     who: ["បុគ្គលិក", "Staff"], uses: ["domain", "firewall", "hosting", "frontend", "backend", "database", "github", "backup"],
@@ -148,7 +148,7 @@ const SOURCES = { checked: ["ពិនិត្យនៅថ្ងៃទី 28 �
 
 // What the student can write about their own shop. It stays on their device and fills [id:...] in the prompts.
 const SHOP = [
-  { id: "name", ask: ["ឈ្មោះហាង", "Shop name"], hint: "Kafe Sample" },
+  { id: "name", ask: ["ឈ្មោះហាង ឬគម្រោង", "Shop or project name"], hint: "Kafe Sample" },
   { id: "sell", ask: ["លក់អ្វី?", "What do you sell?"], hint: "កាហ្វេ · coffee" },
   { id: "place", ask: ["នៅឯណា?", "Where?"], hint: "ភ្នំពេញ · Phnom Penh" },
   { id: "problem", ask: ["មានបញ្ហាអ្វី?", "What is the problem?"], hint: "រង់ចាំយូរ · a long wait" },
@@ -179,7 +179,7 @@ const PROCESS = [
   { id: "plan", step: "planning", lesson: 2, icon: "pen", title: ["សរសេរផែនការ", "Write the plan"],
     mistake: [["ចង់បានគ្រប់យ៉ាងក្នុងពេលតែមួយ", "Wanting everything at once"], ["ជ្រើសតែអ្វីដែលត្រូវការឥឡូវ។ ឯទៀតទុកពេលក្រោយ", "Choose only what you need now. The rest can wait"]],
     steps: [
-    { do: ["សរសេរអំពីហាងរបស់អ្នក (មិនបំពេញក៏បាន)", "Write about your shop (you can leave it empty)"], show: "shop" },
+    { do: ["សរសេរអំពីហាង ឬគំនិតរបស់អ្នក (មិនបំពេញក៏បាន)", "Write about your shop or idea (you can leave it empty)"], show: "shop" },
     { do: ["ជ្រើសមុខងារ៖ ឥឡូវ ឬពេលក្រោយ", "Choose the functions: now or later"], show: "functions" },
     { do: ["ផ្ញើទៅ AI។ វាសួរ អ្នកឆ្លើយ", "Send this to the AI. It asks, you answer"], prompt: { landing: "start-landing", shop: "start-shop", pos: "start-pos" } },
     { do: ["សួរថ្លៃចំណាយ មុនធ្វើ", "Ask the cost before you build"], prompt: "cost", only: ["shop", "pos"] },
