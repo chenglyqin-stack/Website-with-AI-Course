@@ -30,7 +30,9 @@ const LESSONS = [
     slides: "slides/lesson-7.html", video: null, words: ["publish", "domain", "cost", "seo-share-picture", "speed", "order-pay", "measure"] },
   { n: 8, step: "all", title: ["ធ្វើដោយខ្លួនឯង", "Build it yourself"], does: ["ធ្វើទាំង 5 ជំហាន សម្រាប់អាជីវកម្ម ឬគំនិតរបស់អ្នក។ ចុងក្រោយ មើល AI រៀនពីគេហទំព័រល្បី", "Do all 5 steps for your own business or idea. Last, see AI learn from famous websites"],
     slides: "slides/lesson-8.html", video: null, words: ["responsive", "check-it", "publish"],
-    demo: { page: "famous/index.html", title: ["AI រៀនពីគេហទំព័រល្បី", "AI learns from famous websites"] } }
+    demo: { page: "famous/index.html", title: ["AI រៀនពីគេហទំព័រល្បី", "AI learns from famous websites"] } },
+  { n: 9, step: "all", title: ["Telegram Bot និង Mini App", "Telegram bot and Mini App"], does: ["ធ្វើគេហទំព័រជា Mini App ក្នុង Telegram។ ការកុម្ម៉ង់ចូល Google Sheets ឥតគិតថ្លៃ", "Turn the website into a Telegram Mini App. Orders go into Google Sheets, free"],
+    slides: "slides/lesson-9.html", video: null, words: ["telegram-bot", "mini-app", "frontend-backend", "database", "secret-key", "publish"] }
 ];
 
 const PROMPTS = [
@@ -38,17 +40,17 @@ const PROMPTS = [
     km: "ខ្ញុំមាន [អាជីវកម្ម ក្រុម ឬគំនិត] អំពី [sell:អ្វី] នៅ [place:កន្លែង]។ {ឈ្មោះ [name:]។ }ភ្ញៀវ ឬអ្នកប្រើ មានបញ្ហា [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យពួកគេ [action:ធ្វើអ្វី] លើគេហទំព័រ។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើគេហទំព័រ។",
     en: "I have [a business, a team or an idea] about [sell:what] in [place:place]. {Its name is [name:]. }My customers or users have this problem: [problem:problem]. I want them to [action:do what] on the website. Ask me one question at a time, then write a 1-page plan. Do not build the website yet." },
   { id: "start-landing", step: "planning", kind: true, title: ["ចាប់ផ្តើម Landing page", "Start a landing page"],
-    km: "ខ្ញុំចង់ធ្វើ Landing page 1 ទំព័រ។ ខ្ញុំមាន [អាជីវកម្ម ក្រុម ឬគំនិត] អំពី [sell:អ្វី] នៅ [place:កន្លែង]។ {ឈ្មោះ [name:]។ }ភ្ញៀវ ឬអ្នកប្រើ មានបញ្ហា [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យពួកគេ [action:ធ្វើអ្វី] លើគេហទំព័រ។ ត្រូវមាន៖ រូបថត មុខទំនិញ តម្លៃ ប៊ូតុង Telegram ទីតាំង និងម៉ោងបើក។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើគេហទំព័រ។",
+    km: "ខ្ញុំចង់ធ្វើ Landing page 1 ទំព័រ។ ខ្ញុំមាន [អាជីវកម្ម ក្រុម ឬគំនិត] អំពី [sell:អ្វី] នៅ [place:កន្លែង]។ {ឈ្មោះ [name:]។ }ភ្ញៀវ ឬអ្នកប្រើ មានបញ្ហា [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យពួកគេ [action:ធ្វើអ្វី] លើគេហទំព័រ។ ត្រូវមាន៖ រូបថត ផលិតផល តម្លៃ ប៊ូតុង Telegram ទីតាំង និងម៉ោងបើក។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើគេហទំព័រ។",
     en: "I want a one-page landing page. I have [a business, a team or an idea] about [sell:what] in [place:place]. {Its name is [name:]. }My customers or users have this problem: [problem:problem]. I want them to [action:do what] on the website. It needs: photos, products, prices, a Telegram button, the map and opening hours. Ask me one question at a time, then write a 1-page plan. Do not build the website yet." },
   { id: "start-shop", step: "planning", kind: true, title: ["ចាប់ផ្តើមហាងអនឡាញ", "Start an online shop"],
-    km: "ខ្ញុំចង់ធ្វើហាងអនឡាញ ដែលមាន Frontend, Backend និង Database។ {ហាងខ្ញុំឈ្មោះ [name:]។ }ខ្ញុំលក់ [sell:អ្វី] នៅ [place:កន្លែង]។ ភ្ញៀវរបស់ខ្ញុំមានបញ្ហា [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យពួកគេ [action:ធ្វើអ្វី] លើគេហទំព័រ។ ត្រូវមាន៖ មុខទំនិញ កន្ត្រក ការកុម្ម៉ង់ ស្ថានភាព ស្តុក និងគណនីម្ចាស់ បុគ្គលិក។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើគេហទំព័រ។",
+    km: "ខ្ញុំចង់ធ្វើហាងអនឡាញ ដែលមាន Frontend, Backend និង Database។ {ហាងខ្ញុំឈ្មោះ [name:]។ }ខ្ញុំលក់ [sell:អ្វី] នៅ [place:កន្លែង]។ ភ្ញៀវរបស់ខ្ញុំមានបញ្ហា [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យពួកគេ [action:ធ្វើអ្វី] លើគេហទំព័រ។ ត្រូវមាន៖ ផលិតផល កន្ត្រក ការកុម្ម៉ង់ ស្ថានភាព ស្តុក និងគណនីម្ចាស់ បុគ្គលិក។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើគេហទំព័រ។",
     en: "I want an online shop with a frontend, backend and database. {My shop is called [name:]. }I sell [sell:what] in [place:place]. My customers have this problem: [problem:problem]. I want them to [action:do what] on the website. It needs: products, a cart, orders, order status, stock, and owner and staff accounts. Ask me one question at a time, then write a 1-page plan. Do not build the website yet." },
   { id: "start-pos", step: "planning", kind: true, title: ["ចាប់ផ្តើម POS", "Start a POS"],
     km: "ខ្ញុំចង់ធ្វើ POS សម្រាប់លក់នៅបញ្ជរ។ {ហាងខ្ញុំឈ្មោះ [name:]។ }ខ្ញុំលក់ [sell:អ្វី] នៅ [place:កន្លែង]។ បញ្ហាឥឡូវ៖ [problem:បញ្ហា]។ ខ្ញុំចង់ឱ្យប្រព័ន្ធជួយ [action:ធ្វើអ្វី]។ ត្រូវមាន៖ ចុចលក់ តម្លៃសរុប លុយអាប់ សាច់ប្រាក់ ឬ KHQR វិក្កយបត្រ ស្តុក ចំណូលប្រចាំថ្ងៃ និងគណនីម្ចាស់ បុគ្គលិក។ សូមសួរខ្ញុំម្តងមួយសំណួរ រួចសរសេរផែនការ 1 ទំព័រ។ កុំទាន់ធ្វើប្រព័ន្ធ។",
     en: "I want a POS for selling at the counter. {My shop is called [name:]. }I sell [sell:what] in [place:place]. The problem now: [problem:problem]. I want the system to help with: [action:what]. It needs: tap to sell, total, change, cash or KHQR, receipts, stock, daily sales, and owner and staff accounts. Ask me one question at a time, then write a 1-page plan. Do not build the system yet." },
   { id: "demo", step: "planning", title: ["ឱ្យ AI វិភាគគំរូ", "Let AI study a demo"],
-    km: "ខ្ញុំចូលចិត្តគេហទំព័រនេះ៖ [តំណ]។ សូមវិភាគថា វាមានទំព័រអ្វីខ្លះ ភ្ញៀវធ្វើអ្វីបាន ហើយអ្វីដែលសមនឹងអាជីវកម្ម ឬគំនិតរបស់ខ្ញុំ។ កុំទាន់បង្កើត។",
-    en: "I like this website: [link]. Study which pages it has, what customers can do, and what fits my business or idea. Do not build yet." },
+    km: "នេះជាគេហទំព័រដែលខ្ញុំចូលចិត្ត៖ [តំណ ឬរូប]។ ប្រាប់ខ្ញុំ៖ 1) មានផ្នែកអ្វីខ្លះ 2) អ្វី 3 យ៉ាងដែលហាងខ្ញុំគួររៀន 3) អ្វីដែលខ្ញុំមិនត្រូវការ។ រួចកែផែនការរបស់ខ្ញុំ។ កុំចម្លងរូប អក្សរ ឬ logo។",
+    en: "This is a website I like: [link or picture]. Tell me: 1) its parts 2) 3 things my shop should learn 3) what I do not need. Then update my plan. Do not copy pictures, text or logo." },
   { id: "cost", step: "planning", title: ["សួរថ្លៃចំណាយ", "Ask the cost"],
     km: "ប្រាប់ថ្លៃចំណាយទាំងអស់ក្នុងមួយខែ និងមួយឆ្នាំ មុនធ្វើ។",
     en: "Tell me all the costs per month and per year before you build." },
@@ -56,20 +58,26 @@ const PROMPTS = [
     km: "អានផែនការរបស់ខ្ញុំ។ គូរ Design Diagram 1 ដែលបង្ហាញថា Frontend, Backend, Database, GitHub, Hosting, Security និង Backup ភ្ជាប់គ្នាយ៉ាងណា។ សម្គាល់ថា អ្វីត្រូវការឥឡូវ អ្វីមិនទាន់ត្រូវការ ហើយហេតុអ្វី។ ខ្ញុំមិនមែនជាអ្នក IT ទេ។ សូមប្រើពាក្យងាយៗ។ កុំទាន់ធ្វើគេហទំព័រ។",
     en: "Read my plan. Draw 1 design diagram that shows how Frontend, Backend, Database, GitHub, Hosting, Security and Backup connect. Mark what I need now, what I do not need yet, and why. I am not an IT person. Use easy words. Do not build the website yet." },
   { id: "database", step: "designing", title: ["គូរ Database Diagram", "Draw the database diagram"],
-    km: "អានផែនការរបស់ខ្ញុំ។ គូរ Database Diagram 1 សម្រាប់ហាងខ្ញុំ៖ ផលិតផល ស្តុក ការកុម្ម៉ង់ ភ្ញៀវ និងបុគ្គលិក។ បង្ហាញថា តារាងនីមួយៗកត់អ្វី ហើយភ្ជាប់គ្នាយ៉ាងណា។ ដាក់ឧទាហរណ៍ 1 ជួរ ក្នុងតារាងនីមួយៗ។ ប្រាប់ថា តារាងណាត្រូវការឥឡូវ។ កុំទាន់ធ្វើគេហទំព័រ។",
+    km: "អានផែនការរបស់ខ្ញុំ។ គូរ Database Diagram 1 សម្រាប់ហាងខ្ញុំ៖ ផលិតផល ស្តុក ការកុម្ម៉ង់ ភ្ញៀវ និងបុគ្គលិក។ បង្ហាញថា តារាងនីមួយៗរក្សាទុកអ្វី ហើយភ្ជាប់គ្នាយ៉ាងណា។ ដាក់ឧទាហរណ៍ 1 ជួរ ក្នុងតារាងនីមួយៗ។ ប្រាប់ថា តារាងណាត្រូវការឥឡូវ។ កុំទាន់ធ្វើគេហទំព័រ។",
     en: "Read my plan. Draw 1 database diagram for my shop: products, stock, orders, customers and staff. Show what each table keeps and how they link. Add 1 example row to each table. Tell me which tables I need now. Do not build the website yet." },
   { id: "database-pos", step: "designing", kind: true, title: ["គូរ Database Diagram សម្រាប់ POS", "Draw the database diagram for a POS"],
-    km: "អានផែនការរបស់ខ្ញុំ។ គូរ Database Diagram 1 សម្រាប់ POS៖ មុខទំនិញ ស្តុក ការលក់ ការបង់ប្រាក់ និងបុគ្គលិក។ បង្ហាញថា តារាងនីមួយៗកត់អ្វី ហើយភ្ជាប់គ្នាយ៉ាងណា។ ដាក់ឧទាហរណ៍ 1 ជួរ ក្នុងតារាងនីមួយៗ។ កុំទាន់ធ្វើប្រព័ន្ធ។",
+    km: "អានផែនការរបស់ខ្ញុំ។ គូរ Database Diagram 1 សម្រាប់ POS៖ ផលិតផល ស្តុក ការលក់ ការបង់ប្រាក់ និងបុគ្គលិក។ បង្ហាញថា តារាងនីមួយៗកត់អ្វី ហើយភ្ជាប់គ្នាយ៉ាងណា។ ដាក់ឧទាហរណ៍ 1 ជួរ ក្នុងតារាងនីមួយៗ។ កុំទាន់ធ្វើប្រព័ន្ធ។",
     en: "Read my plan. Draw 1 database diagram for a POS: products, stock, sales, payments and staff. Show what each table keeps and how they link. Add 1 example row to each table. Do not build the system yet." },
   { id: "ui", step: "designing", title: ["ឱ្យ AI រៀនពី UI", "Let AI learn from a UI"],
     km: "នេះជា UI ដែលខ្ញុំចូលចិត្ត [រូបលើទូរស័ព្ទ និងកុំព្យូទ័រ]។ រៀនពីប្លង់ ពណ៌ ចន្លោះ និងអក្សរ។ កុំចម្លងរូប logo ឬអក្សររបស់គេ។ ប្រើផែនការរបស់ខ្ញុំ ធ្វើរូបសាក 2 នៃអេក្រង់ដំបូង ទាំងលើទូរស័ព្ទ និងកុំព្យូទ័រ ឱ្យខ្ញុំជ្រើស។ កុំទាន់ធ្វើទំព័រពេញ។",
     en: "This is a UI I like [phone and computer pictures]. Learn the layout, colours, spacing and text. Do not copy their photos, logo or words. Use my plan and make 2 previews of the first screen, on phone and computer, for me to choose. Do not build the full page yet." },
+  { id: "famous", step: "designing", title: ["រៀនពីគេហទំព័រល្បី", "Learn from a famous website"],
+    km: "តើអ្នករៀនពីគេហទំព័រនេះ ហើយជួយខ្ញុំធ្វើមួយបានទេ? នេះជារូបថតអេក្រង់ [គេហទំព័រល្បី]។ ប្រាប់ខ្ញុំ 5 ចំណុច ដែលធ្វើឱ្យវាល្អ៖ ប្លង់ ពណ៌ និងរបៀបប្រើ។ បន្ទាប់មក ធ្វើទំព័រសម្រាប់ [ហាងរបស់ខ្ញុំ] ដោយប្រើ 5 ចំណុចនោះ។ ប្រើឈ្មោះ រូប អក្សរ និងតម្លៃរបស់ខ្ញុំ។ កុំប្រើ logo របស់គេ។ ឱ្យ Responsive។",
+    en: "Can you learn from this website and make one for me? These are screenshots of [famous website]. Tell me 5 things that make it good: layout, colours and how it works. Then build a page for [my shop] using those 5 things. Use my name, photos, words and prices. Do not use their logo. Make it responsive." },
   { id: "ui-pos", step: "designing", kind: true, title: ["ឱ្យ AI រៀនពី UI សម្រាប់ POS", "Let AI learn from a UI, for a POS"],
     km: "នេះជាអេក្រង់ POS ដែលខ្ញុំចូលចិត្ត [រូបអេក្រង់]។ រៀនពីប្លង់ ពណ៌ និងទំហំប៊ូតុង។ កុំចម្លង logo ឬរូបរបស់គេ។ ប្រើផែនការរបស់ខ្ញុំ ធ្វើរូបសាក 2 នៃអេក្រង់លក់ លើថេប្លេត និងទូរស័ព្ទ ឱ្យខ្ញុំជ្រើស។ ប៊ូតុងធំ ចុចលឿន។ កុំទាន់ធ្វើពេញ។",
     en: "This is a POS screen I like [screenshot]. Learn the layout, colours and button size. Do not copy their logo or photos. Use my plan and make 2 previews of the selling screen, on tablet and phone, for me to choose. Big buttons, fast to tap. Do not build it all yet." },
   { id: "responsive", step: "designing", title: ["ត្រូវនឹងគ្រប់អេក្រង់", "Fit every screen"],
     km: "ធ្វើឱ្យ Responsive៖ ទូរស័ព្ទ ថេប្លេត និងកុំព្យូទ័រ។",
     en: "Make it responsive: phone, tablet and computer." },
+  { id: "looks-wrong", step: "designing", title: ["ពេលមើលទៅមិនត្រូវ", "When it looks wrong"],
+    km: "លើ [ទូរស័ព្ទ] ត្រង់ [កន្លែង] មើលទៅមិនត្រូវ។ សូមធ្វើឱ្យ Responsive។ កុំប៉ះកន្លែងផ្សេង។",
+    en: "On [phone], [this place] looks wrong. Make it responsive. Do not touch anything else." },
   { id: "build", step: "developing", title: ["ឱ្យ AI បង្កើត", "Let AI build"],
     km: "អានផែនការ Design Diagram, Database Diagram និង UI ដែលខ្ញុំភ្ជាប់។ ប្រាប់ខ្ញុំសិនថា អ្នកយល់អ្វីពីរូបទាំង 2។ បន្ទាប់មក ធ្វើតែកំណែទី 1 ឱ្យ Responsive។ ប្រើតែរូប និងតម្លៃរបស់ខ្ញុំ។ អ្វីដែលខ្វះ សរសេរថា [ត្រូវបំពេញ]។ ធ្វើម្តងមួយផ្នែក ហើយបង្ហាញខ្ញុំមុនធ្វើបន្ត។",
     en: "Read the plan, design diagram, database diagram and UI I attached. First tell me what you understand from the 2 diagrams. Then build only version 1, responsive. Use only my photos and prices. Write [to fill in] for anything missing. Build one part at a time and show me before you go on." },
@@ -77,8 +85,8 @@ const PROMPTS = [
     km: "អានផែនការ Design Diagram និង UI ដែលខ្ញុំភ្ជាប់។ ប្រាប់ខ្ញុំសិនថា អ្នកយល់អ្វី។ បន្ទាប់មក ធ្វើតែកំណែទី 1 ឱ្យ Responsive។ ប្រើតែរូប និងតម្លៃរបស់ខ្ញុំ។ អ្វីដែលខ្វះ សរសេរថា [ត្រូវបំពេញ]។ ធ្វើម្តងមួយផ្នែក ហើយបង្ហាញខ្ញុំមុនធ្វើបន្ត។",
     en: "Read the plan, design diagram and UI I attached. First tell me what you understand. Then build only version 1, responsive. Use only my photos and prices. Write [to fill in] for anything missing. Build one part at a time and show me before you go on." },
   { id: "change", step: "developing", title: ["កែឱ្យល្អជាងមុន", "Improve"],
-    km: "នៅត្រង់ [កន្លែងណា] ខ្ញុំចង់បាន [បែបណា]។ កុំប៉ះកន្លែងផ្សេង។",
-    en: "At [where], I want [what]. Do not touch the rest." },
+    km: "នៅ [កន្លែង] ខ្ញុំចង់ [អ្វី] ដើម្បី [ហេតុផល]។ កុំប៉ះកន្លែងផ្សេង។",
+    en: "At [place], I want [what], so that [reason]. Do not touch anything else." },
   { id: "save", step: "developing", title: ["រក្សាទុកមុនកែ", "Save before a change"],
     km: "រក្សាទុកកំណែនេះមុនកែ។ ដាក់ឈ្មោះ [ឈ្មោះកំណែ]។",
     en: "Save this version before you change it. Name it [version name]." },
@@ -94,8 +102,8 @@ const PROMPTS = [
   { id: "proof", step: "launching", title: ["ពិនិត្យ ហើយបង្ហាញភស្តុតាង", "Check, with proof"],
     km: "ពិនិត្យគេហទំព័រនេះ មុនដាក់អនឡាញ៖ ទូរស័ព្ទ ការកុម្ម៉ង់ តម្លៃ សោសម្ងាត់ និងល្បឿន។ សម្រាប់ចំណុចនីមួយៗ បង្ហាញភស្តុតាង។ អ្វីដែលអ្នកមិនបានសាក ប្រាប់ថា មិនទាន់សាក។ កុំកែអ្វីទាំងអស់។",
     en: "Check this website before it goes online: phone, orders, prices, secret keys and speed. Show proof for each point. If you did not test something, say “not tested”. Do not change anything." },
-  { id: "secret", step: "launching", title: ["រកសោសម្ងាត់", "Look for secret keys"],
-    km: "ពិនិត្យថា មានសោ ឬពាក្យសម្ងាត់ក្នុងទំព័រទេ? កុំបង្ហាញវាឱ្យខ្ញុំ។",
+  { id: "secret", step: "launching", title: ["រក API Key", "Look for API keys"],
+    km: "ពិនិត្យថា មាន API Key ឬពាក្យសម្ងាត់ក្នុងទំព័រទេ? កុំបង្ហាញវាឱ្យខ្ញុំ។",
     en: "Check if there is a key or password in the page. Do not show it to me." },
   { id: "publish", step: "launching", title: ["រៀបចំដាក់អនឡាញ", "Get ready to publish"],
     km: "រៀបចំគេហទំព័រជាឯកសារ index.html តែមួយ សម្រាប់ដាក់អនឡាញ។",
@@ -106,6 +114,15 @@ const PROMPTS = [
   { id: "domain", step: "launching", title: ["ភ្ជាប់ domain", "Connect a domain"],
     km: "ខ្ញុំទិញ domain រួចហើយ។ ប្រាប់ខ្ញុំម្តងមួយជំហាន ដើម្បីភ្ជាប់វា។",
     en: "I bought a domain. Tell me one step at a time how to connect it." },
+  { id: "tg-plan", step: "planning", title: ["Mini App៖ ផែនការ", "Mini App: the plan"],
+    km: "ខ្ញុំមានគេហទំព័រ [អាជីវកម្ម]។ ខ្ញុំចង់ឱ្យភ្ញៀវ [ធ្វើអ្វី] ក្នុង Telegram Mini App។ សរសេរផែនការខ្លី៖ ប៊ូតុងក្នុង Bot អេក្រង់ក្នុង Mini App និងសារដែលហាងទទួល។ ប្រាប់ថា កំណែទី 1 ត្រូវការ Backend ឬអត់ ហើយហេតុអ្វី។ កុំទាន់ធ្វើ។",
+    en: "I have a website for [my business]. I want customers to [do what] in a Telegram Mini App. Write a short plan: the button in the bot, the screens in the Mini App, and the message the shop gets. Tell me if version 1 needs a backend, and why. Do not build it yet." },
+  { id: "tg-app", step: "developing", title: ["គេហទំព័រ ទៅជា Mini App", "Website to Mini App"],
+    km: "យកគេហទំព័រដែលខ្ញុំភ្ជាប់ ធ្វើជា Telegram Mini App។ ប្រើ telegram-web-app.js ផ្លូវការ។ ដាក់ប៊ូតុងកុម្ម៉ង់នៅខាងក្រោម។ ពេលចុច បើកឆាត [@ឈ្មោះ Telegram របស់ហាង] ជាមួយសារកុម្ម៉ង់។ ត្រូវបើកបានក្នុង Browser ធម្មតាដែរ។ ឱ្យ Responsive។ កុំដាក់ Bot Token ក្នុងទំព័រ។",
+    en: "Turn the website I attached into a Telegram Mini App. Use the official telegram-web-app.js. Put the order button at the bottom. When pressed, open the chat [@shop Telegram name] with the order message. It must also work in a normal browser. Make it responsive. Do not put a bot token in the page." },
+  { id: "tg-backend", step: "developing", title: ["Google Sheets ជា Database", "Google Sheets as the database"],
+    km: "អាន Database Diagram ដែលខ្ញុំភ្ជាប់។ សរសេរ Google Apps Script ដែលបង្កើតតារាងក្នុង Google Sheets ហើយរក្សាទុកការកុម្ម៉ង់ពី Mini App។ យកតម្លៃពី Sheet កុំជឿតម្លៃពីទំព័រ។ កុំឱ្យអ្នកក្រៅអានការកុម្ម៉ង់បាន។ ដាក់ Bot Token ក្នុង Script properties។ ប្រាប់ខ្ញុំពីរបៀបដំឡើងម្តងមួយជំហាន។",
+    en: "Read my database diagram. Write a Google Apps Script that makes the tables in Google Sheets and saves orders from the Mini App. Take prices from the sheet, not from the page. Do not let outsiders read the orders. Keep the bot token in Script properties. Tell me how to set it up, one step at a time." },
   { id: "grow", step: "launching", title: ["ពង្រីក", "Grow"],
     km: "ឥឡូវមាន [ប៉ុន្មាននាក់] កំពុងប្រើ។ បន្ទាប់ទៀត ខ្ញុំចង់ [រឿងមួយ]។",
     en: "[How many] people use it now. Next I want [one thing]." }
@@ -119,32 +136,32 @@ const KINDS = [
     time: ["1 ទៅ 4 ម៉ោង", "1 to 4 hours"], timeNote: ["កំណែដំបូង ពេលរូបថត និងតម្លៃរួចរាល់។ ជួលគេធ្វើ៖ 1 ទៅ 3 សប្តាហ៍", "First version, when photos and prices are ready. An agency: 1 to 3 weeks"],
     cost: ["$0", "$0"], costNote: ["Hosting ឥតគិតថ្លៃ។ ចង់បាន .com៖ ប្រហែល $11 ទៅ $13 ក្នុង 1 ឆ្នាំ", "Free hosting. Your own .com: about $11 to $13 a year"],
     who: ["ភ្ញៀវ", "Customer"], uses: ["domain", "hosting", "frontend", "github", "backup"],
-    now: [["រូបថត និងឈ្មោះហាង", "Photo and shop name"], ["មុខទំនិញ និងតម្លៃ", "Products and prices"], ["ប៊ូតុង Telegram និងទូរស័ព្ទ", "Telegram and phone buttons"], ["ទីតាំង និងម៉ោងបើក", "Map and opening hours"]],
+    now: [["រូបថត និងឈ្មោះហាង", "Photo and shop name"], ["ផលិតផល និងតម្លៃ", "Products and prices"], ["ប៊ូតុង Telegram និងទូរស័ព្ទ", "Telegram and phone buttons"], ["ទីតាំង និងម៉ោងបើក", "Map and opening hours"]],
     later: [["ការកុម្ម៉ង់ក្នុងគេហទំព័រ", "Orders inside the website"], ["គណនីភ្ញៀវ", "Customer accounts"]],
     flow: [["phone", "ភ្ញៀវបើកតំណ", "Customer opens the link"], ["eye", "មើលរូប និងតម្លៃ", "Sees photos and prices"], ["chat", "ចុច Telegram", "Taps Telegram"], ["check", "អ្នកឆ្លើយ និងលក់", "You reply and sell"]] },
   { id: "shop", icon: "cart", name: "Online shop", km: "ហាងអនឡាញ មាន Frontend និង Backend", about: ["ភ្ញៀវកុម្ម៉ង់ក្នុងគេហទំព័រ។ ប្រព័ន្ធចាំការកុម្ម៉ង់ និងស្តុក", "Customers order on the website. The system remembers orders and stock"],
     level: ["រៀនទី 2", "Learn this second"], first: ["អ្នកដែលធ្វើ landing page រួច ហើយចង់ទទួលការកុម្ម៉ង់ក្នុងគេហទំព័រ", "People who made a landing page and now want to take orders on the website"],
     time: ["ប្រហែល 1 ទៅ 3 សប្តាហ៍", "About 1 to 3 weeks"], estimate: true, timeNote: ["នេះជាការប៉ាន់ស្មានរបស់យើង រួមទាំងការសាក។ ជួលគេធ្វើហាងតូច៖ 4 ទៅ 10 សប្តាហ៍", "Our estimate, with testing. An agency, for a small shop: 4 to 10 weeks"],
-    cost: ["ចាប់ពីប្រហែល $7 ក្នុង 1 ខែ", "From about $7 a month"], costNote: ["Hosting តូចបំផុតដែលដំណើរការ Backend និងកន្លែងទុកទិន្នន័យ។ បូក .com", "The smallest hosting that runs a backend, plus a little storage. Add the .com"],
+    cost: ["ចាប់ពី $0", "From $0"], costNote: ["Google Sheets និង Apps Script ឥតគិតថ្លៃ តែមានកំណត់ក្នុងមួយថ្ងៃ។ ការកុម្ម៉ង់ច្រើន៖ hosting ចាប់ពីប្រហែល $7 ក្នុង 1 ខែ។ .com បង់ដោយឡែក", "Google Sheets and Apps Script are free, with daily limits. Many orders: hosting from about $7 a month. The .com is extra"],
     who: ["ភ្ញៀវ", "Customer"], uses: ["domain", "firewall", "hosting", "frontend", "backend", "database", "github", "backup"],
-    now: [["មុខទំនិញ ដាក់ក្នុងកន្ត្រក", "Products and a cart"], ["កុម្ម៉ង់ និងគិតតម្លៃសរុប", "Order, with the total"], ["ស្ថានភាព៖ ថ្មី កំពុងធ្វើ រួច", "Status: new, making, ready"], ["ស្តុកចុះដោយខ្លួនឯង", "Stock goes down by itself"], ["គណនីម្ចាស់ និងបុគ្គលិក", "Owner and staff accounts"]],
+    now: [["ផលិតផល ដាក់ក្នុងកន្ត្រក", "Products and a cart"], ["កុម្ម៉ង់ និងគិតតម្លៃសរុប", "Order, with the total"], ["ស្ថានភាព៖ ថ្មី កំពុងធ្វើ រួច", "Status: new, making, ready"], ["ស្តុកចុះដោយខ្លួនឯង", "Stock goes down by itself"], ["គណនីម្ចាស់ និងបុគ្គលិក", "Owner and staff accounts"]],
     later: [["កាតសមាជិក", "Member card"], ["ហាងច្រើនក្នុងគេហទំព័រ 1", "Many shops in one website"]],
     flow: [["cart", "ភ្ញៀវកុម្ម៉ង់", "Customer orders"], ["gear", "Backend គិតលុយ និងពិនិត្យស្តុក", "Backend counts the total, checks stock"], ["database", "Database កត់ទុក", "Database saves it"], ["person", "បុគ្គលិកឃើញ ហើយរៀបចំ", "Staff see it and prepare"]] },
   { id: "pos", icon: "till", name: "POS system", km: "ប្រព័ន្ធគិតលុយក្នុងហាង", about: ["បុគ្គលិកចុចលក់នៅបញ្ជរ។ ម្ចាស់មើលចំណូល និងស្តុក", "Staff sell at the counter. The owner sees sales and stock"],
     level: ["រៀនចុងក្រោយ", "Learn this last"], first: ["អ្នកដែលធ្វើគេហទំព័រ 1 រួច ហើយចង់ធ្វើប្រព័ន្ធលក់នៅបញ្ជរ", "People who made 1 website and now want a system for selling at a counter"],
     time: ["ប្រហែល 3 ទៅ 6 សប្តាហ៍", "About 3 to 6 weeks"], estimate: true, timeNote: ["នេះជាការប៉ាន់ស្មានរបស់យើង រួមទាំងការសាក 1 សប្តាហ៍។ ជួលគេធ្វើប្រព័ន្ធផ្ទាល់ខ្លួន៖ 3 ទៅ 6 ខែ ឬយូរជាងនេះ", "Our estimate, with 1 week of testing. A custom system from an agency: 3 to 6 months or more"],
-    cost: ["ចាប់ពីប្រហែល $7 ក្នុង 1 ខែ", "From about $7 a month"], costNote: ["ដូចហាងអនឡាញ។ ថេប្លេត និងម៉ាស៊ីនបោះពុម្ពវិក្កយបត្រ សួរតម្លៃនៅហាងក្បែរអ្នក", "The same as an online shop. For a tablet and receipt printer, ask a shop near you"],
+    cost: ["ចាប់ពី $0", "From $0"], costNote: ["សាកដោយ Google Sheets សិន។ បញ្ជរមមាញឹក៖ hosting ចាប់ពីប្រហែល $7 ក្នុង 1 ខែ។ ថេប្លេត និងម៉ាស៊ីនបោះពុម្ពវិក្កយបត្រ សួរតម្លៃនៅហាងក្បែរអ្នក", "Try it with Google Sheets first. A busy counter: hosting from about $7 a month. For a tablet and receipt printer, ask a shop near you"],
     who: ["បុគ្គលិក", "Staff"], uses: ["domain", "firewall", "hosting", "frontend", "backend", "database", "github", "backup"],
-    now: [["ចុចមុខទំនិញ ដើម្បីលក់", "Tap a product to sell it"], ["តម្លៃសរុប និងលុយអាប់", "Total and change"], ["សាច់ប្រាក់ ឬ KHQR", "Cash or KHQR"], ["វិក្កយបត្រ", "Receipt"], ["ស្តុក និងចំណូលប្រចាំថ្ងៃ", "Stock and daily sales"], ["គណនីម្ចាស់ និងបុគ្គលិក", "Owner and staff accounts"]],
+    now: [["ចុចផលិតផល ដើម្បីលក់", "Tap a product to sell it"], ["តម្លៃសរុប និងលុយអាប់", "Total and change"], ["សាច់ប្រាក់ ឬ KHQR", "Cash or KHQR"], ["វិក្កយបត្រ", "Receipt"], ["ស្តុក និងចំណូលប្រចាំថ្ងៃ", "Stock and daily sales"], ["គណនីម្ចាស់ និងបុគ្គលិក", "Owner and staff accounts"]],
     later: [["ហាងច្រើនសាខា", "More than one branch"], ["ពិន្ទុសមាជិក", "Member points"]],
-    flow: [["person", "បុគ្គលិកចុចមុខទំនិញ", "Staff tap the products"], ["gear", "Backend គិតសរុប និងលុយអាប់", "Backend counts total and change"], ["money", "ភ្ញៀវបង់ប្រាក់", "Customer pays"], ["database", "Database កត់ការលក់ និងស្តុក", "Database saves the sale and stock"], ["eye", "ម្ចាស់មើលចំណូល", "Owner sees the sales"]] }
+    flow: [["person", "បុគ្គលិកចុចផលិតផល", "Staff tap the products"], ["gear", "Backend គិតសរុប និងលុយអាប់", "Backend counts total and change"], ["money", "ភ្ញៀវបង់ប្រាក់", "Customer pays"], ["database", "Database កត់ការលក់ និងស្តុក", "Database saves the sale and stock"], ["eye", "ម្ចាស់មើលចំណូល", "Owner sees the sales"]] }
 ];
 
 // Where the time and money above come from. Check them again before each new class.
 const SOURCES = { checked: ["ពិនិត្យនៅថ្ងៃទី 28 ខែធ្នូ ឆ្នាំ 2026", "Checked on 28 December 2026"],
   ai: ["Claude៖ មានកំណែឥតគិតថ្លៃ ឬ Pro $20 ក្នុង 1 ខែ", "Claude: free version, or Pro at $20 a month"],
   links: [["we.inc", "https://we.inc/blog/how-long-does-it-take-to-build-a-website", ["រយៈពេលធ្វើគេហទំព័រ", "Time to build"]], ["Render", "https://render.com/pricing", ["Hosting ដែលដំណើរការ Backend", "Hosting that runs a backend"]],
-    ["Cloudflare", "https://developers.cloudflare.com/workers/platform/pricing/", ["Hosting សម្រាប់ទំព័រធម្មតា", "Hosting for a simple page"]], ["Claude", "https://claude.com/pricing", ["តម្លៃ AI", "AI price"]]] };
+    ["Cloudflare", "https://developers.cloudflare.com/workers/platform/pricing/", ["Hosting សម្រាប់ទំព័រធម្មតា", "Hosting for a simple page"]], ["Google", "https://developers.google.com/apps-script/guides/services/quotas", ["កំណត់ប្រចាំថ្ងៃរបស់ Apps Script", "Apps Script daily limits"]], ["Claude", "https://claude.com/pricing", ["តម្លៃ AI", "AI price"]]] };
 
 // What the student can write about their own shop. It stays on their device and fills [id:...] in the prompts.
 const SHOP = [
@@ -168,12 +185,12 @@ const PROCESS = [
       { icon: "computer", text: ["កុំព្យូទ័រ 1 និងទូរស័ព្ទ 1", "1 computer and 1 phone"], only: ["landing", "shop"] },
       { icon: "tablet", text: ["ថេប្លេត ឬកុំព្យូទ័រ នៅបញ្ជរ", "A tablet or computer at the counter"], only: ["pos"] },
       { icon: "camera", text: ["រូបថតពិត 5 សន្លឹក", "5 real photos"] },
-      { icon: "money", text: ["មុខទំនិញ 5 និងតម្លៃ", "5 products with prices"], only: ["landing"] },
-      { icon: "money", text: ["មុខទំនិញ តម្លៃ និងចំនួនស្តុក", "Products, prices and stock count"], only: ["shop", "pos"] },
+      { icon: "money", text: ["ផលិតផល 5 និងតម្លៃ", "5 products with prices"], only: ["landing"] },
+      { icon: "money", text: ["ផលិតផល តម្លៃ និងចំនួនស្តុក", "Products, prices and stock count"], only: ["shop", "pos"] },
       { icon: "pin", text: ["ទីតាំង ម៉ោងបើក និងលេខទូរស័ព្ទ", "Place, opening hours and phone number"], only: ["landing", "shop"] },
       { icon: "person", text: ["ឈ្មោះបុគ្គលិក និងអ្វីដែលម្នាក់ៗធ្វើបាន", "Staff names, and what each one may do"], only: ["shop", "pos"] },
       { icon: "check", text: ["របៀបទទួលប្រាក់៖ សាច់ប្រាក់ KHQR", "How you take money: cash, KHQR"], only: ["shop", "pos"] },
-      { icon: "server", text: ["ថវិកាប្រចាំខែ សម្រាប់ hosting", "A monthly budget for hosting"], only: ["shop", "pos"] }
+      { icon: "server", text: ["គណនី Google សម្រាប់ Database ឥតគិតថ្លៃ", "A Google account, for a free database"], only: ["shop", "pos"] }
     ] }
   ] },
   { id: "plan", step: "planning", lesson: 2, icon: "pen", title: ["សរសេរផែនការ", "Write the plan"],
@@ -211,13 +228,13 @@ const PROCESS = [
   { id: "build", step: "developing", lesson: 5, icon: "gear", title: ["ឱ្យ AI បង្កើត", "Let AI build"],
     after: { landing: { wide: "landing-build-pc", tall: "landing-build-ph", text: ["ម៉ឺនុយ តម្លៃ ទីតាំង និងប៊ូតុង Telegram រួចរាល់", "Menu, prices, place and Telegram button are ready"] },
       shop: { wide: "shop-build-pc", tall: "shop-build-ph", text: ["កន្ត្រកដំណើរការ ហើយគិតតម្លៃសរុប", "The cart works and counts the total"] },
-      pos: { wide: "pos-build-pc", text: ["ចុចមុខទំនិញ។ តម្លៃសរុបចេញ", "Tap the products. The total appears"] } },
+      pos: { wide: "pos-build-pc", text: ["ចុចផលិតផល។ តម្លៃសរុបចេញ", "Tap the products. The total appears"] } },
     mistake: [["កែ 5 កន្លែងក្នុង 1 សារ រួចរកកំហុសមិនឃើញ", "Changing 5 places in 1 message, then you cannot find the mistake"], ["កែម្តង 1 កន្លែង។ ល្អហើយ រក្សាទុក", "Change 1 place at a time. When it is good, save"]],
     steps: [
     { do: ["ឱ្យ AI អានឯកសារទាំងអស់សិន", "Let AI read everything first"], prompt: { landing: "build-landing", shop: "build", pos: "build" } },
     { do: ["ធ្វើម្តងមួយផ្នែក។ មើល រួចចាំបន្ត", "One part at a time. Look, then go on"], show: "parts", parts: {
-      landing: [["Header + Hero", "Top of the page"], ["មុខទំនិញ និងតម្លៃ", "Products and prices"], ["ប៊ូតុង Telegram", "Telegram button"], ["Footer", "Hours and place"]],
-      shop: [["ទំព័រមុខទំនិញ", "Product page"], ["កន្ត្រក និងការកុម្ម៉ង់", "Cart and order"], ["Database និងស្តុក", "Database and stock"], ["ទំព័របុគ្គលិក", "Staff page"], ["គណនី និងសិទ្ធិ", "Accounts and roles"]],
+      landing: [["Header + Hero", "Top of the page"], ["ផលិតផល និងតម្លៃ", "Products and prices"], ["ប៊ូតុង Telegram", "Telegram button"], ["Footer", "Hours and place"]],
+      shop: [["ទំព័រផលិតផល", "Product page"], ["កន្ត្រក និងការកុម្ម៉ង់", "Cart and order"], ["Database និងស្តុក", "Database and stock"], ["ទំព័របុគ្គលិក", "Staff page"], ["គណនី និងសិទ្ធិ", "Accounts and roles"]],
       pos: [["អេក្រង់លក់", "Selling screen"], ["បង់ប្រាក់ និងលុយអាប់", "Payment and change"], ["Database និងស្តុក", "Database and stock"], ["វិក្កយបត្រ", "Receipt"], ["ចំណូលប្រចាំថ្ងៃ", "Daily sales"], ["គណនី និងសិទ្ធិ", "Accounts and roles"]] } },
     { do: ["ចង់កែ? ប្រាប់តែ 1 កន្លែង", "Want a change? Say only 1 place"], prompt: "change" },
     { do: ["ល្អហើយ? រក្សាទុក មុនធ្វើបន្ត", "Happy? Save it before you go on"], prompt: "save" }
@@ -245,13 +262,32 @@ const PROCESS = [
     { do: ["ឱ្យ AI ពិនិត្យ ហើយបង្ហាញភស្តុតាង", "Let AI check, and show proof"], prompt: "proof" },
     { do: ["យកឯកសារ index.html", "Get the index.html file"], prompt: "publish", only: ["landing"] },
     { do: ["អូសវាទៅ cloudflare.com/drop ហើយចុច Claim ក្នុង 60 នាទី", "Drag it to cloudflare.com/drop and press Claim within 60 minutes"], only: ["landing"] },
-    { do: ["ជ្រើស hosting ដែលដំណើរការ Backend និង Database បាន", "Choose hosting that can run the backend and the database"], prompt: "host", only: ["shop", "pos"] },
+    { do: ["ឥតគិតថ្លៃ៖ Google Sheets ជា Database, Apps Script ជា Backend", "Free: Google Sheets as the database, Apps Script as the backend"], show: "page", page: "sites/sheets/", name: ["របៀបដំឡើង Google Sheets", "How to set up Google Sheets"], only: ["shop", "pos"] },
+    { do: ["ការកុម្ម៉ង់ច្រើន? ជ្រើស hosting ដែលដំណើរការ Backend និង Database", "Many orders? Choose hosting that runs the backend and the database"], prompt: "host", only: ["shop", "pos"] },
     { do: ["ភ្ជាប់ឈ្មោះ domain របស់អ្នក", "Connect your own domain name"], prompt: "domain", only: ["landing", "shop"] },
     { do: ["បើកតំណលើទូរស័ព្ទ រួចផ្ញើឱ្យភ្ញៀវ 3 នាក់", "Open the link on your phone, then send it to 3 customers"], only: ["landing"] },
     { do: ["បើកតំណលើទូរស័ព្ទ រួចកុម្ម៉ង់ពិត 1", "Open the link on your phone and place 1 real order"], only: ["shop"] },
     { do: ["ប្រើជាមួយបញ្ជីក្រដាស 1 សប្តាហ៍ រួចប្រៀបធៀប", "Use it next to your paper list for 1 week, then compare"], only: ["pos"] }
   ] }
 ];
+
+// Lesson 9: the website inside Telegram. It has the same shape as a part of PROCESS.
+const TELEGRAM = { id: "telegram", title: ["ពីគេហទំព័រ ទៅ Telegram Mini App", "From website to Telegram Mini App"],
+  flow: [["chat", "Bot មានប៊ូតុងបើកហាង", "The bot has an “Open shop” button"], ["phone", "Mini App (Frontend)", "The customer orders"], ["gear", "Apps Script (Backend)", "Checks and counts"], ["database", "Google Sheets (Database)", "Saves the order"], ["person", "ក្រុមបុគ្គលិកទទួលសារ", "The staff group gets a message"]],
+  after: { telegram: { wide: "lesson-9-wide", tall: "lesson-9-tall", text: ["គំរូ៖ Bot និង Mini App របស់ហាងតែ", "A sample: the bot and Mini App of a tea shop"] } },
+  mistake: [["ដាក់ Bot Token ក្នុងទំព័រ ឬ GitHub", "Putting the bot token in the page or on GitHub"], ["ដាក់វាតែក្នុង Script properties។ លេចធ្លាយ? ប្តូរថ្មីនៅ @BotFather", "Keep it only in Script properties. Leaked? Make a new one in @BotFather"]],
+  steps: [
+    { do: ["មើលថា ផ្នែកទាំងអស់ភ្ជាប់គ្នាយ៉ាងណា", "See how it all connects"], show: "flow" },
+    { do: ["Planning៖ សរសេរផែនការខ្លី", "Planning: write a short plan"], prompt: "tg-plan" },
+    { do: ["Developing៖ ធ្វើគេហទំព័រជា Mini App", "Developing: turn the website into a Mini App"], show: "page", page: "sites/telegram/", name: ["សាកគំរូ Mini App", "Try the sample Mini App"], prompt: "tg-app" },
+    { do: ["Developing៖ រក្សាទុកការកុម្ម៉ង់ក្នុង Google Sheets", "Developing: save the orders in Google Sheets"], show: "page", page: "sites/sheets/", name: ["របៀបដំឡើង Google Sheets", "How to set up Google Sheets"], prompt: "tg-backend" },
+    { do: ["Testing៖ សាកមុនដាក់អនឡាញ", "Testing: try it before you go online"], show: "list", list: [
+      { icon: "money", text: ["ចុច + −។ តម្លៃសរុបត្រូវ", "Press + −. The total is right"] }, { icon: "person", text: ["ឈ្មោះទទេ មិនឱ្យផ្ញើ", "No name, no order"] }, { icon: "phone", text: ["Responsive លើទូរស័ព្ទតូច", "Fits a small phone"] }, { icon: "key", text: ["គ្មាន Bot Token ក្នុងទំព័រ", "No bot token in the page"] }] },
+    { do: ["Launching 1៖ អូសឯកសារទៅ cloudflare.com/drop ចុច Claim ហើយចម្លងតំណ https", "Launching 1: drag the files to cloudflare.com/drop, press Claim, copy the https link"] },
+    { do: ["Launching 2៖ បើក @BotFather ផ្ញើ /newbot ដាក់ឈ្មោះ ហើយលាក់ Bot Token", "Launching 2: open @BotFather, send /newbot, name it, hide the bot token"] },
+    { do: ["Launching 3៖ /mybots → Bot Settings → Menu Button ដាក់តំណ https", "Launching 3: /mybots, Bot Settings, Menu Button, send the https link"] },
+    { do: ["បើក Bot ក្នុង Telegram ហើយកុម្ម៉ង់ 1។ មើលជួរថ្មីក្នុង Sheet", "Open the bot in Telegram and order once. See the new row in the sheet"] }
+  ] };
 
 // The six tests, then one real person. say: what to tell the AI when a test fails.
 // after: these can only be seen once the site is online, so they do not count towards "ready".
@@ -278,10 +314,10 @@ const CHECKS = [
     { id: "photos", text: ["រូបថតជារបស់អ្នក", "The photos are yours"] }
   ], say: ["តម្លៃ [តែ] គឺ [$1.50]។ កែគ្រប់កន្លែង", "The price of [tea] is [$1.50]. Fix it everywhere"] },
   { test: 5, title: ["សុវត្ថិភាព", "Security"], items: [
-    { id: "secret", text: ["ឱ្យ AI រកសោ និងពាក្យសម្ងាត់។ រកមិនឃើញ", "Let AI look for keys and passwords. It finds none"] },
+    { id: "secret", text: ["ឱ្យ AI រក API Key និងពាក្យសម្ងាត់។ រកមិនឃើញ", "Let AI look for keys and passwords. It finds none"] },
     { id: "staff", text: ["មានប្រព័ន្ធហាង? ចូលជាបុគ្គលិក។ មិនឃើញផ្នែករបស់ម្ចាស់", "Have a shop system? Sign in as staff. You cannot see the owner’s part"] },
     { id: "ask-less", text: ["សុំតែព័ត៌មានភ្ញៀវដែលចាំបាច់", "Ask customers only for what you need"] }
-  ], say: ["រកសោ ពាក្យសម្ងាត់ និងទិន្នន័យភ្ញៀវ ក្នុងទំព័រនេះ", "Look for keys, passwords and customer data in this page"] },
+  ], say: ["រក API Key ពាក្យសម្ងាត់ និងទិន្នន័យភ្ញៀវ ក្នុងទំព័រនេះ", "Look for keys, passwords and customer data in this page"] },
   { test: 6, title: ["ពេលធ្វើខុស", "Errors"], items: [
     { id: "empty", text: ["ទុកឈ្មោះទទេ។ វាប្រាប់ថាខ្វះអ្វី", "Leave the name empty. It says what is missing"] },
     { id: "wrong", text: ["វាយលេខទូរស័ព្ទខុស។ វាមិនទទួល", "Type a wrong phone number. It does not accept it"] },

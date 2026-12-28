@@ -14,6 +14,7 @@ There is nothing to install or build. To see it on your computer, run `python3 -
 | Words | `js/words.js` |
 | Slides | `slides/lesson-1.html` and so on |
 | The two example websites in lesson 8 | `famous/` |
+| Samples opened from lesson 9: Mini App and Google Sheets setup | `sites/telegram/`, `sites/sheets/` |
 | Colours and layout | `css/site.css` |
 | Pictures in the word library | `js/visuals.js`, `css/visuals.css` |
 

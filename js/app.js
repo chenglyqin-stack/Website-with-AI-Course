@@ -133,7 +133,7 @@ function homePage() {
     </div>
   </section>
   <section class="page" id="lesson-list">
-    <h2>${pair("8 មេរៀន", "8 lessons")}</h2>
+    <h2>${pair(`${LESSONS.length} មេរៀន`, `${LESSONS.length} lessons`)}</h2>
     <div class="lessons">${groups.map(g => `<div class="group ${g.step}">${stepTag(g.step)}<ol>${g.items.map(lessonRow).join("")}</ol></div>`).join("")}</div>
     <h2>${pair("ដំណើរការធ្វើគេហទំព័រ 3 ប្រភេទ", "How 3 kinds of website are made")}</h2>${kindDoors()}
   </section>`;
@@ -183,9 +183,11 @@ function lessonPage(n) {
 
 /* ---------- Words ---------- */
 
+const WHY = [["ជាអ្វី?", "What it is"], ["ហេតុអ្វីត្រូវការ?", "Why we need it"], ["ហេតុអ្វីសំខាន់?", "Why it is important"]];
+
 function wordList(current) {
   return WORD_GROUPS.map(g => `<section><h2>${both([g.km, g.en])}</h2><ul>${WORDS.filter(w => w.group === g.id).map(w =>
-    `<li><a href="#word-${w.id}" ${w.id === current ? 'aria-current="true"' : ""} data-find="${`${w.en} ${w.km} ${w.about.join(" ")}`.toLowerCase().replace(/"/g, "")}"><b>${w.en}</b><span lang="km">${w.km}</span></a></li>`).join("")}</ul></section>`).join("");
+    `<li><a href="#word-${w.id}" ${w.id === current ? 'aria-current="true"' : ""} data-find="${`${w.en} ${w.km} ${w.about.flat().join(" ")}`.toLowerCase().replace(/"/g, "")}"><b>${w.en}</b><span lang="km">${w.km}</span></a></li>`).join("")}</ul></section>`).join("");
 }
 
 function wordsPage(id) {
@@ -203,7 +205,7 @@ function wordsPage(id) {
       <a class="back" href="#words">← ${pair("ពាក្យទាំងអស់", "All words")}</a>
       <h1>${w.en}<span lang="km">${w.km}</span></h1>
       <div class="vis">${picture(w.vis)}</div>
-      <p class="about">${both(w.about)}</p>
+      <dl class="about">${WHY.map((q, i) => `<div><dt>${both(q)}</dt><dd>${both(w.about[i])}</dd></div>`).join("")}</dl>
       <div class="say"><small>និយាយទៅ AI · Say to the AI</small>
         ${sayLines(w.say)}
       </div>
@@ -275,6 +277,8 @@ const iconList = list => `<ul class="needs">${list.map(x => `<li>${icon(x.icon)}
 const chain = list => `<ol class="chain">${list.map(x => `<li>${x}</li>`).join("")}</ol>`;
 
 // What a step can show, by the name in its "show".
+const doorTo = (page, name) => `<a class="door" href="${page}" target="_blank" rel="noopener">${icon("eye")}<span>${both(name)}</span><i>→</i></a>`;
+
 const SHOW = {
   list: (s, kind) => iconList(forKind(s.list, kind)),
   flow: (s, kind) => chain(kind.flow.map(([pic, km, en]) => icon(pic) + pair(km, en))),
@@ -288,6 +292,7 @@ const SHOW = {
     return `<form class="shop">${SHOP.map(q => `<label><span>${both(q.ask)}</span><input name="${q.id}" value="${escape(shop[q.id] ?? "")}" placeholder="${q.hint}" autocomplete="off"></label>`).join("")}
       <p>${pair("ចម្លើយចូលក្នុងប្រយោគខាងក្រោម ហើយនៅតែក្នុងឧបករណ៍នេះ", "Your answers go into the sentence below and stay on this device")}</p></form>`;
   },
+  page: s => doorTo(s.page, s.name),
   example: () => `<div class="try"><button type="button" class="door" data-open="practice/cafe-order.html">${icon("eye")}<span>${pair("មើលទំព័រដែលខូច៖ ចុច + ពីរដង រួច − ម្តង", "See a broken page: press + twice, then − once")}</span><i>→</i></button>
     <button type="button" class="plain" data-page="practice/cafe-order.html">${icon("copy")}${pair("ចម្លងកូដរបស់វាទៅ AI", "Copy its code for the AI")}</button></div>`
 };
@@ -317,10 +322,11 @@ const kindTabs = kind => `<div class="kinds" role="group" aria-label="Kind of we
 const kindDoors = () => `<ul class="kind-doors">${KINDS.map(k => `<li><a href="#process-${k.id}">${icon(k.icon)}<b>${k.name}</b><span class="k">${k.km}</span>
   <p>${both(k.about)}</p><span class="facts"><span>${both(k.level)}</span><span>${icon("clock")}<span>${both(k.time)}</span></span><span>${icon("money")}<span>${k.cost[0] === k.cost[1] ? k.cost[0] : both(k.cost)}</span></span></span></a></li>`).join("")}</ul>`;
 
-// The part of the process that a lesson explains, under its slides. Lesson 8 does all of it.
+// The part of the process that a lesson explains, under its slides. Lesson 8 does all of it, lesson 9 puts it in Telegram.
 function lessonProcess(n) {
   const title = `<h2>${pair("ដំណើរការធ្វើគេហទំព័រ", "How the website is made")}</h2>`;
   const part = PROCESS.find(x => x.lesson === n);
+  if (n === 9) return `${title}<h3 class="part-title">${both(TELEGRAM.title)}</h3>${stepList(TELEGRAM, TELEGRAM)}`;
   if (!part) return title + kindDoors();
   const kind = kindNow();
   return `${title}<ol class="road">${PROCESS.map(x => `<li class="${x === part ? "now" : ""}" ${x === part ? 'aria-current="step"' : ""}><a href="#lesson-${x.lesson}">${icon(x.icon)}${both(x.title)}</a></li>`).join("")}</ol>
@@ -329,9 +335,10 @@ function lessonProcess(n) {
 }
 
 const processList = () => `<section class="page"><h1>${pair("ដំណើរការធ្វើគេហទំព័រ", "How a website is made")}</h1>
-  <p class="lead">${pair("ជ្រើស 1 ប្រភេទ ដើម្បីមើលគ្រប់ជំហាន។", "Choose one kind to see every step.")}</p>${kindDoors()}</section>`;
+  <p class="lead">${pair("ជ្រើស 1 ប្រភេទ ដើម្បីមើលគ្រប់ជំហាន។", "Choose one kind to see every step.")}</p>${kindDoors()}
+  <a class="door more" href="#lesson-9">${icon("chat")}<span>${both(TELEGRAM.title)}</span><i>→</i></a></section>`;
 
-const kindFacts = kind => `<div class="about">
+const kindFacts = kind => `<div class="sums">
     <div>${icon("clock")}<h3>${pair("រយៈពេល", "Time")}</h3><strong>${both(kind.time)}</strong>${kind.estimate ? `<span class="guess">${pair("ប៉ាន់ស្មាន", "Estimate")}</span>` : ""}<p>${both(kind.timeNote)}</p></div>
     <div>${icon("money")}<h3>${pair("ថ្លៃចំណាយ", "Money")}</h3><strong>${kind.cost[0] === kind.cost[1] ? kind.cost[0] : both(kind.cost)}</strong><p>${both(kind.costNote)}</p></div>
     <div>${icon("person")}<h3>${pair("អ្នកណាគួររៀន", "Who should learn it")}</h3><strong>${both(kind.level)}</strong><p>${both(kind.first)}</p></div>

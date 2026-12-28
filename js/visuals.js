@@ -58,37 +58,37 @@ function cafe(mark) {
   </div>`;
 }
 
-// The system map: customer, domain, firewall, the hosting with its three parts, then the two saved copies.
+// The system map: customer, domain, security, the hosting with its three parts, then the two saved copies.
 // marks: the parts in orange. who: the person using it.
 function systemMap(marks = [], who = ["ភ្ញៀវ", "Customer"]) {
   const node = (id, pic, name, sub) => `<div class="nd ${marks.includes(id) ? "on" : ""}">${icon(pic)}<b>${name}</b><small>${sub}</small></div>`;
   return `<div class="sys">
-    <div class="top3"><div class="nd">${icon("phone")}<b>${who[0]}</b><small>${who[1]}</small></div><i>→</i>${node("domain", "home", "Domain", "អាសយដ្ឋាន")}<i>→</i>${node("firewall", "shield", "Firewall", "អ្នកយាម")}</div>
+    <div class="top3"><div class="nd">${icon("phone")}<b>${who[0]}</b><small>${who[1]}</small></div><i>→</i>${node("domain", "home", "Domain", "ឈ្មោះគេហទំព័រ")}<i>→</i>${node("firewall", "shield", "Security", "Firewall + HTTPS")}</div>
     <i class="dn">↓</i>
     <div class="hst ${marks.includes("hosting") ? "on" : ""}">
-      <div class="hl">${icon("server")}<b>Hosting + Server</b><small>កន្លែងជួល និងម៉ាស៊ីន</small></div>
-      <div class="top3">${node("frontend", "eye", "Frontend", "បញ្ជរ")}<i>⇄</i>${node("backend", "gear", "Backend", "ផ្ទះបាយ")}<i>⇄</i>${node("database", "database", "Database", "សៀវភៅ")}</div>
+      <div class="hl">${icon("server")}<b>Hosting + Server</b><small>បើក 24 ម៉ោង</small></div>
+      <div class="top3">${node("frontend", "eye", "Frontend", "ភ្ញៀវមើលឃើញ")}<i>⇄</i>${node("backend", "gear", "Backend", "គិត និងពិនិត្យ")}<i>⇄</i>${node("database", "database", "Database", "រក្សាទុកទិន្នន័យ")}</div>
     </div>
     <div class="two"><i>↓</i><i>↓</i>${node("github", "code", "GitHub", "រក្សាទុកកូដ")}${node("backup", "disk", "Backup", "ចម្លងទិន្នន័យ")}</div>
   </div>`;
 }
 
 // The databases of the sample cafe. A row with "to" is a link to another table.
-const PRODUCTS = { name: ["មុខទំនិញ និងស្តុក", "Products and stock"], rows: [{ text: ["ឈ្មោះ", "Name"] }, { text: ["តម្លៃ", "Price"] }, { text: ["ស្តុក", "Stock"] }] };
+const PRODUCTS = { name: ["ផលិតផល និងស្តុក", "Products and stock"], rows: [{ text: ["ឈ្មោះ", "Name"] }, { text: ["តម្លៃ", "Price"] }, { text: ["ស្តុក", "Stock"] }] };
 const STAFF = { name: ["បុគ្គលិក", "Staff"], rows: [{ text: ["ឈ្មោះ", "Name"] }, { text: ["តួនាទី", "Role"] }] };
 const TABLES = {
   shop: [
     { name: ["ភ្ញៀវ", "Customers"], rows: [{ text: ["ឈ្មោះ", "Name"] }, { text: ["លេខទូរស័ព្ទ", "Phone"] }] },
     { name: ["ការកុម្ម៉ង់", "Orders"], rows: [{ text: ["ម៉ោង", "Time"] }, { text: ["តម្លៃសរុប", "Total"] }, { text: ["ស្ថានភាព", "Status"] }, { to: ["ភ្ញៀវ", "Customers"] }, { to: ["បុគ្គលិក", "Staff"] }] },
     STAFF,
-    { name: ["មុខក្នុងការកុម្ម៉ង់", "Order items"], rows: [{ text: ["ចំនួន", "Quantity"] }, { text: ["តម្លៃថ្ងៃលក់", "Price that day"] }, { to: ["ការកុម្ម៉ង់", "Orders"] }, { to: ["មុខទំនិញ", "Products"] }] },
+    { name: ["ក្នុងការកុម្ម៉ង់", "Order items"], rows: [{ text: ["ចំនួន", "Quantity"] }, { text: ["តម្លៃថ្ងៃលក់", "Price that day"] }, { to: ["ការកុម្ម៉ង់", "Orders"] }, { to: ["ផលិតផល", "Products"] }] },
     PRODUCTS
   ],
   pos: [
     STAFF,
     { name: ["ការលក់", "Sales"], rows: [{ text: ["ម៉ោង", "Time"] }, { text: ["តម្លៃសរុប", "Total"] }, { to: ["បុគ្គលិក", "Staff"] }] },
     { name: ["ការបង់ប្រាក់", "Payments"], rows: [{ text: ["សាច់ប្រាក់ ឬ KHQR", "Cash or KHQR"] }, { text: ["ចំនួនលុយ", "Amount"] }, { to: ["ការលក់", "Sales"] }] },
-    { name: ["មុខដែលបានលក់", "Sale items"], rows: [{ text: ["ចំនួន", "Quantity"] }, { text: ["តម្លៃថ្ងៃលក់", "Price that day"] }, { to: ["ការលក់", "Sales"] }, { to: ["មុខទំនិញ", "Products"] }] },
+    { name: ["ក្នុងការលក់", "Sale items"], rows: [{ text: ["ចំនួន", "Quantity"] }, { text: ["តម្លៃថ្ងៃលក់", "Price that day"] }, { to: ["ការលក់", "Sales"] }, { to: ["ផលិតផល", "Products"] }] },
     PRODUCTS
   ]
 };
