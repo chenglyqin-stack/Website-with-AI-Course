@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="km">
+<!-- Photos: "Business Casual" and "Landing Page" by Start Bootstrap, MIT licence, Copyright (c) 2013-2023 Start Bootstrap LLC. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>គ្លីនិកធ្មេញសាលា · Sala Dental</title>
+<style>
+@font-face{font-family:Outfit;src:url(../../fonts/outfit.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Kantumruy Pro";src:url(../../fonts/kantumruy.woff2) format("woff2");font-weight:100 700}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.7 "Kantumruy Pro",Outfit,sans-serif}
+h1,h2,h3,p{margin:0}img{display:block;width:100%;object-fit:cover}a{color:inherit}
+small{display:block;font:400 .82em/1.45 Outfit,"Kantumruy Pro",sans-serif;opacity:.78}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+input,select{width:100%;height:52px;border:1px solid #8c8078;border-radius:12px;padding:0 14px;background:#fff;font-size:17px}
+label{display:block;font-weight:700;margin-top:16px}label small{font-weight:400}
+:focus-visible{outline:3px solid #2A6FD6;outline-offset:2px}
+:root{--ink:#3A1220;--main:#B3203F}.w{max-width:1120px;margin:0 auto;padding-inline:18px}header{display:flex;justify-content:space-between;align-items:center;min-height:70px}header b{font-size:22px}header a{font-weight:700;padding:12px 0}
+h1{font-size:clamp(30px,4.4vw,54px);line-height:1.42;text-wrap:balance}h2{font-size:28px;line-height:1.5;margin:48px 0 16px}
+.go{display:inline-block;background:var(--main);color:#fff;border:0;border-radius:14px;font-weight:700;font-size:20px;text-decoration:none;padding:14px 32px;margin-top:22px}
+#msg{white-space:pre-line;margin-top:14px;font-weight:600}footer{padding:26px 0 40px;margin-top:50px;border-top:1px solid #ddd}
+
+.top{background:#FBE9EC}.top .w{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}.top .w>div{padding:36px 0 44px}.top img{height:380px;object-position:top}
+.b{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:36px}.b h2{margin:0 0 12px;font-size:23px}.b button.o{display:block;width:100%;text-align:left;border:2px solid #DDBFC6;background:#fff;border-radius:14px;padding:11px 16px;margin-bottom:10px;min-height:54px}.b .o[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}.b .o:disabled{opacity:.4;text-decoration:line-through;cursor:default}
+.tm{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.b .go{width:100%}
+@media(max-width:820px){.top .w{grid-template-columns:1fr;gap:0}.top .w>div{padding:22px 0}.top img{height:250px;order:-1;border-radius:0 0 20px 20px}.b{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header class="w"><b>គ្លីនិកធ្មេញសាលា<small>Sala Dental</small></b><a href="#book">កក់ម៉ោង</a></header>
+<section class="top"><div class="w"><div><h1>កក់ម៉ោងពេទ្យធ្មេញ ក្នុង 1 នាទី</h1><p>មិនបាច់ទូរស័ព្ទ មិនបាច់រង់ចាំ<small>Book a dentist in 1 minute, no call, no waiting</small></p></div><img src="img/p1.jpg" alt="ស្ត្រីម្នាក់ញញឹម"></div></section>
+<main class="w" id="book"><div class="b"><div><h2>1. ជ្រើសសេវា<small>Service</small></h2><div id="s"></div></div><div><h2>2. ជ្រើសថ្ងៃ និងម៉ោង<small>Day and time</small></h2><div id="d" class="tm"></div><hr style="border:0;height:8px"><div id="t" class="tm"></div></div><div><h2>3. ឈ្មោះអ្នក<small>Your name</small></h2><label for="n">ឈ្មោះ</label><input id="n" maxlength="60"><label for="p">ទូរស័ព្ទ</label><input id="p" type="tel" maxlength="20"><button class="go" id="go" type="button">កក់ម៉ោង</button><p id="msg" role="status"></p></div></div></main>
+<footer class="w">តម្លៃជាឧទាហរណ៍ · Prices are examples<small>គេហទំព័រគំរូសម្រាប់ថ្នាក់រៀន coHub មិនមែនអាជីវកម្មពិតទេ · A sample for the coHub class, not a real business</small></footer>
+<script>
+const el = id => document.getElementById(id), pick = {};
+const taken = {};
+const WEEK = ["អាទិត្យ", "ចន្ទ", "អង្គារ", "ពុធ", "ព្រហស្បតិ៍", "សុក្រ", "សៅរ៍"];
+const SERVICES = ["ពិនិត្យធ្មេញ · Check-up · $10", "លាងធ្មេញ · Cleaning · $20", "ប៉ះធ្មេញ · Filling · $25"];
+const days = [1, 2, 3, 4].map(n => { const d = new Date(); d.setDate(d.getDate() + n); return WEEK[d.getDay()] + " " + d.getDate() + "/" + (d.getMonth() + 1); });
+const TIMES = ["8:00", "9:00", "10:00", "14:00", "15:00", "16:00"];
+days.forEach((d, i) => taken[d] = [TIMES[i % 6], TIMES[(i * 2 + 3) % 6]]);
+function draw(box, key, list, off = () => false) {
+  el(box).replaceChildren(...list.map(v => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "o"; b.textContent = v; b.disabled = off(v);
+    b.setAttribute("aria-pressed", pick[key] === v);
+    b.onclick = () => { pick[key] = v; if (key === "day") delete pick.time; all(); };
+    return b;
+  }));
+}
+function all() { draw("s", "service", SERVICES); draw("d", "day", days); draw("t", "time", TIMES, v => taken[pick.day]?.includes(v)); }
+pick.service = SERVICES[0]; pick.day = days[0]; all();
+el("go").onclick = () => {
+  const name = el("n").value.trim(), phone = el("p").value.trim();
+  if (!pick.time) return el("msg").textContent = "សូមជ្រើសម៉ោងសិន · Please choose a time";
+  if (!name || !/^[+]?[0-9 ]{8,20}$/.test(phone)) return el("msg").textContent = "សូមសរសេរឈ្មោះ និងលេខទូរស័ព្ទ · Please write your name and phone";
+  taken[pick.day].push(pick.time);
+  el("msg").textContent = "កក់រួចហើយ · Booked\n" + [name, pick.service, pick.day + " " + pick.time].join("\n");
+  delete pick.time; all();
+};
+</script>
+</body>
+</html>

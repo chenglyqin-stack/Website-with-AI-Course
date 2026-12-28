@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ការងារក្រុម · Team board</title>
+<style>
+@font-face{font-family:Outfit;src:url(../../fonts/outfit.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Kantumruy Pro";src:url(../../fonts/kantumruy.woff2) format("woff2");font-weight:100 700}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.7 "Kantumruy Pro",Outfit,sans-serif}
+h1,h2,h3,p{margin:0}img{display:block;width:100%;object-fit:cover}a{color:inherit}
+small{display:block;font:400 .82em/1.45 Outfit,"Kantumruy Pro",sans-serif;opacity:.78}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+input,select{width:100%;height:52px;border:1px solid #8c8078;border-radius:12px;padding:0 14px;background:#fff;font-size:17px}
+label{display:block;font-weight:700;margin-top:16px}label small{font-weight:400}
+:focus-visible{outline:3px solid #2A6FD6;outline-offset:2px}
+:root{--ink:#1B2540;--main:#4338CA}
+header{background:var(--main);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 30px;padding:14px max(18px,3vw)}header b{font-size:22px}
+main{padding:20px max(18px,3vw) 50px}form{display:grid;grid-template-columns:1fr 200px 170px auto;gap:12px;margin-bottom:24px}form button,.m{border:0;border-radius:12px;background:var(--main);color:#fff;font-weight:700;padding:10px 24px;min-height:48px}
+.c{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}section{background:#EEF0FB;border-radius:18px;padding:16px;min-height:170px}h2{font-size:21px;line-height:1.5;margin-bottom:12px}h2 small{display:inline;margin-left:8px}
+article{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #1b254022}article b{font-size:18px;display:block;line-height:1.55}article p{display:flex;justify-content:space-between;margin:4px 0 10px}.late{color:#B91C1C;font-weight:700}.m{width:100%}.sum{font-weight:700}
+@media(max-width:860px){.c{grid-template-columns:1fr}form{grid-template-columns:1fr 1fr}form input:first-child,form button{grid-column:1/-1}}</style>
+</head>
+<body>
+<header><b>ការងារក្រុម<small>Team board</small></b><span class="sum" id="sum"></span></header>
+<main><form id="f"><input id="w" name="what" aria-label="ការងារ" placeholder="ការងារថ្មី · New task" required maxlength="80"><select id="who" name="who" aria-label="អ្នកទទួលខុសត្រូវ"><option>Dara</option><option>Sokha</option><option>Bopha</option></select><input id="due" type="date" name="due" aria-label="ថ្ងៃផុតកំណត់" required><button>បន្ថែម</button></form>
+<div class="c" id="c"></div><p style="margin-top:26px"><small>គេហទំព័រគំរូសម្រាប់ថ្នាក់រៀន coHub មិនមែនអាជីវកម្មពិតទេ · A sample for the coHub class, not a real business</small></p></main>
+<script>
+const el = id => document.getElementById(id), KEY = "cohub-team-1";
+const at = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString("en-CA"); };
+const COLS = [["ត្រូវធ្វើ", "To do", "ចាប់ផ្តើម"], ["កំពុងធ្វើ", "Doing", "រួចរាល់"], ["រួចរាល់", "Done", ""]];
+let tasks = [["ទូរស័ព្ទទៅអតិថិជនថ្មី 5 នាក់", "Dara", 1, 0], ["រៀបចំរបាយការណ៍ប្រចាំខែ", "Bopha", 3, 0], ["ថតរូបផលិតផលថ្មី", "Sokha", -1, 1], ["ពិនិត្យតម្លៃអ្នកផ្គត់ផ្គង់", "Dara", 0, 1], ["ជួលបុគ្គលិកលក់ 1 នាក់", "Bopha", -2, 2]].map(([what, who, d, col]) => ({ what, who, due: at(d), col }));
+try { tasks = JSON.parse(localStorage.getItem(KEY)) || tasks; } catch {}
+const make = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+function draw() {
+  try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch {}
+  el("c").replaceChildren(...COLS.map(([km, en, next], i) => {
+    const s = make("section", ""), h = make("h2", km), here = tasks.filter(t => t.col === i);
+    h.append(make("small", en + " · " + here.length)); s.append(h);
+    here.forEach(t => {
+      const a = make("article", ""), p = make("p", ""), late = i < 2 && t.due < at(0);
+      p.append(make("span", t.who), make("span", (late ? "យឺត · Late " : "") + t.due.slice(8) + "/" + t.due.slice(5, 7), late ? "late" : ""));
+      a.append(make("b", t.what), p);
+      if (next) { const b = make("button", next, "m"); b.type = "button"; b.onclick = () => { t.col++; draw(); }; a.append(b); }
+      s.append(a);
+    });
+    return s;
+  }));
+  el("sum").textContent = `នៅសល់ ${tasks.filter(t => t.col < 2).length} · យឺត ${tasks.filter(t => t.col < 2 && t.due < at(0)).length}`;
+}
+el("due").value = at(2);
+el("f").onsubmit = e => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); tasks.push({ ...v, col: 0 }); el("w").value = ""; draw(); };
+draw();
+</script>
+</body>
+</html>

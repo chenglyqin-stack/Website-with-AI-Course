@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="km">
+<!-- Photos: "Business Casual" and "Landing Page" by Start Bootstrap, MIT licence, Copyright (c) 2013-2023 Start Bootstrap LLC. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>តែសាលា · Sala Tea</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Kantumruy Pro";src:url(fonts/kantumruy.woff2) format("woff2");font-weight:100 700}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.7 "Kantumruy Pro",Outfit,sans-serif}
+h1,h2,h3,p{margin:0}img{display:block;width:100%;object-fit:cover}a{color:inherit}
+small{display:block;font:400 .82em/1.45 Outfit,"Kantumruy Pro",sans-serif;opacity:.78}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+input,select{width:100%;height:52px;border:1px solid #8c8078;border-radius:12px;padding:0 14px;background:#fff;font-size:17px}
+label{display:block;font-weight:700;margin-top:16px}label small{font-weight:400}
+:focus-visible{outline:3px solid #2A6FD6;outline-offset:2px}
+:root{--ink:#2B1A13;--main:#5B2F1E;--go:#B4501A;--soft:#F6EDE6}
+.w{max-width:1120px;margin:0 auto;padding-inline:18px}
+header{display:flex;justify-content:space-between;align-items:center;min-height:66px}
+header b{font-size:21px}header nav{display:flex;gap:22px}header nav a{text-decoration:none;padding:12px 0}
+.hero{background:var(--main);color:#fff;display:grid;grid-template-columns:1fr 1.15fr;align-items:center}
+.hero>div{padding:40px 40px 40px max(18px,calc((100vw - 1084px)/2))}.hero img{height:430px}
+h1{font-size:clamp(29px,4.2vw,50px);line-height:1.45;text-wrap:balance}.hero p{font-size:19px;margin:8px 0 24px}
+.go{display:inline-block;border:0;border-radius:14px;background:#fff;color:var(--main);font-weight:700;text-decoration:none;font-size:20px;padding:14px 30px}
+.go.s{font-size:13px;padding:4px 12px;border-radius:8px}
+h2{font-size:27px;line-height:1.5;margin:38px 0 10px}h2 small{display:inline;margin-left:8px;font-size:17px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:50px;align-items:start}.one{display:block;max-width:720px}
+.d{display:grid;grid-template-columns:104px 1fr auto;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid #E5DAD2}
+.d img{height:104px;border-radius:16px}.d b{font-size:19px;line-height:1.5;display:block}.d strong{color:var(--go);font-size:21px}
+.q{display:flex;align-items:center;gap:6px}.q button{width:48px;height:48px;border-radius:12px;border:1px solid var(--main);background:#fff;font-size:24px;line-height:1}
+.q span{min-width:28px;text-align:center;font-weight:700;font-size:20px}
+.side{background:var(--soft);border-radius:20px;padding:22px;margin-top:44px;position:sticky;top:18px}.side h2{margin:0}
+.sum{display:flex;justify-content:space-between;font-size:25px;font-weight:700;margin:18px 0 12px}
+#go{width:100%;border:0;border-radius:14px;background:var(--go);color:#fff;font-weight:700;font-size:20px;min-height:60px}
+#msg{white-space:pre-line;margin-top:12px;font-weight:600;color:#8F2A12}#msg.ok{color:var(--ink);background:#fff;border-radius:12px;padding:14px}
+.find{background:var(--main);color:#fff;margin-top:54px}.find .w{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-block:34px}.find b{font-size:20px;display:block}.find a{font-weight:700}
+footer{padding:20px 0 34px}.next{color:#8a7a70;padding:40px 0}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero img{order:-1;height:270px}.hero>div{padding:24px 18px 28px}.cols{display:block}.side{position:static;margin-top:30px}.d{grid-template-columns:78px 1fr auto;gap:12px}.d img{height:78px}.q button{width:44px;height:44px}.find .w{grid-template-columns:1fr}header nav a+a{display:none}}
+</style>
+</head>
+<body>
+<header class="w"><b>តែសាលា<small>Sala Tea</small></b><nav><a href="#menu">ម៉ឺនុយ</a><a href="#find">ទីតាំង</a></nav></header><section class="hero"><div><h1>តែទឹកដោះគោ<br>កុម្ម៉ង់មុន យកបានភ្លាម</h1><p>មិនបាច់រង់ចាំ<small>Milk tea. Order first, pick up with no waiting</small></p><a class="go" href="#menu">កុម្ម៉ង់ឥឡូវ</a></div><img src="img/table.jpg" alt="ភេសជ្ជៈ 8 កែវ លើតុឈើ"></section><main class="w cols"><div><h2 id="menu">ម៉ឺនុយ<small>Menu</small></h2><div id="list"></div></div><div class="side"><h2>ការកុម្ម៉ង់<small>Your order</small></h2><label for="name">ឈ្មោះអ្នកយក<small>Name for pick-up</small></label><input id="name" maxlength="40" autocomplete="off"><div class="sum"><span>សរុប</span><span id="total">$0.00</span></div><button id="go" type="button">កុម្ម៉ង់តាម Telegram</button><p id="msg" role="status"></p></div></main><section class="find" id="find"><div class="w"><div><b>ម៉ោងបើក</b>រាល់ថ្ងៃ 7:00 ព្រឹក ដល់ 8:00 យប់<small>Every day, 7 am to 8 pm</small></div><div><b>ទីតាំង</b>ផ្លូវគំរូ លេខ 10 ភ្នំពេញ<small>10 Sample Street, Phnom Penh</small></div><div><b>ទំនាក់ទំនង</b>Telegram: @sala_tea_sample<small>Sample name, it does not receive messages</small></div></div></section><footer class="w"><small>គេហទំព័រគំរូសម្រាប់ថ្នាក់រៀន coHub មិនមែនអាជីវកម្មពិតទេ · A sample for the coHub class, not a real business</small></footer><script>
+// Change these lines for your own shop.
+const SHOP = { telegram: "" };   // your Telegram username, without @
+const MENU = [
+  { km: "តែទឹកដោះគោ", en: "Milk tea", price: 1.75, photo: "coffee.jpg" },
+  { km: "តែទឹកដោះគោស្រស់", en: "Fresh milk tea", price: 1.80, photo: "milktea.jpg" },
+  { km: "កាកាវទឹកដោះគោ", en: "Cocoa milk", price: 2.00, photo: "cocoa.jpg" },
+  { km: "តែខ្មៅ", en: "Black tea", price: 1.00, photo: "blacktea.jpg" },
+  { km: "នំក្រូសង់", en: "Croissant", price: 1.60, photo: "croissant.jpg" }
+];
+const el = id => document.getElementById(id);
+const money = n => "$" + n.toFixed(2);
+const count = MENU.map(() => 0);
+MENU.forEach((d, i) => {
+  const row = document.createElement("div");
+  row.className = "d";
+  row.innerHTML = `<img src="img/${d.photo}" alt=""><div><b>${d.km}</b><small>${d.en}</small></div>`
+    + `<div class="q"><button type="button" aria-label="Remove ${d.en}">−</button><span>0</span><button type="button" aria-label="Add ${d.en}">+</button></div>`;
+  row.children[1].insertAdjacentHTML("beforeend", `<strong>${money(d.price)}</strong>`);
+  const [less, more] = row.querySelectorAll("button");
+  less.onclick = () => change(i, -1, row);
+  more.onclick = () => change(i, 1, row);
+  el("list").append(row);
+});
+const total = () => MENU.reduce((sum, d, i) => sum + d.price * count[i], 0);
+function change(i, by, row) {
+  count[i] = Math.max(0, Math.min(20, count[i] + by));
+  row.querySelector("span").textContent = count[i];
+  el("total").textContent = money(total());
+  say("");
+}
+function say(text, ok) { el("msg").textContent = text; el("msg").className = ok ? "ok" : ""; }
+el("go").onclick = () => {
+  const lines = MENU.map((d, i) => count[i] ? `${count[i]} x ${d.en}` : "").filter(Boolean);
+  const name = el("name").value.trim();
+  if (!lines.length) return say("សូមជ្រើសយ៉ាងតិច 1 មុខសិន\nPlease choose at least 1 item");
+  if (!name) { el("name").focus(); return say("សូមសរសេរឈ្មោះអ្នកយក\nPlease write a name"); }
+  const text = `Order for ${name}\n${lines.join("\n")}\nTotal ${money(total())}`;
+  if (!SHOP.telegram) return say("ហាងនឹងទទួលសារនេះតាម Telegram៖\nThe shop will receive this message:\n\n" + text, true);
+  window.open(`https://t.me/${SHOP.telegram}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+};
+</script>
+</body>
+</html>

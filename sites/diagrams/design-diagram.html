@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Design Diagram · តែសាលា</title>
+<style>
+@font-face{font-family:Outfit;src:url(../../fonts/outfit.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Kantumruy Pro";src:url(../../fonts/kantumruy.woff2) format("woff2");font-weight:100 700}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.7 "Kantumruy Pro",Outfit,sans-serif}
+h1,h2,h3,p{margin:0}img{display:block;width:100%;object-fit:cover}a{color:inherit}
+small{display:block;font:400 .82em/1.45 Outfit,"Kantumruy Pro",sans-serif;opacity:.78}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+input,select{width:100%;height:52px;border:1px solid #8c8078;border-radius:12px;padding:0 14px;background:#fff;font-size:17px}
+label{display:block;font-weight:700;margin-top:16px}label small{font-weight:400}
+:focus-visible{outline:3px solid #2A6FD6;outline-offset:2px}
+:root{--ink:#16302E;--on:#1E7A74;--off:#8A9694}
+main{max-width:1180px;margin:0 auto;padding:26px 18px 50px}h1{font-size:clamp(25px,3vw,36px);line-height:1.5}
+.k{display:flex;flex-wrap:wrap;gap:8px 26px;margin:8px 0 22px;font-weight:700}.k i{display:inline-block;width:20px;height:20px;border-radius:6px;margin-right:9px;vertical-align:-4px;background:var(--on)}.k .o{background:#fff;border:2px dashed var(--off)}
+
+.f{display:grid;grid-template-columns:1fr 60px 2.4fr 60px 1fr;align-items:center}
+.x{border:3px solid var(--on);border-radius:18px;padding:16px;background:#E6F3F1;text-align:center}.x b{display:block;font-size:20px;line-height:1.5}
+.x.o{border:3px dashed var(--off);background:#fff;color:#53605E}.ar{text-align:center;font-size:34px;color:var(--on);font-family:Outfit}
+.h{border:3px solid var(--on);border-radius:24px;padding:16px}.h>b{display:block;margin-bottom:12px;font-size:19px}.in{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lo{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+.why{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:10px 44px}.why h2{font-size:22px}.why li{margin:4px 0}
+@media(max-width:820px){.f{grid-template-columns:1fr}.ar{transform:rotate(90deg)}.in,.lo,.why{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<main><h1>Design Diagram · តែសាលា កំណែទី 1</h1><div class="k"><span><i></i>ត្រូវការឥឡូវ · Needed now</span><span><i class="o"></i>មិនទាន់ត្រូវការ · Not yet</span></div>
+<div class="f"><div class="x"><b>ភ្ញៀវ</b>បើកលើទូរស័ព្ទ<small>Customer, on a phone</small></div><div class="ar">→</div>
+<div class="h"><b>កន្លែងជួលអនឡាញ<small>Hosting</small></b><div class="in"><div class="x"><b>មុខហាង</b>ម៉ឺនុយ និងប៊ូតុង<small>Frontend</small></div><div class="x o"><b>ខាងក្រោយ</b>គិតលុយ ពិនិត្យស្តុក<small>Backend</small></div><div class="x o"><b>សៀវភៅកត់ត្រា</b>ភ្ញៀវ ការកុម្ម៉ង់<small>Database</small></div></div></div>
+<div class="ar">→</div><div class="x"><b>Telegram ហាង</b>ទទួលការកុម្ម៉ង់<small>Orders arrive here</small></div></div>
+<div class="lo"><div class="x"><b>សោ និងអ្នកយាម</b>HTTPS គ្មានពាក្យសម្ងាត់ក្នុងទំព័រ<small>Security</small></div><div class="x"><b>ច្បាប់ចម្លងកូដ</b>ទុកកំណែចាស់ៗ<small>GitHub</small></div></div>
+<div class="why"><div><h2>ហេតុអ្វីត្រូវការឥឡូវ?</h2><ul><li>ភ្ញៀវត្រូវឃើញម៉ឺនុយ ហើយចុចកុម្ម៉ង់</li><li>គេហទំព័រត្រូវមានកន្លែងនៅ ហើយមានសោ</li><li>បើខូច យើងយកកំណែចាស់មកវិញ</li></ul></div><div><h2>ហេតុអ្វីមិនទាន់ត្រូវការ?</h2><ul><li>ថ្ងៃមួយមានការកុម្ម៉ង់តិច Telegram គ្រប់គ្រាន់</li><li>ត្រូវការវា ពេលការកុម្ម៉ង់ច្រើន ឬត្រូវរាប់ស្តុក</li></ul></div></div></main>
+</body>
+</html>

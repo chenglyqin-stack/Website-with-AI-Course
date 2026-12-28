@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ហាង និងបុគ្គលិក · Shop and staff</title>
+<style>
+@font-face{font-family:Outfit;src:url(../../fonts/outfit.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Kantumruy Pro";src:url(../../fonts/kantumruy.woff2) format("woff2");font-weight:100 700}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.7 "Kantumruy Pro",Outfit,sans-serif}
+h1,h2,h3,p{margin:0}img{display:block;width:100%;object-fit:cover}a{color:inherit}
+small{display:block;font:400 .82em/1.45 Outfit,"Kantumruy Pro",sans-serif;opacity:.78}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+input,select{width:100%;height:52px;border:1px solid #8c8078;border-radius:12px;padding:0 14px;background:#fff;font-size:17px}
+label{display:block;font-weight:700;margin-top:16px}label small{font-weight:400}
+:focus-visible{outline:3px solid #2A6FD6;outline-offset:2px}
+:root{--ink:#201B18}
+body{height:100dvh;display:grid;grid-template-rows:auto 1fr}
+.t{display:grid;grid-template-columns:2fr 3fr;gap:10px;background:#201B18;color:#fff}.t button{background:none;border:0;color:#fff;font-weight:700;font-size:18px;padding:9px 16px;text-align:left;cursor:default}.t small{display:inline;margin-left:8px}
+.p{display:grid;grid-template-columns:2fr 3fr;gap:10px;background:#201B18;min-height:0}iframe{width:100%;height:100%;border:0;background:#fff}
+@media(max-width:860px){.t{grid-template-columns:1fr 1fr;gap:0}.t button{text-align:center;cursor:pointer;opacity:.65;border-bottom:4px solid transparent;font-size:16px}.t small{display:block;margin:0}.t [aria-pressed=true]{opacity:1;border-color:#F2A65A}.p{grid-template-columns:1fr}.p iframe{display:none}.p iframe.on{display:block}}</style>
+</head>
+<body>
+<div class="t"><button type="button" aria-pressed="true">ភ្ញៀវឃើញ<small>What the customer sees</small></button><button type="button" aria-pressed="false">បុគ្គលិកឃើញ<small>What the staff see</small></button></div>
+<div class="p"><iframe class="on" src="customer.html" title="Customer page"></iframe><iframe src="staff.html" title="Staff page"></iframe></div>
+<script>
+const b = [...document.querySelectorAll("button")], f = [...document.querySelectorAll("iframe")];
+b.forEach((x, i) => x.onclick = () => { b.forEach((y, k) => y.setAttribute("aria-pressed", k === i)); f.forEach((y, k) => y.classList.toggle("on", k === i)); });
+</script>
+</body>
+</html>
