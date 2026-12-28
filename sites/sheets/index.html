@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Google Sheets ជា Database · Setup</title>
+<style>
+@font-face{font-family:Outfit;src:url(../../fonts/outfit.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Kantumruy Pro";src:url(../../fonts/kantumruy.woff2) format("woff2");font-weight:100 700}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.7 "Kantumruy Pro",Outfit,sans-serif}
+h1,h2,h3,p{margin:0}img{display:block;width:100%;object-fit:cover}a{color:inherit}
+small{display:block;font:400 .82em/1.45 Outfit,"Kantumruy Pro",sans-serif;opacity:.78}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+input,select{width:100%;height:52px;border:1px solid #8c8078;border-radius:12px;padding:0 14px;background:#fff;font-size:17px}
+label{display:block;font-weight:700;margin-top:16px}label small{font-weight:400}
+:focus-visible{outline:3px solid #2A6FD6;outline-offset:2px}
+:root{--ink:#14312E;--main:#1E7A74}
+main{max-width:900px;margin:0 auto;padding:30px 20px 70px}h1{font-size:clamp(27px,3.6vw,40px);line-height:1.5}ol{list-style:none;counter-reset:n;padding:0;margin:20px 0}li{counter-increment:n;display:grid;grid-template-columns:56px 1fr;padding:20px 0;border-top:1px solid #D3E0DE;font-size:19px;line-height:1.7}li:before{content:counter(n);font:600 36px/1.1 Outfit;color:#C8641F}li>div>div{margin-top:10px}
+button,.go{display:inline-block;border:0;border-radius:12px;background:var(--main);color:#fff;font-weight:700;font-size:18px;padding:12px 20px;margin:0 12px 8px 0;text-decoration:none}a{color:var(--main);font-weight:700}a.go{color:#fff}input{width:100%;font-size:17px;padding:13px;border:1.5px solid #9DB5B1;border-radius:12px}#out a{margin-top:12px}#note{font-weight:700;color:#A33A1C}.k{background:#FFF3E8;border-radius:14px;padding:16px 20px;font-size:18px;line-height:1.75}.k p{margin:0 0 6px}</style>
+</head>
+<body>
+<main><h1>Google Sheets ជា Database<small>Apps Script ជា Backend · Free, in your own Google account</small></h1><ol><li><div>បង្កើត Google Sheet ថ្មី ដាក់ឈ្មោះ «Sala Tea»<small>Make a new Google Sheet</small><div><a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a></div></div></li><li><div>ចុច Extensions → Apps Script។ លុបអក្សរចាស់ បិទភ្ជាប់កូដនេះ ហើយចុច Save<small>Extensions, Apps Script. Delete the old text, paste this code, press Save</small><div><button type="button" id="copy">ចម្លងកូដ · Copy the code</button> <a href="Code.gs" target="_blank">Code.gs</a></div></div></li><li><div>ត្រឡប់ទៅ Sheet ហើយ Refresh។ ចុចម៉ឺនុយ coHub → 1. Set up the tables។ Google សុំការអនុញ្ញាត៖ ពិនិត្យថាជាគណនីរបស់អ្នក ទើបអនុញ្ញាត<small>Reload the sheet. Menu coHub, 1. Set up the tables. Google asks for permission</small><div>តារាង 5 លេចឡើង · 5 tables appear</div></div></li><li><div>នៅ Apps Script៖ Deploy → New deployment → Web app<small>In Apps Script: Deploy, New deployment, Web app</small><div>Execute as: <b>Me</b> · Who has access: <b>Anyone</b></div></div></li><li><div>ចម្លងតំណ Web app (ចុងក្រោយ /exec) បិទភ្ជាប់ទីនេះ<small>Copy the Web app link and paste it here</small><div><input id="link" inputmode="url" autocomplete="off" aria-label="Web app link" placeholder="https://script.google.com/macros/s/…/exec"><p id="note" role="status"></p><div id="out"></div></div></div></li></ol><div class="k"><p><b>សុវត្ថិភាព · Keep it safe</b></p><p>Share របស់ Sheet៖ ទុក «Restricted» ព្រោះវាមានឈ្មោះ និងលេខភ្ញៀវ<small>Keep the sheet Restricted, it holds customers' names and phones</small></p><p>Token របស់ Bot៖ ដាក់តែក្នុង Project Settings → Script properties ឈ្មោះ TELEGRAM_TOKEN<small>The bot token goes only in Script properties</small></p><p>កែកូដហើយ៖ Deploy → Manage deployments → Edit → New version។ តំណនៅដដែល<small>After changing the code, publish a new version. The link stays the same</small></p></div></main><textarea id="code" hidden>// The free shop backend: this script is the Backend, the Google Sheet it lives in is the Database.
+// It saves each order in the sheet, counts the stock, and can send a message to a Telegram group.
+// Set up: paste this into Extensions &gt; Apps Script, press Save, reload the sheet, then use the &quot;coHub&quot; menu.
+//
+// Safe to share: there is no key in this file. The Telegram token goes in Project Settings &gt; Script properties,
+// name TELEGRAM_TOKEN. Keep the sheet itself on &quot;Restricted&quot;, because it holds customers&#x27; names and phones.
+
+const TABLES = {
+  Products: [&quot;ID&quot;, &quot;ឈ្មោះ · Name&quot;, &quot;English&quot;, &quot;តម្លៃ · Price&quot;, &quot;ស្តុក · Stock&quot;],
+  Orders: [&quot;លេខ · No.&quot;, &quot;ម៉ោង · Time&quot;, &quot;ភ្ញៀវ · Customer&quot;, &quot;ទូរស័ព្ទ · Phone&quot;, &quot;ទំនិញ · Items&quot;, &quot;សរុប · Total&quot;, &quot;ស្ថានភាព · Status&quot;, &quot;មកពី · From&quot;],
+  &quot;Order items&quot;: [&quot;លេខ · No.&quot;, &quot;ផលិតផល · Product&quot;, &quot;ចំនួន · Quantity&quot;, &quot;តម្លៃ · Price&quot;],
+  Customers: [&quot;ឈ្មោះ · Name&quot;, &quot;ទូរស័ព្ទ · Phone&quot;, &quot;ការកុម្ម៉ង់ចុងក្រោយ · Last order&quot;],
+  Staff: [&quot;ឈ្មោះ · Name&quot;, &quot;តួនាទី · Role&quot;]
+};
+const PRODUCTS = [
+  [&quot;milk-tea&quot;, &quot;តែទឹកដោះគោ&quot;, &quot;Milk tea&quot;, 1.5, 20],
+  [&quot;fresh-milk-tea&quot;, &quot;តែទឹកដោះគោស្រស់&quot;, &quot;Fresh milk tea&quot;, 1.8, 20],
+  [&quot;cocoa-milk&quot;, &quot;កាកាវទឹកដោះគោ&quot;, &quot;Cocoa milk&quot;, 2, 20],
+  [&quot;black-tea&quot;, &quot;តែខ្មៅ&quot;, &quot;Black tea&quot;, 1, 20],
+  [&quot;croissant&quot;, &quot;នំក្រូសង់&quot;, &quot;Croissant&quot;, 1.6, 20]
+];
+const FIRST_ORDER = 25;
+const MOST_ORDERS_AN_HOUR = 40;   // stops someone from filling the sheet
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu(&quot;coHub&quot;)
+    .addItem(&quot;1. Set up the tables&quot;, &quot;setup&quot;)
+    .addItem(&quot;2. Make a test order&quot;, &quot;testOrder&quot;)
+    .addItem(&quot;3. Save a backup in Drive&quot;, &quot;backup&quot;)
+    .addSeparator()
+    .addItem(&quot;Telegram: connect the group&quot;, &quot;connectTelegram&quot;)
+    .addSeparator()
+    .addItem(&quot;Start again (deletes all orders)&quot;, &quot;startAgain&quot;)
+    .addToUi();
+}
+
+function setup() {
+  const book = SpreadsheetApp.getActive();
+  Object.entries(TABLES).forEach(([name, head]) =&gt; {
+    if (book.getSheetByName(name)) return;
+    const sheet = book.insertSheet(name);
+    sheet.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight(&quot;bold&quot;).setBackground(&quot;#1E7A74&quot;).setFontColor(&quot;#FFFFFF&quot;);
+    sheet.setFrozenRows(1);
+    if (name === &quot;Products&quot;) sheet.getRange(2, 1, PRODUCTS.length, head.length).setValues(PRODUCTS);
+    if (name === &quot;Staff&quot;) sheet.getRange(2, 1, 1, 2).setValues([[&quot;Dara&quot;, &quot;អ្នកលក់ · Seller&quot;]]);
+  });
+  PropertiesService.getScriptProperties().setProperty(&quot;BOOK&quot;, book.getId());
+  book.setActiveSheet(book.getSheetByName(&quot;Orders&quot;));
+  book.toast(&quot;The 5 tables are ready.&quot;);
+}
+
+const properties = () =&gt; PropertiesService.getScriptProperties();
+const openBook = () =&gt; SpreadsheetApp.openById(properties().getProperty(&quot;BOOK&quot;));
+const rows = sheet =&gt; sheet.getLastRow() &lt; 2 ? [] : sheet.getRange(2, 1, sheet.getLastRow() - 1, sheet.getLastColumn()).getValues();
+// A cell that starts with = + - or @ would run as a formula, so it is kept as text.
+const text = (value, longest) =&gt; { const t = String(value ?? &quot;&quot;).replace(/\s+/g, &quot; &quot;).trim().slice(0, longest); return /^[=+\-@]/.test(t) ? &quot;&#x27;&quot; + t : t; };
+const answer = data =&gt; ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
+
+// The website asks for the menu.
+function doGet() {
+  const products = rows(openBook().getSheetByName(&quot;Products&quot;));
+  return answer({ ok: true, products: products.map(([id, km, en, price, stock]) =&gt; ({ id, km, en, price, left: stock })) });
+}
+
+// The website sends an order.
+function doPost(event) {
+  try { return answer(saveOrder(JSON.parse(event.postData.contents))); }
+  catch (error) { return answer({ ok: false, error: error.message }); }
+}
+
+function saveOrder(order) {
+  const name = text(order.name, 40), phone = text(order.phone, 20).replace(/^&#x27;/, &quot;&quot;);
+  if (!name) throw new Error(&quot;Please write a name&quot;);
+  if (phone &amp;&amp; !/^[0-9 +]{6,20}$/.test(phone)) throw new Error(&quot;Please check the phone number&quot;);
+  const wanted = Array.isArray(order.items) ? order.items.slice(0, 20) : [];
+  const lock = LockService.getScriptLock();   // two orders at the same moment must not take the same stock
+  lock.waitLock(15000);
+  try {
+    const cache = CacheService.getScriptCache(), sent = Number(cache.get(&quot;orders&quot;) || 0);
+    if (sent &gt;= MOST_ORDERS_AN_HOUR) throw new Error(&quot;Too many orders now. Please try again later&quot;);
+    const book = openBook(), productSheet = book.getSheetByName(&quot;Products&quot;), products = rows(productSheet);
+    // The price and the stock come from the sheet, never from the page.
+    const lines = chosenLines(products, wanted);
+    if (!lines.length) throw new Error(&quot;Please choose at least 1 item&quot;);
+    const total = Math.round(lines.reduce((sum, l) =&gt; sum + l.price * l.quantity, 0) * 100) / 100;
+    const orders = book.getSheetByName(&quot;Orders&quot;);
+    const number = Math.max(FIRST_ORDER - 1, ...rows(orders).map(r =&gt; Number(r[0]) || 0)) + 1;
+    const from = order.from === &quot;telegram&quot; ? &quot;Telegram&quot; : &quot;Website&quot;;
+    orders.appendRow([number, new Date(), name, phone &amp;&amp; &quot;&#x27;&quot; + phone, lines.map(l =&gt; `${l.quantity} x ${l.name}`).join(&quot;, &quot;), total, &quot;ថ្មី · New&quot;, from]);
+    lines.forEach(l =&gt; {
+      book.getSheetByName(&quot;Order items&quot;).appendRow([number, l.name, l.quantity, l.price]);
+      productSheet.getRange(l.row, 5).setValue(l.left - l.quantity);
+    });
+    const customers = book.getSheetByName(&quot;Customers&quot;), known = rows(customers).findIndex(r =&gt; r[0] === name &amp;&amp; String(r[1]) === phone);
+    if (known &lt; 0) customers.appendRow([name, phone &amp;&amp; &quot;&#x27;&quot; + phone, number]);
+    else customers.getRange(known + 2, 3).setValue(number);
+    cache.put(&quot;orders&quot;, String(sent + 1), 3600);
+    SpreadsheetApp.flush();
+    const told = tellTelegram(`ការកុម្ម៉ង់ថ្មី · New order #${number}\n${name}${phone ? &quot; · &quot; + phone : &quot;&quot;}\n${lines.map(l =&gt; `${l.quantity} x ${l.name}`).join(&quot;\n&quot;)}\nសរុប · Total $${total.toFixed(2)}`);
+    return { ok: true, number, total, told };
+  } finally { lock.releaseLock(); }
+}
+
+function chosenLines(products, wanted) {
+  const lines = new Map();
+  wanted.forEach(({ id, quantity }) =&gt; {
+    const at = products.findIndex(p =&gt; p[0] === id), n = Number(quantity);
+    if (at &lt; 0 || !Number.isInteger(n) || n &lt; 1 || n &gt; 20) throw new Error(&quot;Please check the items&quot;);
+    const [, name, , price, left] = products[at], line = lines.get(id) || { name, price: Number(price), left: Number(left), row: at + 2, quantity: 0 };
+    line.quantity += n;
+    if (line.quantity &gt; line.left) throw new Error(`Only ${line.left} left: ${name}`);
+    lines.set(id, line);
+  });
+  return [...lines.values()];
+}
+
+// ---------- Telegram ----------
+function telegram(method, data) {
+  const token = properties().getProperty(&quot;TELEGRAM_TOKEN&quot;);
+  if (!token) throw new Error(&quot;Add TELEGRAM_TOKEN in Project Settings &gt; Script properties first&quot;);
+  const reply = UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/${method}`, { method: &quot;post&quot;, contentType: &quot;application/json&quot;, payload: JSON.stringify(data), muteHttpExceptions: true });
+  const result = JSON.parse(reply.getContentText());
+  if (!result.ok) throw new Error(&quot;Telegram: &quot; + result.description);
+  return result.result;
+}
+// The order is already saved here, so a Telegram problem must not lose it.
+function tellTelegram(message) {
+  const chat = properties().getProperty(&quot;TELEGRAM_CHAT&quot;);
+  if (!chat) return false;
+  try { telegram(&quot;sendMessage&quot;, { chat_id: chat, text: message }); return true; }
+  catch (error) { console.error(error.message); return false; }
+}
+function connectTelegram() {
+  const chats = telegram(&quot;getUpdates&quot;, {}).map(u =&gt; (u.message || u.my_chat_member || {}).chat).filter(c =&gt; c &amp;&amp; /group/.test(c.type));
+  if (!chats.length) throw new Error(&quot;Add the bot to your staff group, write /start in the group, then try again&quot;);
+  const chat = chats[chats.length - 1];
+  properties().setProperty(&quot;TELEGRAM_CHAT&quot;, String(chat.id));
+  telegram(&quot;sendMessage&quot;, { chat_id: chat.id, text: &quot;សួស្ដី! ការកុម្ម៉ង់ថ្មីនឹងមកទីនេះ។\nHello! New orders will come here.&quot; });
+  SpreadsheetApp.getActive().toast(&quot;Connected to: &quot; + chat.title);
+}
+
+// ---------- menu ----------
+function testOrder() {
+  const done = saveOrder({ name: &quot;Sok&quot;, phone: &quot;012 000 111&quot;, items: [{ id: &quot;milk-tea&quot;, quantity: 2 }] });
+  SpreadsheetApp.getActive().toast(`Order #${done.number}, $${done.total.toFixed(2)}`);
+}
+function backup() {
+  const book = openBook(), day = Utilities.formatDate(new Date(), book.getSpreadsheetTimeZone(), &quot;yyyy-MM-dd HH.mm&quot;);
+  const name = `${book.getName()} backup ${day}`;
+  DriveApp.getFileById(book.getId()).makeCopy(name);
+  book.toast(&quot;Saved in your Drive: &quot; + name);
+}
+function startAgain() {
+  const ui = SpreadsheetApp.getUi();
+  if (ui.alert(&quot;Delete all orders and customers, and put the stock back to 20?&quot;, ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  const book = openBook();
+  [&quot;Orders&quot;, &quot;Order items&quot;, &quot;Customers&quot;].forEach(name =&gt; { const s = book.getSheetByName(name); if (s.getLastRow() &gt; 1) s.getRange(2, 1, s.getLastRow() - 1, s.getLastColumn()).clearContent(); });
+  const products = book.getSheetByName(&quot;Products&quot;);
+  if (products.getLastRow() &gt; 1) products.getRange(2, 5, products.getLastRow() - 1, 1).setValue(20);
+}
+</textarea>
+<script>
+const el = id => document.getElementById(id);
+el("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(el("code").value); el("copy").textContent = "ចម្លងរួច · Copied"; }
+  catch { location.href = "Code.gs"; }
+};
+el("link").oninput = () => {
+  const text = el("link").value.trim(), id = (text.match(/^https:\/\/script\.google\.com\/macros\/s\/([\w-]{30,120})\/exec$/) || [])[1];
+  el("out").textContent = "";
+  el("note").textContent = !text || id ? "" : "តំណត្រូវចប់ដោយ /exec · The link must end with /exec";
+  if (id) for (const [name, page] of [["គេហទំព័រ · Website", "../tea/index.html"], ["Mini App", "../telegram/app.html"], ["Telegram គំរូ · Sample chat", "../telegram/index.html"]]) {
+    const a = document.createElement("a");
+    a.className = "go"; a.target = "_blank"; a.rel = "noopener"; a.textContent = name; a.href = `${page}?sheet=${id}`;
+    el("out").append(a);
+  }
+  if (id) for (const [name, text] of [["Mini App សម្រាប់ BotFather · Link for BotFather", new URL(`../telegram/app.html?sheet=${id}`, location.href).href], ["ដាក់ចុងតំណរបស់អ្នក · Add to the end of your own link", `?sheet=${id}`]]) {
+    const p = document.createElement("p"), i = document.createElement("input");
+    p.textContent = name; i.readOnly = true; i.value = text; i.onfocus = () => i.select(); i.setAttribute("aria-label", name);
+    p.append(i); el("out").append(p);
+  }
+};
+</script>
+</body>
+</html>

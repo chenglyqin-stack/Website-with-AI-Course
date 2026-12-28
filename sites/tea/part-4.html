@@ -44,13 +44,16 @@ footer{padding:20px 0 34px}.next{color:#8a7a70;padding:40px 0}
 <body>
 <header class="w"><b>តែសាលា<small>Sala Tea</small></b><nav><a href="#menu">ម៉ឺនុយ</a><a href="#find">ទីតាំង</a></nav></header><section class="hero"><div><h1>តែទឹកដោះគោ<br>កុម្ម៉ង់មុន យកបានភ្លាម</h1><p>មិនបាច់រង់ចាំ<small>Milk tea. Order first, pick up with no waiting</small></p><a class="go s" href="#menu">កុម្ម៉ង់ឥឡូវ</a></div><img src="img/table.jpg" alt="ភេសជ្ជៈ 8 កែវ លើតុឈើ"></section><main class="w cols"><div><h2 id="menu">ម៉ឺនុយ<small>Menu</small></h2><div id="list"></div></div><div class="side"><h2>ការកុម្ម៉ង់<small>Your order</small></h2><label for="name">ឈ្មោះអ្នកយក<small>Name for pick-up</small></label><input id="name" maxlength="40" autocomplete="off"><div class="sum"><span>សរុប</span><span id="total">$0.00</span></div><button id="go" type="button">កុម្ម៉ង់តាម Telegram</button><p id="msg" role="status"></p></div></main><section class="find" id="find"><div class="w"><div><b>ម៉ោងបើក</b>រាល់ថ្ងៃ 7:00 ព្រឹក ដល់ 8:00 យប់<small>Every day, 7 am to 8 pm</small></div><div><b>ទីតាំង</b>ផ្លូវគំរូ លេខ 10 ភ្នំពេញ<small>10 Sample Street, Phnom Penh</small></div><div><b>ទំនាក់ទំនង</b>Telegram: @sala_tea_sample<small>Sample name, it does not receive messages</small></div></div></section><footer class="w"><small>គេហទំព័រគំរូសម្រាប់ថ្នាក់រៀន coHub មិនមែនអាជីវកម្មពិតទេ · A sample for the coHub class, not a real business</small></footer><script>
 // Change these lines for your own shop.
-const SHOP = { telegram: "" };   // your Telegram username, without @
+const SHOP = {
+  telegram: "",   // your Telegram username, without @
+  sheet: ""       // the Web app link from Google Apps Script. Orders are then saved in your Google Sheet
+};
 const MENU = [
-  { km: "តែទឹកដោះគោ", en: "Milk tea", price: 1.50, photo: "coffee.jpg" },
-  { km: "តែទឹកដោះគោស្រស់", en: "Fresh milk tea", price: 1.80, photo: "milktea.jpg" },
-  { km: "កាកាវទឹកដោះគោ", en: "Cocoa milk", price: 2.00, photo: "cocoa.jpg" },
-  { km: "តែខ្មៅ", en: "Black tea", price: 1.00, photo: "blacktea.jpg" },
-  { km: "នំក្រូសង់", en: "Croissant", price: 1.60, photo: "croissant.jpg" }
+  { id: "milk-tea", km: "តែទឹកដោះគោ", en: "Milk tea", price: 1.50, photo: "coffee.jpg" },
+  { id: "fresh-milk-tea", km: "តែទឹកដោះគោស្រស់", en: "Fresh milk tea", price: 1.80, photo: "milktea.jpg" },
+  { id: "cocoa-milk", km: "កាកាវទឹកដោះគោ", en: "Cocoa milk", price: 2.00, photo: "cocoa.jpg" },
+  { id: "black-tea", km: "តែខ្មៅ", en: "Black tea", price: 1.00, photo: "blacktea.jpg" },
+  { id: "croissant", km: "នំក្រូសង់", en: "Croissant", price: 1.60, photo: "croissant.jpg" }
 ];
 const el = id => document.getElementById(id);
 const money = n => "$" + n.toFixed(2);
@@ -79,10 +82,35 @@ el("go").onclick = () => {
   const name = el("name").value.trim();
   if (!lines.length) return say("សូមជ្រើសយ៉ាងតិច 1 មុខសិន\nPlease choose at least 1 item");
   if (!name) { el("name").focus(); return say("សូមសរសេរឈ្មោះអ្នកយក\nPlease write a name"); }
+  if (sheet) return save(name, "website");
   const text = `Order for ${name}\n${lines.join("\n")}\nTotal ${money(total())}`;
   if (!SHOP.telegram) return say("ហាងនឹងទទួលសារនេះតាម Telegram៖\nThe shop will receive this message:\n\n" + text, true);
   window.open(`https://t.me/${SHOP.telegram}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 };
+// The Google Sheet: read today's prices from it, and save the order in it.
+const sheetId = new URLSearchParams(location.search).get("sheet") || "";
+const sheet = SHOP.sheet || (/^[\w-]{30,120}$/.test(sheetId) ? `https://script.google.com/macros/s/${sheetId}/exec` : "");
+if (sheet) fetch(sheet).then(r => r.json()).then(({ products }) => products.forEach(p => {
+  const i = MENU.findIndex(d => d.id === p.id);
+  if (i < 0) return;
+  MENU[i].price = Number(p.price);
+  el("list").children[i].querySelector("strong").textContent = money(MENU[i].price);
+})).catch(() => {});
+let saving = false;
+async function save(name, from) {
+  if (saving) return;
+  saving = true;
+  say("កំពុងបញ្ជូន… · Sending…");
+  try {
+    const items = MENU.map((d, i) => ({ id: d.id, quantity: count[i] })).filter(l => l.quantity);
+    const done = await (await fetch(sheet, { method: "POST", body: JSON.stringify({ name, items, from }) })).json();
+    if (!done.ok) { say("សូមពិនិត្យម្តងទៀត\n" + done.error); return; }
+    [...el("list").children].forEach((row, i) => change(i, -count[i], row));
+    say(`ហាងទទួលបានហើយ · Order #${done.number}\n${name} · ${money(done.total)}`, true);
+    return done;
+  } catch { say("បញ្ជូនមិនបាន។ សូមពិនិត្យអ៊ីនធឺណិត\nNot sent. Please check the internet"); }
+  finally { saving = false; }
+}
 </script>
 </body>
 </html>

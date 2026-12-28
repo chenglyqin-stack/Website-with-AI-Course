@@ -44,13 +44,16 @@ footer{padding:20px 0 34px}.next{color:#8a7a70;padding:40px 0}
 <body>
 <header class="w"><b>តែសាលា<small>Sala Tea</small></b><nav><a href="#menu">ម៉ឺនុយ</a><a href="#find">ទីតាំង</a></nav></header><section class="hero"><div><h1>តែទឹកដោះគោ<br>កុម្ម៉ង់មុន យកបានភ្លាម</h1><p>មិនបាច់រង់ចាំ<small>Milk tea. Order first, pick up with no waiting</small></p><a class="go s" href="#menu">កុម្ម៉ង់ឥឡូវ</a></div><img src="img/table.jpg" alt="ភេសជ្ជៈ 8 កែវ លើតុឈើ"></section><main class="w"><div class="one"><h2 id="menu">ម៉ឺនុយ<small>Menu</small></h2><div id="list"></div></div></main><footer class="w"><small>គេហទំព័រគំរូសម្រាប់ថ្នាក់រៀន coHub មិនមែនអាជីវកម្មពិតទេ · A sample for the coHub class, not a real business</small></footer><script>
 // Change these lines for your own shop.
-const SHOP = { telegram: "" };   // your Telegram username, without @
+const SHOP = {
+  telegram: "",   // your Telegram username, without @
+  sheet: ""       // the Web app link from Google Apps Script. Orders are then saved in your Google Sheet
+};
 const MENU = [
-  { km: "តែទឹកដោះគោ", en: "Milk tea", price: 1.50, photo: "coffee.jpg" },
-  { km: "តែទឹកដោះគោស្រស់", en: "Fresh milk tea", price: 1.80, photo: "milktea.jpg" },
-  { km: "កាកាវទឹកដោះគោ", en: "Cocoa milk", price: 2.00, photo: "cocoa.jpg" },
-  { km: "តែខ្មៅ", en: "Black tea", price: 1.00, photo: "blacktea.jpg" },
-  { km: "នំក្រូសង់", en: "Croissant", price: 1.60, photo: "croissant.jpg" }
+  { id: "milk-tea", km: "តែទឹកដោះគោ", en: "Milk tea", price: 1.50, photo: "coffee.jpg" },
+  { id: "fresh-milk-tea", km: "តែទឹកដោះគោស្រស់", en: "Fresh milk tea", price: 1.80, photo: "milktea.jpg" },
+  { id: "cocoa-milk", km: "កាកាវទឹកដោះគោ", en: "Cocoa milk", price: 2.00, photo: "cocoa.jpg" },
+  { id: "black-tea", km: "តែខ្មៅ", en: "Black tea", price: 1.00, photo: "blacktea.jpg" },
+  { id: "croissant", km: "នំក្រូសង់", en: "Croissant", price: 1.60, photo: "croissant.jpg" }
 ];
 const el = id => document.getElementById(id);
 const money = n => "$" + n.toFixed(2);

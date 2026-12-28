@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="km">
+<!-- Photos: "Business Casual" and "Landing Page" by Start Bootstrap, MIT licence, Copyright (c) 2013-2023 Start Bootstrap LLC. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<script src="https://telegram.org/js/telegram-web-app.js?64"></script>
+<title>តែសាលា · Sala Tea Mini App</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Kantumruy Pro";src:url(fonts/kantumruy.woff2) format("woff2");font-weight:100 700}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.7 "Kantumruy Pro",Outfit,sans-serif}
+h1,h2,h3,p{margin:0}img{display:block;width:100%;object-fit:cover}a{color:inherit}
+small{display:block;font:400 .82em/1.45 Outfit,"Kantumruy Pro",sans-serif;opacity:.78}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+input,select{width:100%;height:52px;border:1px solid #8c8078;border-radius:12px;padding:0 14px;background:#fff;font-size:17px}
+label{display:block;font-weight:700;margin-top:16px}label small{font-weight:400}
+:focus-visible{outline:3px solid #2A6FD6;outline-offset:2px}
+:root{--ink:#14312E;--main:#1E7A74;--go:#1E7A74}
+html{scroll-behavior:smooth}body{background:#fff;padding-bottom:96px}
+.top{position:relative}.top img{height:190px}.top div{position:absolute;inset:auto 0 0;padding:44px 18px 14px;color:#fff;background:linear-gradient(#0000,#000b)}h1{font-size:27px;line-height:1.45}
+main{max-width:620px;margin:0 auto;padding:6px 16px}
+.d{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #D9E6E4}.d img{height:84px;border-radius:16px}.d b{display:block;font-size:18px;line-height:1.5}.d strong{color:var(--main);font-size:20px}
+.q{display:flex;align-items:center;gap:4px}.q button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--main);background:#fff;color:var(--main);font-size:25px;line-height:1}.q button+span+button{background:var(--main);color:#fff}.q span{min-width:26px;text-align:center;font-weight:700;font-size:19px}
+#msg{white-space:pre-line;margin-top:16px;font-weight:600;color:#A33A1C}#msg.ok{background:#E6F2F0;color:var(--ink);border-radius:14px;padding:14px}
+footer{max-width:620px;margin:0 auto;padding:18px 16px}
+#go{position:fixed;inset:auto 0 0;min-height:66px;border:0;background:var(--go);color:#fff;font-weight:700;font-size:20px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}#go[hidden]{display:none}</style>
+</head>
+<body>
+<div class="top"><img src="img/table.jpg" alt=""><div><h1>តែសាលា<small>Sala Tea</small></h1></div></div><main><div id="list"></div><label for="name">ឈ្មោះអ្នកយក<small>Name for pick-up</small></label><input id="name" maxlength="40" autocomplete="off"><p id="msg" role="status"></p></main><footer><small>គេហទំព័រគំរូសម្រាប់ថ្នាក់រៀន coHub មិនមែនអាជីវកម្មពិតទេ · A sample for the coHub class, not a real business</small></footer><button id="go" type="button" hidden></button><script>
+// Change these lines for your own shop.
+const SHOP = {
+  telegram: "",   // your Telegram username, without @
+  sheet: ""       // the Web app link from Google Apps Script. Orders are then saved in your Google Sheet
+};
+// Never put a bot token in this page: everyone can read it.
+const MENU = [
+  { id: "milk-tea", km: "តែទឹកដោះគោ", en: "Milk tea", price: 1.50, photo: "coffee.jpg" },
+  { id: "fresh-milk-tea", km: "តែទឹកដោះគោស្រស់", en: "Fresh milk tea", price: 1.80, photo: "milktea.jpg" },
+  { id: "cocoa-milk", km: "កាកាវទឹកដោះគោ", en: "Cocoa milk", price: 2.00, photo: "cocoa.jpg" },
+  { id: "black-tea", km: "តែខ្មៅ", en: "Black tea", price: 1.00, photo: "blacktea.jpg" }
+];
+const el = id => document.getElementById(id);
+const money = n => "$" + n.toFixed(2);
+const count = MENU.map(() => 0);
+const total = () => MENU.reduce((sum, d, i) => sum + d.price * count[i], 0);
+
+// Inside Telegram this is filled in. In a normal browser the page still works.
+const tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+const demo = parent !== window && !tg;                       // shown inside the sample chat
+const asked = new URLSearchParams(location.search).get("shop") || "";
+const shop = SHOP.telegram || (/^[A-Za-z]\w{4,31}$/.test(asked) ? asked : "");
+if (tg) {
+  tg.ready();
+  tg.expand();
+  const user = tg.initDataUnsafe.user;                       // only to fill in the name, not proof of who it is
+  if (user) el("name").value = user.first_name || "";
+  tg.MainButton.setParams({ color: "#1E7A74", text_color: "#FFFFFF" });
+  tg.MainButton.onClick(send);
+}
+
+MENU.forEach((d, i) => {
+  const row = document.createElement("div");
+  row.className = "d";
+  row.innerHTML = `<img src="img/${d.photo}" alt=""><div><b>${d.km}</b><small>${d.en}</small><strong>${money(d.price)}</strong></div>
+    <div class="q"><button type="button" aria-label="Remove ${d.en}">−</button><span>0</span><button type="button" aria-label="Add ${d.en}">+</button></div>`;
+  const [less, more] = row.querySelectorAll("button");
+  less.onclick = () => change(i, -1, row);
+  more.onclick = () => change(i, 1, row);
+  el("list").append(row);
+});
+function change(i, by, row) {
+  count[i] = Math.max(0, Math.min(20, count[i] + by));
+  row.querySelector("span").textContent = count[i];
+  const text = "កុម្ម៉ង់ · Order " + money(total());
+  if (tg) { tg.MainButton.setText(text); total() ? tg.MainButton.show() : tg.MainButton.hide(); }
+  else { el("go").textContent = text; el("go").hidden = !total(); }
+  say("");
+}
+function say(text, ok) { el("msg").textContent = text; el("msg").className = ok ? "ok" : ""; if (text) el("msg").scrollIntoView({ block: "center" }); }
+function send() {
+  const name = el("name").value.trim();
+  if (!name) { say("សូមសរសេរឈ្មោះអ្នកយក\nPlease write a name"); el("name").focus(); return; }
+  const lines = MENU.map((d, i) => count[i] ? `${count[i]} x ${d.km}` : "").filter(Boolean);
+  const text = `ការកុម្ម៉ង់ · ${name}\n${lines.join("\n")}\nសរុប ${money(total())}`;
+  if (sheet) return save(name, "telegram").then(done => {
+    if (demo && done) setTimeout(() => parent.postMessage({ order: text, number: done.number }, location.origin), 1200);
+  });
+  if (demo) return parent.postMessage({ order: text }, location.origin);
+  if (!shop) return say("ហាងនឹងទទួលសារនេះ · The shop will receive this message:\n\n" + text, true);
+  const link = `https://t.me/${shop}?text=${encodeURIComponent(text)}`;
+  tg ? tg.openTelegramLink(link) : window.open(link, "_blank", "noopener");
+}
+el("go").onclick = send;
+// The Google Sheet: read today's prices from it, and save the order in it.
+const sheetId = new URLSearchParams(location.search).get("sheet") || "";
+const sheet = SHOP.sheet || (/^[\w-]{30,120}$/.test(sheetId) ? `https://script.google.com/macros/s/${sheetId}/exec` : "");
+if (sheet) fetch(sheet).then(r => r.json()).then(({ products }) => products.forEach(p => {
+  const i = MENU.findIndex(d => d.id === p.id);
+  if (i < 0) return;
+  MENU[i].price = Number(p.price);
+  el("list").children[i].querySelector("strong").textContent = money(MENU[i].price);
+})).catch(() => {});
+let saving = false;
+async function save(name, from) {
+  if (saving) return;
+  saving = true;
+  say("កំពុងបញ្ជូន… · Sending…");
+  try {
+    const items = MENU.map((d, i) => ({ id: d.id, quantity: count[i] })).filter(l => l.quantity);
+    const done = await (await fetch(sheet, { method: "POST", body: JSON.stringify({ name, items, from }) })).json();
+    if (!done.ok) { say("សូមពិនិត្យម្តងទៀត\n" + done.error); return; }
+    [...el("list").children].forEach((row, i) => change(i, -count[i], row));
+    say(`ហាងទទួលបានហើយ · Order #${done.number}\n${name} · ${money(done.total)}`, true);
+    return done;
+  } catch { say("បញ្ជូនមិនបាន។ សូមពិនិត្យអ៊ីនធឺណិត\nNot sent. Please check the internet"); }
+  finally { saving = false; }
+}
+</script>
+</body>
+</html>
