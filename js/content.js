@@ -31,8 +31,8 @@ const LESSONS = [
   { n: 8, step: "all", title: ["ធ្វើដោយខ្លួនឯង", "Build it yourself"], does: ["ធ្វើទាំង 5 ជំហាន សម្រាប់អាជីវកម្ម ឬគំនិតរបស់អ្នក។ ចុងក្រោយ មើល AI រៀនពី Website ល្បី", "Do all 5 steps for your own business or idea. Last, see AI learn from famous websites"],
     slides: "slides/lesson-8.html", video: null, words: ["responsive", "check-it", "publish"],
     demo: { page: "famous/index.html", title: ["AI រៀនពី Website ល្បី", "AI learns from famous websites"] } },
-  { n: 9, step: "all", title: ["Telegram Bot និង Mini App", "Telegram bot and Mini App"], does: ["ធ្វើ Website ជា Mini App ក្នុង Telegram។ ការកុម្ម៉ង់ចូល Google Sheets ឥតគិតថ្លៃ", "Turn the website into a Telegram Mini App. Orders go into Google Sheets, free"],
-    slides: "slides/lesson-9.html", video: null, words: ["telegram-bot", "mini-app", "frontend-backend", "database", "secret-key", "publish"] }
+  { n: 9, step: "all", title: ["Telegram Bot និង Mini App", "Telegram bot and Mini App"], does: ["ធ្វើ Website ជា Mini App។ ភ្ញៀវផ្ទៀងផ្ទាត់លេខ ហើយកុម្ម៉ង់។ ម្ចាស់ហាងទទួល ហើយហៅទៅភ្ញៀវ", "Turn the website into a Mini App. The customer verifies the phone and orders. The owner gets it and calls"],
+    slides: "slides/lesson-9.html", video: null, words: ["telegram-bot", "mini-app", "phone-verification", "frontend-backend", "database", "secret-key", "publish"] }
 ];
 
 const PROMPTS = [
@@ -115,14 +115,14 @@ const PROMPTS = [
     km: "ខ្ញុំទិញ domain រួចហើយ។ ប្រាប់ខ្ញុំម្តងមួយជំហាន ដើម្បីភ្ជាប់វា។",
     en: "I bought a domain. Tell me one step at a time how to connect it." },
   { id: "tg-plan", step: "planning", title: ["Mini App៖ ផែនការ", "Mini App: the plan"],
-    km: "ខ្ញុំមាន Website [អាជីវកម្ម]។ ខ្ញុំចង់ឱ្យភ្ញៀវ [ធ្វើអ្វី] ក្នុង Telegram Mini App។ សរសេរផែនការខ្លី៖ ប៊ូតុងក្នុង Bot អេក្រង់ក្នុង Mini App និងសារដែលហាងទទួល។ ប្រាប់ថា កំណែទី 1 ត្រូវការ Backend ឬអត់ ហើយហេតុអ្វី។ កុំទាន់ធ្វើ។",
-    en: "I have a website for [my business]. I want customers to [do what] in a Telegram Mini App. Write a short plan: the button in the bot, the screens in the Mini App, and the message the shop gets. Tell me if version 1 needs a backend, and why. Do not build it yet." },
+    km: "ខ្ញុំមាន Website [អាជីវកម្ម]។ ខ្ញុំចង់ឱ្យភ្ញៀវ [ធ្វើអ្វី] ក្នុង Telegram Mini App។ ភ្ញៀវត្រូវផ្ទៀងផ្ទាត់លេខទូរស័ព្ទសិន។ សរសេរផែនការខ្លី៖ ប៊ូតុងក្នុង Bot អេក្រង់ក្នុង Mini App និងសារដែលហាងទទួល។ ប្រាប់ថា កំណែទី 1 ត្រូវការ Backend ឬអត់ ហើយហេតុអ្វី។ កុំទាន់ធ្វើ។",
+    en: "I have a website for [my business]. I want customers to [do what] in a Telegram Mini App. They verify their phone number first. Write a short plan: the button in the bot, the screens in the Mini App, and the message the shop gets. Tell me if version 1 needs a backend, and why. Do not build it yet." },
   { id: "tg-app", step: "developing", title: ["Website ទៅជា Mini App", "Website to Mini App"],
-    km: "យក Website ដែលខ្ញុំភ្ជាប់ ធ្វើជា Telegram Mini App។ ប្រើ telegram-web-app.js ផ្លូវការ។ ដាក់ប៊ូតុងកុម្ម៉ង់នៅខាងក្រោម។ ពេលចុច បើកឆាត [@ឈ្មោះ Telegram របស់ហាង] ជាមួយសារកុម្ម៉ង់។ ត្រូវបើកបានក្នុង Browser ធម្មតាដែរ។ ឱ្យ Responsive។ កុំដាក់ Bot Token ក្នុងទំព័រ។",
-    en: "Turn the website I attached into a Telegram Mini App. Use the official telegram-web-app.js. Put the order button at the bottom. When pressed, open the chat [@shop Telegram name] with the order message. It must also work in a normal browser. Make it responsive. Do not put a bot token in the page." },
+    km: "យក Website ដែលខ្ញុំភ្ជាប់ ធ្វើជា Telegram Mini App។ ប្រើ telegram-web-app.js ផ្លូវការ។ មុនកុម្ម៉ង់ ឱ្យភ្ញៀវផ្ទៀងផ្ទាត់លេខទូរស័ព្ទ ដោយ requestContact។ ដាក់ប៊ូតុងកុម្ម៉ង់នៅខាងក្រោម។ ពេលចុច បើកឆាត [@ឈ្មោះ Telegram របស់ហាង] ជាមួយសារកុម្ម៉ង់ និងលេខទូរស័ព្ទ។ ត្រូវបើកបានក្នុង Browser ធម្មតាដែរ។ ឱ្យ Responsive។ កុំដាក់ Bot Token ក្នុងទំព័រ។",
+    en: "Turn the website I attached into a Telegram Mini App. Use the official telegram-web-app.js. Before ordering, the customer verifies the phone number with requestContact. Put the order button at the bottom. When pressed, open the chat [@shop Telegram name] with the order message and the phone number. It must also work in a normal browser. Make it responsive. Do not put a bot token in the page." },
   { id: "tg-backend", step: "developing", title: ["Google Sheets ជា Database", "Google Sheets as the database"],
-    km: "អាន Database Diagram ដែលខ្ញុំភ្ជាប់។ សរសេរ Google Apps Script ដែលបង្កើតតារាងក្នុង Google Sheets ហើយរក្សាទុកការកុម្ម៉ង់ពី Mini App។ យកតម្លៃពី Sheet កុំជឿតម្លៃពីទំព័រ។ កុំឱ្យអ្នកក្រៅអានការកុម្ម៉ង់បាន។ ដាក់ Bot Token ក្នុង Script properties។ ប្រាប់ខ្ញុំពីរបៀបដំឡើងម្តងមួយជំហាន។",
-    en: "Read my database diagram. Write a Google Apps Script that makes the tables in Google Sheets and saves orders from the Mini App. Take prices from the sheet, not from the page. Do not let outsiders read the orders. Keep the bot token in Script properties. Tell me how to set it up, one step at a time." },
+    km: "អាន Database Diagram ដែលខ្ញុំភ្ជាប់។ សរសេរ Google Apps Script ដែលបង្កើតតារាងក្នុង Google Sheets ហើយរក្សាទុកការកុម្ម៉ង់ពី Mini App។ យកតម្លៃពី Sheet កុំជឿតម្លៃពីទំព័រ។ ពិនិត្យលេខទូរស័ព្ទពី requestContact ជាមួយ Bot Token។ ផ្ញើការកុម្ម៉ង់ និងលេខភ្ញៀវ ទៅក្រុមបុគ្គលិក។ កុំឱ្យអ្នកក្រៅអានការកុម្ម៉ង់បាន។ ដាក់ Bot Token ក្នុង Script properties។ ប្រាប់ខ្ញុំពីរបៀបដំឡើងម្តងមួយជំហាន។",
+    en: "Read my database diagram. Write a Google Apps Script that makes the tables in Google Sheets and saves orders from the Mini App. Take prices from the sheet, not from the page. Check the phone number from requestContact with the bot token. Send the order and the customer’s phone to the staff group. Do not let outsiders read the orders. Keep the bot token in Script properties. Tell me how to set it up, one step at a time." },
   { id: "grow", step: "launching", title: ["ពង្រីក", "Grow"],
     km: "ឥឡូវមាន [ប៉ុន្មាននាក់] កំពុងប្រើ។ បន្ទាប់ទៀត ខ្ញុំចង់ [រឿងមួយ]។",
     en: "[How many] people use it now. Next I want [one thing]." }
@@ -273,20 +273,21 @@ const PROCESS = [
 
 // Lesson 9: the website inside Telegram. It has the same shape as a part of PROCESS.
 const TELEGRAM = { id: "telegram", title: ["ពី Website ទៅ Telegram Mini App", "From website to Telegram Mini App"],
-  flow: [["chat", "ប៊ូតុងក្នុង Bot", "Opens the Mini App"], ["phone", "Mini App (Frontend)", "The customer orders"], ["gear", "Apps Script (Backend)", "Checks and counts"], ["database", "Google Sheets (Database)", "Saves the order"], ["person", "ក្រុមបុគ្គលិកទទួលសារ", "The staff group gets a message"]],
-  after: { telegram: { wide: "lesson-9-wide", tall: "lesson-9-tall", text: ["គំរូ៖ Bot និង Mini App របស់ហាងតែ", "A sample: the bot and Mini App of a tea shop"] } },
+  flow: [["chat", "បើក Bot", "The customer presses “Open shop”"], ["phone", "ផ្ទៀងផ្ទាត់លេខទូរស័ព្ទ", "Telegram confirms the number"], ["cart", "កុម្ម៉ង់ក្នុង Mini App", "Frontend: choose and order"], ["gear", "Apps Script", "Backend: checks and counts"], ["database", "Google Sheets", "Database: saves order and phone"], ["person", "ម្ចាស់ហាងទទួល ហើយហៅ", "The owner gets it, calls or messages"]],
+  after: { telegram: { wide: "lesson-9-wide", tall: "lesson-9-tall", text: ["គំរូ៖ ទូរស័ព្ទភ្ញៀវ និងទូរស័ព្ទម្ចាស់ហាង", "A sample: the customer’s phone and the shop owner’s phone"] } },
   mistake: [["ដាក់ Bot Token ក្នុងទំព័រ ឬ GitHub", "Putting the bot token in the page or on GitHub"], ["ដាក់វាតែក្នុង Script properties។ លេចធ្លាយ? ប្តូរថ្មីនៅ @BotFather", "Keep it only in Script properties. Leaked? Make a new one in @BotFather"]],
   steps: [
     { do: ["មើលថា ផ្នែកទាំងអស់ភ្ជាប់គ្នាយ៉ាងណា", "See how it all connects"], show: "flow" },
     { do: ["Planning៖ សរសេរផែនការខ្លី", "Planning: write a short plan"], prompt: "tg-plan" },
-    { do: ["Developing៖ ធ្វើ Website ជា Mini App", "Developing: turn the website into a Mini App"], show: "page", page: "sites/telegram/", name: ["សាកគំរូ Mini App", "Try the sample Mini App"], prompt: "tg-app" },
-    { do: ["Developing៖ រក្សាទុកការកុម្ម៉ង់ក្នុង Google Sheets", "Developing: save the orders in Google Sheets"], show: "page", page: "sites/sheets/", name: ["របៀបដំឡើង Google Sheets", "How to set up Google Sheets"], prompt: "tg-backend" },
+    { do: ["Developing៖ ធ្វើ Website ជា Mini App។ ផ្ទៀងផ្ទាត់លេខ មុនកុម្ម៉ង់", "Developing: turn the website into a Mini App. Verify the phone before the order"], show: "page", page: "sites/telegram/", name: ["សាកគំរូ៖ ភ្ញៀវ និងម្ចាស់ហាង", "Try the sample: customer and owner"], prompt: "tg-app" },
+    { do: ["Developing៖ រក្សាទុកការកុម្ម៉ង់ និងលេខទូរស័ព្ទ ហើយផ្ញើទៅក្រុមបុគ្គលិក", "Developing: save the order and phone, then send them to the staff group"], show: "page", page: "sites/sheets/", name: ["របៀបដំឡើង Google Sheets", "How to set up Google Sheets"], prompt: "tg-backend" },
     { do: ["Testing៖ សាកមុនដាក់អនឡាញ", "Testing: try it before you go online"], show: "list", list: [
-      { icon: "money", text: ["ចុច + −។ តម្លៃសរុបត្រូវ", "Press + −. The total is right"] }, { icon: "person", text: ["ឈ្មោះទទេ មិនឱ្យផ្ញើ", "No name, no order"] }, { icon: "phone", text: ["Responsive លើទូរស័ព្ទតូច", "Fits a small phone"] }, { icon: "key", text: ["គ្មាន Bot Token ក្នុងទំព័រ", "No bot token in the page"] }] },
+      { icon: "money", text: ["ចុច + −។ តម្លៃសរុបត្រូវ", "Press + −. The total is right"] }, { icon: "person", text: ["គ្មានលេខ ឬឈ្មោះ មិនឱ្យផ្ញើ", "No phone or name, no order"] }, { icon: "phone", text: ["Responsive លើទូរស័ព្ទតូច", "Fits a small phone"] }, { icon: "chat", text: ["សារកុម្ម៉ង់ត្រឹមត្រូវ", "The order message is right"] }, { icon: "key", text: ["គ្មាន Bot Token ក្នុងទំព័រ", "No bot token in the page"] }] },
     { do: ["Launching 1៖ អូសឯកសារទៅ cloudflare.com/drop ចុច Claim ហើយចម្លងតំណ https", "Launching 1: drag the files to cloudflare.com/drop, press Claim, copy the https link"] },
     { do: ["Launching 2៖ បើក @BotFather ផ្ញើ /newbot ដាក់ឈ្មោះ ហើយលាក់ Bot Token", "Launching 2: open @BotFather, send /newbot, name it, hide the bot token"] },
     { do: ["Launching 3៖ /mybots → Bot Settings → Menu Button ដាក់តំណ https", "Launching 3: /mybots, Bot Settings, Menu Button, send the https link"] },
-    { do: ["បើក Bot ក្នុង Telegram ហើយកុម្ម៉ង់ 1។ មើលជួរថ្មីក្នុង Sheet", "Open the bot in Telegram and order once. See the new row in the sheet"] }
+    { do: ["បើក Bot ក្នុង Telegram ផ្ទៀងផ្ទាត់លេខ ហើយកុម្ម៉ង់ 1", "Open the bot in Telegram, verify the phone and order once"] },
+    { do: ["ម្ចាស់ហាង៖ មើលជួរថ្មីក្នុង Sheet ហើយចុចលេខក្នុងក្រុម ដើម្បីហៅ ឬផ្ញើសារ", "The owner: see the new row in the sheet, press the contact in the group to call or message"] }
   ] };
 
 // The six tests, then one real person. say: what to tell the AI when a test fails.

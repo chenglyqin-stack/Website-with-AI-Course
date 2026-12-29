@@ -370,5 +370,14 @@ const WORDS = [
       ["អ្នកប្រើ Website ដែលមានស្រាប់ ហើយភ្ជាប់វាទៅ Bot។", "You use the website you already have and connect it to a bot."]],
     say: ["យក Website ដែលខ្ញុំភ្ជាប់ ធ្វើជា Telegram Mini App។", "Turn the website I attached into a Telegram Mini App."],
     vis: `<img class="shot" src="img/steps/lesson-9-tall.jpg" alt="">`
+  },
+  {
+    id: "phone-verification", group: "online", en: "Phone verification", km: "ផ្ទៀងផ្ទាត់លេខទូរស័ព្ទ",
+    about: [
+      ["Telegram បញ្ជាក់លេខរបស់ភ្ញៀវ។", "Telegram confirms the customer’s number."],
+      ["ហាងហៅទៅភ្ញៀវបាន។", "The shop can call the customer."],
+      ["កាត់បន្ថយលេខខុស និងការកុម្ម៉ង់ក្លែងក្លាយ។", "Fewer wrong numbers and fake orders."]],
+    say: ["មុនកុម្ម៉ង់ ឱ្យភ្ញៀវផ្ទៀងផ្ទាត់លេខទូរស័ព្ទ ដោយ requestContact។", "Before ordering, the customer verifies the phone number with requestContact."],
+    vis: `<img class="shot" src="img/steps/lesson-9-verify.jpg" alt="">`
   }
 ];
