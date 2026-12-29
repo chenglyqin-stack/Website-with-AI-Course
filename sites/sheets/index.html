@@ -31,7 +31,7 @@ button,.go{display:inline-block;border:0;border-radius:12px;background:var(--mai
 
 const TABLES = {
   Products: [&quot;ID&quot;, &quot;ឈ្មោះ · Name&quot;, &quot;English&quot;, &quot;តម្លៃ · Price&quot;, &quot;ស្តុក · Stock&quot;],
-  Orders: [&quot;លេខ · No.&quot;, &quot;ម៉ោង · Time&quot;, &quot;ភ្ញៀវ · Customer&quot;, &quot;ទូរស័ព្ទ · Phone&quot;, &quot;ទំនិញ · Items&quot;, &quot;សរុប · Total&quot;, &quot;ស្ថានភាព · Status&quot;, &quot;មកពី · From&quot;],
+  Orders: [&quot;លេខ · No.&quot;, &quot;ម៉ោង · Time&quot;, &quot;ភ្ញៀវ · Customer&quot;, &quot;ទូរស័ព្ទ · Phone&quot;, &quot;ផ្ទៀងផ្ទាត់ · Verified&quot;, &quot;ទំនិញ · Items&quot;, &quot;សរុប · Total&quot;, &quot;ស្ថានភាព · Status&quot;, &quot;មកពី · From&quot;],
   &quot;Order items&quot;: [&quot;លេខ · No.&quot;, &quot;ផលិតផល · Product&quot;, &quot;ចំនួន · Quantity&quot;, &quot;តម្លៃ · Price&quot;],
   Customers: [&quot;ឈ្មោះ · Name&quot;, &quot;ទូរស័ព្ទ · Phone&quot;, &quot;ការកុម្ម៉ង់ចុងក្រោយ · Last order&quot;],
   Staff: [&quot;ឈ្មោះ · Name&quot;, &quot;តួនាទី · Role&quot;]
@@ -59,7 +59,12 @@ function onOpen() {
 }
 
 function setup() {
-  const book = SpreadsheetApp.getActive();
+  const book = SpreadsheetApp.getActive(), old = book.getSheetByName(&quot;Orders&quot;);
+  // A sheet made before the phone check gets the new column, and keeps its orders.
+  if (old &amp;&amp; old.getRange(1, 5).getValues()[0][0] !== TABLES.Orders[4]) {
+    old.insertColumnAfter(4);
+    old.getRange(1, 5).setValue(TABLES.Orders[4]);
+  }
   Object.entries(TABLES).forEach(([name, head]) =&gt; {
     if (book.getSheetByName(name)) return;
     const sheet = book.insertSheet(name);
@@ -93,7 +98,9 @@ function doPost(event) {
 }
 
 function saveOrder(order) {
-  const name = text(order.name, 40), phone = text(order.phone, 20).replace(/^&#x27;/, &quot;&quot;);
+  // From Telegram the number must carry Telegram&#x27;s signature. From the website it is only what the customer typed.
+  const contact = order.from === &quot;telegram&quot; ? checkContact(order.proof) : null;
+  const name = text(order.name, 40), phone = contact ? contact.phone : text(order.phone, 20).replace(/^&#x27;/, &quot;&quot;);
   if (!name) throw new Error(&quot;Please write a name&quot;);
   if (phone &amp;&amp; !/^[0-9 +]{6,20}$/.test(phone)) throw new Error(&quot;Please check the phone number&quot;);
   const wanted = Array.isArray(order.items) ? order.items.slice(0, 20) : [];
@@ -110,7 +117,7 @@ function saveOrder(order) {
     const orders = book.getSheetByName(&quot;Orders&quot;);
     const number = Math.max(FIRST_ORDER - 1, ...rows(orders).map(r =&gt; Number(r[0]) || 0)) + 1;
     const from = order.from === &quot;telegram&quot; ? &quot;Telegram&quot; : &quot;Website&quot;;
-    orders.appendRow([number, new Date(), name, phone &amp;&amp; &quot;&#x27;&quot; + phone, lines.map(l =&gt; `${l.quantity} x ${l.name}`).join(&quot;, &quot;), total, &quot;ថ្មី · New&quot;, from]);
+    orders.appendRow([number, new Date(), name, phone &amp;&amp; &quot;&#x27;&quot; + phone, contact ? &quot;Yes&quot; : &quot;No&quot;, lines.map(l =&gt; `${l.quantity} x ${l.name}`).join(&quot;, &quot;), total, &quot;ថ្មី · New&quot;, from]);
     lines.forEach(l =&gt; {
       book.getSheetByName(&quot;Order items&quot;).appendRow([number, l.name, l.quantity, l.price]);
       productSheet.getRange(l.row, 5).setValue(l.left - l.quantity);
@@ -120,7 +127,8 @@ function saveOrder(order) {
     else customers.getRange(known + 2, 3).setValue(number);
     cache.put(&quot;orders&quot;, String(sent + 1), 3600);
     SpreadsheetApp.flush();
-    const told = tellTelegram(`ការកុម្ម៉ង់ថ្មី · New order #${number}\n${name}${phone ? &quot; · &quot; + phone : &quot;&quot;}\n${lines.map(l =&gt; `${l.quantity} x ${l.name}`).join(&quot;\n&quot;)}\nសរុប · Total $${total.toFixed(2)}`);
+    const told = tellTelegram(`ការកុម្ម៉ង់ថ្មី · New order #${number}\n${name}${phone ? `\n${phone} ${contact ? &quot;✓ ផ្ទៀងផ្ទាត់ · verified&quot; : &quot;(មិនទាន់ផ្ទៀងផ្ទាត់ · not verified)&quot;}` : &quot;&quot;}\n${lines.map(l =&gt; `${l.quantity} x ${l.name}`).join(&quot;\n&quot;)}\nសរុប · Total $${total.toFixed(2)}`, name, phone);
+    if (contact) tellCustomer(contact.id, `ហាងទទួលការកុម្ម៉ង់ #${number} ហើយ។ ហាងនឹងទាក់ទងតាមលេខ ${phone}\nYour order is in. The shop will contact you on this number.`);
     return { ok: true, number, total, told };
   } finally { lock.releaseLock(); }
 }
@@ -148,11 +156,34 @@ function telegram(method, data) {
   return result.result;
 }
 // The order is already saved here, so a Telegram problem must not lose it.
-function tellTelegram(message) {
+function tellTelegram(message, name, phone) {
   const chat = properties().getProperty(&quot;TELEGRAM_CHAT&quot;);
   if (!chat) return false;
-  try { telegram(&quot;sendMessage&quot;, { chat_id: chat, text: message }); return true; }
+  try { telegram(&quot;sendMessage&quot;, { chat_id: chat, text: message }); }
   catch (error) { console.error(error.message); return false; }
+  // The contact card: the owner presses it to call or to write to the customer.
+  if (phone) try { telegram(&quot;sendContact&quot;, { chat_id: chat, phone_number: phone, first_name: name }); } catch (error) { console.error(error.message); }
+  return true;
+}
+function tellCustomer(id, message) {
+  try { telegram(&quot;sendMessage&quot;, { chat_id: id, text: message }); }
+  catch (error) { console.error(error.message); }
+}
+// The phone number comes from Telegram with a signature made from the bot token.
+// A number that somebody typed or changed has no valid signature, so it is refused.
+function checkContact(proof) {
+  const token = properties().getProperty(&quot;TELEGRAM_TOKEN&quot;);
+  if (!token) throw new Error(&quot;Add TELEGRAM_TOKEN in Project Settings &gt; Script properties first&quot;);
+  const pairs = String(proof || &quot;&quot;).slice(0, 4000).split(&quot;&amp;&quot;).map(p =&gt; p.split(&quot;=&quot;).map(v =&gt; decodeURIComponent(v.replace(/\+/g, &quot; &quot;))));
+  const data = Object.fromEntries(pairs);
+  const signed = pairs.filter(([key]) =&gt; key !== &quot;hash&quot;).map(([key, value]) =&gt; `${key}=${value}`).sort().join(&quot;\n&quot;);
+  const bytes = value =&gt; Utilities.newBlob(value).getBytes();
+  const secret = Utilities.computeHmacSha256Signature(bytes(token), bytes(&quot;WebAppData&quot;));
+  const hash = Utilities.computeHmacSha256Signature(bytes(signed), secret).map(b =&gt; (&quot;0&quot; + (b &amp; 255).toString(16)).slice(-2)).join(&quot;&quot;);
+  if (!data.hash || data.hash !== hash) throw new Error(&quot;Please verify your phone again&quot;);
+  if (Date.now() / 1000 - Number(data.auth_date) &gt; 86400) throw new Error(&quot;Please open the shop again and verify your phone&quot;);
+  const contact = JSON.parse(data.contact);
+  return { id: contact.user_id, phone: &quot;+&quot; + String(contact.phone_number).replace(/\D/g, &quot;&quot;) };
 }
 function connectTelegram() {
   const chats = telegram(&quot;getUpdates&quot;, {}).map(u =&gt; (u.message || u.my_chat_member || {}).chat).filter(c =&gt; c &amp;&amp; /group/.test(c.type));
@@ -193,7 +224,7 @@ el("link").oninput = () => {
   const text = el("link").value.trim(), id = (text.match(/^https:\/\/script\.google\.com\/macros\/s\/([\w-]{30,120})\/exec$/) || [])[1];
   el("out").textContent = "";
   el("note").textContent = !text || id ? "" : "តំណត្រូវចប់ដោយ /exec · The link must end with /exec";
-  if (id) for (const [name, page] of [["គេហទំព័រ · Website", "../tea/index.html"], ["Mini App", "../telegram/app.html"], ["Telegram គំរូ · Sample chat", "../telegram/index.html"]]) {
+  if (id) for (const [name, page] of [["Website", "../tea/index.html"], ["Mini App", "../telegram/app.html"], ["Telegram គំរូ · Sample chat", "../telegram/index.html"]]) {
     const a = document.createElement("a");
     a.className = "go"; a.target = "_blank"; a.rel = "noopener"; a.textContent = name; a.href = `${page}?sheet=${id}`;
     el("out").append(a);

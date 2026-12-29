@@ -18,41 +18,88 @@ input,select{width:100%;height:52px;border:1px solid #8c8078;border-radius:12px;
 label{display:block;font-weight:700;margin-top:16px}label small{font-weight:400}
 :focus-visible{outline:3px solid #2A6FD6;outline-offset:2px}
 :root{--ink:#14312E;--main:#1E7A74}
-body{background:#fff}.a{max-width:1120px;margin:0 auto;padding:30px 20px;display:grid;grid-template-columns:1fr 400px;gap:70px;align-items:center;min-height:100vh}
-h1{font-size:clamp(28px,3.4vw,42px);line-height:1.5}ol{list-style:none;padding:0;margin:26px 0;counter-reset:n}li{counter-increment:n;display:grid;grid-template-columns:52px 1fr;padding:14px 0;border-top:1px solid #D9E6E4;font-size:21px;font-weight:700;line-height:1.55;opacity:.45}li:before{content:counter(n);font:600 34px/1 Outfit;color:#C8641F}li.on{opacity:1}li small{font-size:16px}
-.p{height:min(780px,94vh);border:9px solid #16211F;border-radius:44px;overflow:hidden;position:relative;background:#DCEAE7;display:flex;flex-direction:column}
-.h{background:#fff;padding:20px 18px 12px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #D9E6E4}.h i{width:46px;height:46px;border-radius:50%;background:url(img/table.jpg) center/cover}.h b{line-height:1.4}
-#chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;justify-content:flex-end}#chat p{max-width:84%;background:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;white-space:pre-line;font-size:16px;line-height:1.6}#chat p.me{align-self:flex-end;background:#CDEBD9;border-radius:16px 16px 4px 16px}
-.b{background:#fff;padding:12px;display:flex;gap:10px}.b button{border:0;border-radius:14px;background:var(--main);color:#fff;font-weight:700;font-size:18px;padding:12px 18px;flex:none}.b span{flex:1;border:1px solid #C9D9D6;border-radius:14px;padding:11px 14px;color:#6b7d7a;white-space:nowrap;overflow:hidden}
-.s{position:absolute;inset:0;background:#fff;transform:translateY(102%);visibility:hidden;transition:transform .35s,visibility .35s;display:flex;flex-direction:column}.s.on{transform:none;visibility:visible}.s div{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 8px;font-weight:700}.s div button{border:0;background:#E6F2F0;border-radius:12px;padding:8px 16px;font-weight:700}.s iframe{flex:1;border:0;width:100%}
-@media(max-width:860px){.a{grid-template-columns:1fr;gap:20px;padding:20px 14px}.p{height:680px;max-width:400px;width:100%;margin:0 auto}}@media(prefers-reduced-motion:reduce){.s{transition:none}}</style>
+body{background:#fff}.a{max-width:1360px;margin:0 auto;padding:26px 24px;display:grid;grid-template-columns:minmax(320px,1fr) 350px 350px;gap:36px;align-items:center;min-height:100vh}
+h1{font-size:clamp(26px,2.7vw,38px);line-height:1.5}ol{list-style:none;padding:0;margin:18px 0;counter-reset:n}li{counter-increment:n;display:grid;grid-template-columns:46px 1fr;padding:11px 0;border-top:1px solid #D9E6E4;font-size:19px;font-weight:700;line-height:1.5;opacity:.45}li:before{content:counter(n);font:600 30px/1 Outfit;color:#C8641F}li.on{opacity:1}li small{font-size:15px}
+figure{margin:0;min-width:0}figcaption{text-align:center;font-weight:700;font-size:18px;line-height:1.5;margin-bottom:8px}
+.p{height:min(700px,86vh);border:8px solid #16211F;border-radius:40px;overflow:hidden;position:relative;background:#DCEAE7;display:flex;flex-direction:column}
+.h{background:#fff;padding:16px 16px 10px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #D9E6E4}.h i{width:44px;height:44px;border-radius:50%;background:url(img/table.jpg) center/cover;flex:none}.h i.g{background:#C8641F}.h b{line-height:1.4}
+.chat{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.chat:before{content:"";margin-top:auto}.chat p{max-width:88%;margin:0;background:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;white-space:pre-line;font-size:16px;line-height:1.6}.chat p.me{align-self:flex-end;background:#CDEBD9;border-radius:16px 16px 4px 16px}.chat p.w{align-self:center;background:none;color:#4c625f;text-align:center}
+.card{width:100%;background:#fff;border-radius:16px 16px 16px 4px;padding:12px 14px}.card b{font-size:18px}.card div{display:flex;gap:8px;margin-top:10px}
+.p button{border:0;border-radius:14px;background:var(--main);color:#fff;font-weight:700;font-size:17px;padding:11px 14px;min-height:46px}.p .card button{padding:8px 4px;font-size:15px;white-space:nowrap}.p button.l{background:#E6F2F0;color:var(--ink)}.card button{flex:1}
+.b{background:#fff;padding:12px;display:flex;gap:10px}.b span{flex:1;border:1px solid #C9D9D6;border-radius:14px;padding:11px 14px;color:#5b6d6a;white-space:nowrap;overflow:hidden}
+.s{position:absolute;inset:0;background:#fff;transform:translateY(102%);visibility:hidden;transition:transform .35s,visibility .35s;display:flex;flex-direction:column}.s.on{transform:none;visibility:visible}.s>div{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 8px;font-weight:700}.s iframe{flex:1;border:0;width:100%}
+.v{position:absolute;inset:0;background:#0009;display:grid;place-items:center;padding:20px}.v[hidden],.c[hidden],.b[hidden]{display:none}.v>div{background:#fff;border-radius:20px;padding:20px;font-size:17px;line-height:1.65}.v strong{display:block;font-size:22px;margin:8px 0}.v nav{display:flex;gap:10px;margin-top:14px}.v nav button{flex:1}
+.c{position:absolute;inset:0;background:#14312E;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-size:20px}.c b{font-size:30px}.c small{color:#CFE3E0}.c button{background:#B3372A;margin-top:40px;padding:14px 34px}
+@media(max-width:1130px){.a{grid-template-columns:1fr 1fr;gap:24px;min-height:0}.a>div{grid-column:1/-1}}@media(max-width:720px){.a{grid-template-columns:minmax(0,1fr);padding:20px 14px}.p{height:660px;max-width:390px;margin:0 auto}}@media(prefers-reduced-motion:reduce){.s{transition:none}}</style>
 </head>
 <body>
-<div class="a"><div><h1>កុម្ម៉ង់ក្នុង Telegram<small>Order without leaving Telegram</small></h1><ol><li class="on"><span>Bot ស្វាគមន៍ភ្ញៀវ<small>The bot greets the customer</small></span></li><li><span>ភ្ញៀវចុច «បើកហាង»។ Mini App បើក<small>Press the button. The Mini App opens</small></span></li><li><span>ភ្ញៀវជ្រើស ហើយកុម្ម៉ង់<small>Choose and order</small></span></li><li><span>សារទៅដល់ហាង<small>The message reaches the shop</small></span></li></ol><p><small>នេះជារូបគំរូ មិនមែន Telegram ពិតទេ · A sample picture, not the real Telegram</small></p></div>
-<div class="p"><div class="h"><i></i><b id="who">តែសាលា Bot<small>bot</small></b></div><div id="chat" aria-live="polite"><p>សួស្ដី! ខ្ញុំជា Bot របស់តែសាលា។
+<div class="a"><div><h1>កុម្ម៉ង់ក្នុង Telegram<small>From the customer to the shop owner</small></h1><ol><li class="on"><span>ភ្ញៀវបើក Bot ចុច «បើកហាង»<small>Open the bot, press “Open shop”</small></span></li><li><span>ផ្ទៀងផ្ទាត់លេខទូរស័ព្ទ<small>Verify the phone number first</small></span></li><li><span>ជ្រើស ហើយកុម្ម៉ង់<small>Choose and order</small></span></li><li><span>ម្ចាស់ហាងទទួលការកុម្ម៉ង់ និងលេខ<small>The owner gets the order and the number</small></span></li><li><span>ម្ចាស់ហាងហៅ ឬផ្ញើសារទៅភ្ញៀវ<small>The owner calls or messages the customer</small></span></li></ol><p><small>នេះជារូបគំរូ មិនមែន Telegram ពិតទេ។ លេខនេះជាលេខគំរូ · A sample picture, not the real Telegram. The number is a sample</small></p></div>
+<figure><figcaption>ទូរស័ព្ទភ្ញៀវ<small>The customer’s phone</small></figcaption><div class="p"><div class="h"><i></i><b>តែសាលា Bot<small>bot</small></b></div><div class="chat" id="chat" aria-live="polite"><p>សួស្ដី! ខ្ញុំជា Bot របស់តែសាលា។
 ចុច «បើកហាង» ដើម្បីមើលម៉ឺនុយ ហើយកុម្ម៉ង់។</p></div><div class="b"><button type="button" id="open">បើកហាង</button><span>Message</span></div>
-<div class="s" id="sheet"><div><button type="button" id="close">បិទ · Close</button><span>តែសាលា</span></div><iframe id="app" title="Mini App"></iframe></div></div></div>
+<div class="s" id="sheet"><div><button type="button" class="l" id="close">បិទ · Close</button><span>តែសាលា</span></div><iframe id="app" title="Mini App"></iframe></div>
+<div class="v" id="ask" hidden role="dialog" aria-label="Share your phone number"><div>Bot របស់តែសាលា សុំលេខទូរស័ព្ទរបស់អ្នក<small>The bot asks for your phone number</small><strong>+855 12 345 678</strong><nav><button type="button" class="l" id="no">ទេ · Cancel</button><button type="button" id="yes">ចែករំលែក · Share</button></nav></div></div></div></figure>
+<figure><figcaption>ទូរស័ព្ទម្ចាស់ហាង<small>The shop owner’s phone</small></figcaption><div class="p" id="owner"><div class="h"><i class="g" id="face"></i><b id="who">ក្រុមបុគ្គលិក<small>Staff group</small></b></div><div class="chat" id="staff" aria-live="polite"><p class="w">រង់ចាំការកុម្ម៉ង់…
+Waiting for an order</p></div><div class="b" id="back" hidden><button type="button" class="l">← ត្រឡប់ · Back</button></div>
+<div class="c" id="call" hidden><small>កំពុងហៅ · Calling</small><b></b><span></span><button type="button">បញ្ចប់ · End</button></div></div></figure></div>
 <script>
 const el = id => document.getElementById(id), steps = document.querySelectorAll("li");
 const step = n => steps.forEach((s, i) => s.classList.toggle("on", i <= n));
-el("open").onclick = () => { el("app").src = "app.html" + location.search; el("sheet").classList.add("on"); step(2); };
-el("close").onclick = () => { el("sheet").classList.remove("on"); step(0); };
+const add = (chat, text, kind) => { const p = document.createElement("p"); p.textContent = text; if (kind) p.className = kind; chat.append(p); chat.scrollTop = 1e6; };
+const app = () => el("app").contentWindow;
+let staffChat = null;
+el("open").onclick = () => { if (!el("app").getAttribute("src")) el("app").src = "app.html" + location.search; el("sheet").classList.add("on"); step(1); };
+el("close").onclick = () => el("sheet").classList.remove("on");
+el("no").onclick = () => { el("ask").hidden = true; };
+el("yes").onclick = () => { el("ask").hidden = true; app().postMessage({ phone: "+855 12 345 678" }, location.origin); step(2); };
 addEventListener("message", e => {
-  if (e.source !== el("app").contentWindow || e.origin !== location.origin || !e.data.order) return;
-  el("sheet").classList.remove("on");
-  const { order, number } = e.data;
-  const add = (text, me) => { const p = document.createElement("p"); p.textContent = text; if (me) p.className = "me"; el("chat").append(p); el("chat").scrollTop = 1e6; };
-  el("chat").textContent = "";
-  document.querySelector(".b").style.visibility = "hidden";
-  if (number) {                                              // saved in the Google Sheet: the bot tells the staff group
-    el("who").innerHTML = "ក្រុមបុគ្គលិក<small>Staff group</small>";
-    add(`ការកុម្ម៉ង់ថ្មី · New order #${number}\n` + order.split("\n").slice(0, -1).join("\n").replace("ការកុម្ម៉ង់ · ", ""));
-    return step(3);
-  }
-  el("who").innerHTML = "តែសាលា<small>ឆាតហាង · The shop's own chat</small>";
-  add(order, true);
-  setTimeout(() => { add("ហាងទទួលបានហើយ។ សូមរង់ចាំ 10 នាទី។"); step(3); }, 700);
+  if (e.source !== app() || e.origin !== location.origin) return;
+  if (e.data.verify) { el("ask").hidden = false; el("yes").focus(); }
+  if (e.data.order) received(e.data);
 });
+function received({ order, name, phone, number }) {
+  back();
+  el("sheet").classList.remove("on");
+  el("app").removeAttribute("src");
+  add(el("chat"), `ហាងទទួលការកុម្ម៉ង់របស់ ${name} ហើយ។ ហាងនឹងទាក់ទងតាមលេខ ${phone}\nYour order is in. The shop will contact you`);
+  const staff = el("staff");
+  staff.querySelector(".w")?.remove();
+  setTimeout(() => {
+    add(staff, `ការកុម្ម៉ង់ថ្មី · New order${number ? " #" + number : ""}\n` + order.replace("ការកុម្ម៉ង់ · ", ""));
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = '<b></b><small></small><div><button type="button">ហៅ · Call</button><button type="button" class="l">ផ្ញើសារ · Message</button></div>';
+    card.children[0].textContent = name;
+    card.children[1].textContent = phone;
+    const [callButton, chatButton] = card.querySelectorAll("button");
+    callButton.onclick = () => { el("call").children[1].textContent = name; el("call").children[2].textContent = phone; el("call").hidden = false; step(4); };
+    chatButton.onclick = () => talk(name);
+    staff.append(card);
+    staff.scrollTop = 1e6;
+    step(3);
+    if (innerWidth <= 720) el("owner").scrollIntoView({ block: "center" });
+  }, 700);
+}
+el("call").querySelector("button").onclick = () => { el("call").hidden = true; };
+// The owner opens a chat with the customer, and the message arrives on the customer's phone.
+function talk(name) {
+  staffChat = [...el("staff").childNodes];
+  el("who").innerHTML = "<span></span><small>ភ្ញៀវ · Customer</small>";
+  el("who").firstChild.textContent = name;
+  const text = `សួស្ដី ${name}! តែរបស់អ្នករួចរាល់ហើយ។ អញ្ជើញមកយកបាន។\nYour tea is ready`;
+  el("staff").replaceChildren();
+  add(el("staff"), text, "me");
+  el("back").hidden = false;
+  add(el("chat"), "តែសាលា · The shop owner\n" + text);
+  step(4);
+}
+function back() {
+  if (!staffChat) return;
+  el("staff").replaceChildren(...staffChat);
+  staffChat = null;
+  el("who").innerHTML = "ក្រុមបុគ្គលិក<small>Staff group</small>";
+  el("back").hidden = true;
+}
+el("back").onclick = back;
 </script>
 </body>
 </html>

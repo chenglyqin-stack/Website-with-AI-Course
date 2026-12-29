@@ -24,12 +24,13 @@ html{scroll-behavior:smooth}body{background:#fff;padding-bottom:96px}
 main{max-width:620px;margin:0 auto;padding:6px 16px}
 .d{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #D9E6E4}.d img{height:84px;border-radius:16px}.d b{display:block;font-size:18px;line-height:1.5}.d strong{color:var(--main);font-size:20px}
 .q{display:flex;align-items:center;gap:4px}.q button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--main);background:#fff;color:var(--main);font-size:25px;line-height:1}.q button+span+button{background:var(--main);color:#fff}.q span{min-width:26px;text-align:center;font-weight:700;font-size:19px}
+#vf{margin:14px 0 6px;padding:16px;border-radius:16px;background:#E6F2F0}#vf.ok{background:#fff;border:1.5px solid var(--main)}#vf b{font-size:18px;line-height:1.55}#vf button{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:14px;background:var(--main);color:#fff;font-weight:700;font-size:18px}#vf input{margin-top:10px}
 #msg{white-space:pre-line;margin-top:16px;font-weight:600;color:#A33A1C}#msg.ok{background:#E6F2F0;color:var(--ink);border-radius:14px;padding:14px}
 footer{max-width:620px;margin:0 auto;padding:18px 16px}
 #go{position:fixed;inset:auto 0 0;min-height:66px;border:0;background:var(--go);color:#fff;font-weight:700;font-size:20px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}#go[hidden]{display:none}</style>
 </head>
 <body>
-<div class="top"><img src="img/table.jpg" alt=""><div><h1>តែសាលា<small>Sala Tea</small></h1></div></div><main><div id="list"></div><label for="name">ឈ្មោះអ្នកយក<small>Name for pick-up</small></label><input id="name" maxlength="40" autocomplete="off"><p id="msg" role="status"></p></main><footer><small>គេហទំព័រគំរូសម្រាប់ថ្នាក់រៀន coHub មិនមែនអាជីវកម្មពិតទេ · A sample for the coHub class, not a real business</small></footer><button id="go" type="button" hidden></button><script>
+<div class="top"><img src="img/table.jpg" alt=""><div><h1>តែសាលា<small>Sala Tea</small></h1></div></div><main><section id="vf"><b>ផ្ទៀងផ្ទាត់លេខទូរស័ព្ទ</b><small>Verify your phone first, so the shop can call you</small><button id="verify" type="button">ផ្ទៀងផ្ទាត់ · Verify</button><input id="typed" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="012 345 678" aria-label="Phone number" hidden></section><div id="list"></div><label for="name">ឈ្មោះអ្នកយក<small>Name for pick-up</small></label><input id="name" maxlength="40" autocomplete="off"><p id="msg" role="status"></p></main><footer><small>Website គំរូសម្រាប់ថ្នាក់រៀន coHub មិនមែនអាជីវកម្មពិតទេ · A sample for the coHub class, not a real business</small></footer><button id="go" type="button" hidden></button><script>
 // Change these lines for your own shop.
 const SHOP = {
   telegram: "",   // your Telegram username, without @
@@ -61,6 +62,34 @@ if (tg) {
   tg.MainButton.onClick(send);
 }
 
+// The customer verifies the phone number first, so the shop can call about the order.
+// Inside Telegram, Telegram itself gives the number of the account, with a signature that the backend checks.
+// In a normal browser nobody can prove a number, so there it is only typed in.
+const typed = !tg && !demo;
+let phone = "", proof = "";
+el("typed").hidden = !typed;
+el("verify").hidden = typed;
+el("verify").onclick = verify;
+function verify() {
+  if (demo) return parent.postMessage({ verify: true }, location.origin);
+  if (!tg.isVersionAtLeast("6.9")) return say("សូមធ្វើបច្ចុប្បន្នភាព Telegram\nPlease update Telegram first");
+  tg.requestContact((shared, event) => {
+    const contact = event && event.responseUnsafe && event.responseUnsafe.contact;
+    if (!shared) return say("ហាងត្រូវការលេខ ដើម្បីហៅទៅអ្នក\nThe shop needs your number to call you");
+    if (!contact) return say("មិនទាន់ទទួលបានលេខទេ។ សូមចុចម្តងទៀត\nNo number yet. Please press again");
+    proof = event.response;
+    verified("+" + String(contact.phone_number).replace(/\D/g, ""));
+  });
+}
+function verified(number) {
+  phone = number;
+  el("vf").className = "ok";
+  el("vf").innerHTML = "<b>✓ </b><small>ផ្ទៀងផ្ទាត់រួច · Verified</small>";
+  el("vf").firstChild.append(number);
+  say("");
+}
+addEventListener("message", e => { if (demo && e.source === parent && e.origin === location.origin && e.data.phone) verified(e.data.phone); });
+
 MENU.forEach((d, i) => {
   const row = document.createElement("div");
   row.className = "d";
@@ -82,13 +111,18 @@ function change(i, by, row) {
 function say(text, ok) { el("msg").textContent = text; el("msg").className = ok ? "ok" : ""; if (text) el("msg").scrollIntoView({ block: "center" }); }
 function send() {
   const name = el("name").value.trim();
+  if (typed) {
+    phone = el("typed").value.trim();
+    if (!/^[0-9 +]{8,20}$/.test(phone)) { say("សូមសរសេរលេខទូរស័ព្ទ\nPlease write your phone number"); el("typed").focus(); return; }
+  }
+  if (!phone) { say("សូមផ្ទៀងផ្ទាត់លេខទូរស័ព្ទសិន\nPlease verify your phone first"); verify(); return; }
   if (!name) { say("សូមសរសេរឈ្មោះអ្នកយក\nPlease write a name"); el("name").focus(); return; }
   const lines = MENU.map((d, i) => count[i] ? `${count[i]} x ${d.km}` : "").filter(Boolean);
-  const text = `ការកុម្ម៉ង់ · ${name}\n${lines.join("\n")}\nសរុប ${money(total())}`;
-  if (sheet) return save(name, "telegram").then(done => {
-    if (demo && done) setTimeout(() => parent.postMessage({ order: text, number: done.number }, location.origin), 1200);
+  const text = `ការកុម្ម៉ង់ · ${name}\n${phone}\n${lines.join("\n")}\nសរុប ${money(total())}`;
+  if (sheet) return save(name, tg ? "telegram" : "sample").then(done => {
+    if (demo && done) setTimeout(() => parent.postMessage({ order: text, name, phone, number: done.number }, location.origin), 1200);
   });
-  if (demo) return parent.postMessage({ order: text }, location.origin);
+  if (demo) return parent.postMessage({ order: text, name, phone }, location.origin);
   if (!shop) return say("ហាងនឹងទទួលសារនេះ · The shop will receive this message:\n\n" + text, true);
   const link = `https://t.me/${shop}?text=${encodeURIComponent(text)}`;
   tg ? tg.openTelegramLink(link) : window.open(link, "_blank", "noopener");
@@ -110,7 +144,7 @@ async function save(name, from) {
   say("កំពុងបញ្ជូន… · Sending…");
   try {
     const items = MENU.map((d, i) => ({ id: d.id, quantity: count[i] })).filter(l => l.quantity);
-    const done = await (await fetch(sheet, { method: "POST", body: JSON.stringify({ name, items, from }) })).json();
+    const done = await (await fetch(sheet, { method: "POST", body: JSON.stringify({ name, phone, proof, items, from }) })).json();
     if (!done.ok) { say("សូមពិនិត្យម្តងទៀត\n" + done.error); return; }
     [...el("list").children].forEach((row, i) => change(i, -count[i], row));
     say(`ហាងទទួលបានហើយ · Order #${done.number}\n${name} · ${money(done.total)}`, true);
