@@ -63,7 +63,7 @@ function cafe(mark) {
 function systemMap(marks = [], who = ["ភ្ញៀវ", "Customer"]) {
   const node = (id, pic, name, sub) => `<div class="nd ${marks.includes(id) ? "on" : ""}">${icon(pic)}<b>${name}</b><small>${sub}</small></div>`;
   return `<div class="sys">
-    <div class="top3"><div class="nd">${icon("phone")}<b>${who[0]}</b><small>${who[1]}</small></div><i>→</i>${node("domain", "home", "Domain", "ឈ្មោះគេហទំព័រ")}<i>→</i>${node("firewall", "shield", "Security", "Firewall + HTTPS")}</div>
+    <div class="top3"><div class="nd">${icon("phone")}<b>${who[0]}</b><small>${who[1]}</small></div><i>→</i>${node("domain", "home", "Domain", "ឈ្មោះ Website")}<i>→</i>${node("firewall", "shield", "Security", "Firewall + HTTPS")}</div>
     <i class="dn">↓</i>
     <div class="hst ${marks.includes("hosting") ? "on" : ""}">
       <div class="hl">${icon("server")}<b>Hosting + Server</b><small>បើក 24 ម៉ោង</small></div>

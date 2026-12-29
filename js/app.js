@@ -115,9 +115,9 @@ function homePage() {
   return `
   <section class="hero">
     <div class="intro">
-      <h1>${pair("គេហទំព័រជាមួយ AI", "Website with AI Course")}</h1>
+      <h1>${pair("Website ជាមួយ AI", "Website with AI Course")}</h1>
       <p>${pair("សម្រាប់ម្ចាស់អាជីវកម្ម CEO ក្រុមគ្រប់គ្រង និងអ្នកចង់បង្កើតបច្ចេកវិទ្យាដោយ AI តែគ្មានមូលដ្ឋាន IT។", "For business owners, CEOs, management teams, and people who want to build technology with AI but have no IT background.")}</p>
-      <p>${pair("ចុចជំហាននីមួយៗ ដើម្បីមើលហាងកាហ្វេមួយ ក្លាយជាគេហទំព័រ។", "Tap each step to see a cafe become a website.")}</p>
+      <p>${pair("ចុចជំហាននីមួយៗ ដើម្បីមើលហាងកាហ្វេមួយ ក្លាយជា Website។", "Tap each step to see a cafe become a website.")}</p>
     </div>
     <div class="stage vis" data-step="5">
       <div class="url">${icon("shield")}<span></span></div>
@@ -135,7 +135,7 @@ function homePage() {
   <section class="page" id="lesson-list">
     <h2>${pair(`${LESSONS.length} មេរៀន`, `${LESSONS.length} lessons`)}</h2>
     <div class="lessons">${groups.map(g => `<div class="group ${g.step}">${stepTag(g.step)}<ol>${g.items.map(lessonRow).join("")}</ol></div>`).join("")}</div>
-    <h2>${pair("ដំណើរការធ្វើគេហទំព័រ 3 ប្រភេទ", "How 3 kinds of website are made")}</h2>${kindDoors()}
+    <h2>${pair("ដំណើរការធ្វើ Website 3 ប្រភេទ", "How 3 kinds of website are made")}</h2>${kindDoors()}
   </section>`;
 }
 
@@ -324,7 +324,7 @@ const kindDoors = () => `<ul class="kind-doors">${KINDS.map(k => `<li><a href="#
 
 // The part of the process that a lesson explains, under its slides. Lesson 8 does all of it, lesson 9 puts it in Telegram.
 function lessonProcess(n) {
-  const title = `<h2>${pair("ដំណើរការធ្វើគេហទំព័រ", "How the website is made")}</h2>`;
+  const title = `<h2>${pair("ដំណើរការធ្វើ Website", "How the website is made")}</h2>`;
   const part = PROCESS.find(x => x.lesson === n);
   if (n === 9) return `${title}<h3 class="part-title">${both(TELEGRAM.title)}</h3>${stepList(TELEGRAM, TELEGRAM)}`;
   if (!part) return title + kindDoors();
@@ -334,7 +334,7 @@ function lessonProcess(n) {
     <a class="door" href="#process-${kind.id}">${icon("route")}<span>${pair(`មើលដំណើរការទាំងអស់៖ ${kind.name}`, `See the whole process: ${kind.name}`)}</span><i>→</i></a>`;
 }
 
-const processList = () => `<section class="page"><h1>${pair("ដំណើរការធ្វើគេហទំព័រ", "How a website is made")}</h1>
+const processList = () => `<section class="page"><h1>${pair("ដំណើរការធ្វើ Website", "How a website is made")}</h1>
   <p class="lead">${pair("ជ្រើស 1 ប្រភេទ ដើម្បីមើលគ្រប់ជំហាន។", "Choose one kind to see every step.")}</p>${kindDoors()}
   <a class="door more" href="#lesson-9">${icon("chat")}<span>${both(TELEGRAM.title)}</span><i>→</i></a></section>`;
 

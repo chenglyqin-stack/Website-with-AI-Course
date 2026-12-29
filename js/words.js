@@ -18,12 +18,12 @@ const WORDS = [
       ["AI ធ្វើតាមអ្វីដែលអ្នកសរសេរ។ វាមិនដឹងអ្វីដែលអ្នកមិនបានប្រាប់។", "The AI works from what you write. It does not know what you leave out."],
       ["Prompt ច្បាស់ បានលទ្ធផលត្រូវ ហើយកែតិច។", "A clear prompt gives the right result with fewer changes."]],
     say: ["ខ្ញុំលក់កាហ្វេ។ បុគ្គលិកការិយាល័យតែងតែរង់ចាំជួរយូរ។ ខ្ញុំចង់ឱ្យគេអាចកុម្ម៉ង់មុន។", "I sell coffee. Office staff often wait in a long line. I want them to be able to order first."],
-    vis: `<div class="kw"><div class="bad">{{i:chat}}<b>✕ {{t:«ធ្វើគេហទំព័រឱ្យខ្ញុំ»|“Make me a website”}}</b></div><div class="good">{{i:chat}}<b>✓ {{t:«ខ្ញុំលក់អ្វី ឱ្យអ្នកណា ហើយគេត្រូវធ្វើអ្វី»|“What I sell, to whom, and what they should do”}}</b></div></div>`
+    vis: `<div class="kw"><div class="bad">{{i:chat}}<b>✕ {{t:«ធ្វើ Website ឱ្យខ្ញុំ»|“Make me a website”}}</b></div><div class="good">{{i:chat}}<b>✓ {{t:«ខ្ញុំលក់អ្វី ឱ្យអ្នកណា ហើយគេត្រូវធ្វើអ្វី»|“What I sell, to whom, and what they should do”}}</b></div></div>`
   },
   {
-    id: "bug", group: "ai", en: "Bug", km: "កំហុសក្នុងគេហទំព័រ",
+    id: "bug", group: "ai", en: "Bug", km: "កំហុសក្នុង Website",
     about: [
-      ["កំហុសដែលធ្វើឱ្យគេហទំព័រដំណើរការមិនត្រូវ។", "A mistake that makes the website work the wrong way."],
+      ["កំហុសដែលធ្វើឱ្យ Website ដំណើរការមិនត្រូវ។", "A mistake that makes the website work the wrong way."],
       ["ត្រូវរកវាមុនភ្ញៀវ។ ប្រាប់ AI ថាអ្នកចុចអ្វី ហើយឃើញអ្វី។", "Find it before customers do. Tell the AI what you pressed and what you saw."],
       ["Bug 1 អាចធ្វើឱ្យតម្លៃខុស ឬបាត់ការកុម្ម៉ង់។", "One bug can give a wrong price or lose an order."]],
     say: ["ខ្ញុំចុចប៊ូតុងកុម្ម៉ង់ ហើយមិនឃើញអ្វីទេ។ សូមប្រាប់មូលហេតុសិន ចាំកែ។", "I pressed the order button and nothing happened. Tell me the cause first, then fix it."],
@@ -42,7 +42,7 @@ const WORDS = [
     id: "header-menu", group: "parts", en: "Header + Menu", km: "ក្បាលទំព័រ និងម៉ឺនុយ",
     about: [
       ["ផ្នែកខាងលើនៃទំព័រ៖ ឈ្មោះ logo និងតំណទៅផ្នែកផ្សេងៗ។", "The top of the page: name, logo and links to each part."],
-      ["ភ្ញៀវដឹងភ្លាមថាជាគេហទំព័ររបស់អ្នកណា ហើយចុចទៅកន្លែងដែលចង់បាន។", "People see whose website it is and go where they want."],
+      ["ភ្ញៀវដឹងភ្លាមថាជា Website របស់អ្នកណា ហើយចុចទៅកន្លែងដែលចង់បាន។", "People see whose website it is and go where they want."],
       ["រកមិនឃើញ ភ្ញៀវចាកចេញ។ ដាក់តំណតែ 3 ដល់ 5។", "If people cannot find it, they leave. Keep it to 3 to 5 links."]],
     say: ["ដាក់ឈ្មោះហាង និងម៉ឺនុយ 3 នៅខាងលើ។", "Put the shop name and 3 menu links at the top."],
     vis: `<div class="fr pc" data-w="1000"><div class="fi">{{cafe:header}}</div></div>`
@@ -95,7 +95,7 @@ const WORDS = [
   {
     id: "responsive", group: "responsive", en: "Responsive", km: "បត់បែនតាមអេក្រង់",
     about: [
-      ["គេហទំព័រតែ 1 ដែលប្តូរប្លង់តាមទំហំអេក្រង់។", "One website that changes its layout to fit the screen."],
+      ["Website តែ 1 ដែលប្តូរប្លង់តាមទំហំអេក្រង់។", "One website that changes its layout to fit the screen."],
       ["ភ្ញៀវប្រើទូរស័ព្ទ ថេប្លេត និងកុំព្យូទ័រ។", "Customers use phones, tablets and computers."],
       ["មិន Responsive អក្សរតូច ចុចពិបាក ហើយភ្ញៀវចាកចេញ។", "Without it, text is tiny, buttons are hard to tap, and people leave."]],
     say: ["ធ្វើឱ្យ Responsive៖ ទូរស័ព្ទ ថេប្លេត និងកុំព្យូទ័រ។", "Make it responsive: phone, tablet and computer."],
@@ -125,7 +125,7 @@ const WORDS = [
       ["ការសាកលើទូរស័ព្ទពិត មុនឱ្យភ្ញៀវប្រើ។", "Trying it on a real phone before customers do."],
       ["រូបក្នុងកុំព្យូទ័រ មិនដូចទូរស័ព្ទពិតទាំងស្រុងទេ។", "A preview on a computer is not the same as a real phone."],
       ["អ្នកឃើញកំហុសមុនភ្ញៀវ។", "You see the mistake before your customers."]],
-    say: ["ពិនិត្យគេហទំព័រនេះនៅ 390, 768 និង 1280 px ហើយប្រាប់អ្វីដែលខូច។", "Check this website at 390, 768 and 1280 px and tell me what breaks."],
+    say: ["ពិនិត្យ Website នេះនៅ 390, 768 និង 1280 px ហើយប្រាប់អ្វីដែលខូច។", "Check this website at 390, 768 and 1280 px and tell me what breaks."],
     vis: `<div class="ck"><div>{{i:phone}}<b>{{t:បើកលើទូរស័ព្ទ ហើយកុម្ម៉ង់ម្តង|Open it on a phone and order once}}</b><span class="bx"></span></div><div>{{i:tablet}}<b>{{t:បង្វិលអេក្រង់ផ្តេក|Turn the screen sideways}}</b><span class="bx"></span></div><div>{{i:computer}}<b>{{t:លើកុំព្យូទ័រ អូសបង្អួចឱ្យតូច|On a computer, make the window narrow}}</b><span class="bx"></span></div><div>{{i:eye}}<b>{{t:អានបានដោយមិនពង្រីក|You can read it without zooming}}</b><span class="bx"></span></div><div>{{i:share}}<b>{{t:មិនបាច់អូសទៅឆ្វេងស្តាំ|No sideways scrolling}}</b><span class="bx"></span></div><div>{{i:person}}<b>{{t:ចុចប៊ូតុងបានដោយមេដៃ|Buttons work with a thumb}}</b><span class="bx"></span></div></div>`
   },
   {
@@ -149,7 +149,7 @@ const WORDS = [
   {
     id: "font", group: "look", en: "Font", km: "ពុម្ពអក្សរ",
     about: [
-      ["រចនាប័ទ្មអក្សរដែលប្រើក្នុងគេហទំព័រ។", "The style of letters on the website."],
+      ["រចនាប័ទ្មអក្សរដែលប្រើក្នុង Website។", "The style of letters on the website."],
       ["អក្សរខ្មែរត្រូវការចន្លោះបន្ទាត់ច្រើន កុំឱ្យស្រៈជាន់គ្នា។", "Khmer needs more space between lines, so the vowels do not touch."],
       ["អានមិនងាយ ភ្ញៀវមិនអាន។ ប្រើតែ 1 ឬ 2 Font។", "If it is hard to read, people do not read it. Use 1 or 2 fonts."]],
     say: ["អក្សរខ្មែរធំជាងនេះ ហើយបន្ថែមចន្លោះបន្ទាត់។", "Make the Khmer text bigger, with more space between lines."],
@@ -176,7 +176,7 @@ const WORDS = [
   {
     id: "2-languages", group: "look", en: "2 languages", km: "2 ភាសា",
     about: [
-      ["គេហទំព័រ 1 មានភាសាខ្មែរ និងអង់គ្លេស។", "One website in Khmer and English."],
+      ["Website 1 មានភាសាខ្មែរ និងអង់គ្លេស។", "One website in Khmer and English."],
       ["ភ្ញៀវខ្មែរ និងភ្ញៀវបរទេស អានបានទាំងពីរ។", "Both Khmer and foreign customers can read it."],
       ["ពិនិត្យទាំង 2 ភាសា ព្រោះតម្លៃត្រូវដូចគ្នា។", "Check both, because the prices must match."]],
     say: ["បន្ថែមប៊ូតុងប្តូរភាសា ខ្មែរ និងអង់គ្លេស។", "Add a button to switch between Khmer and English."],
@@ -185,28 +185,28 @@ const WORDS = [
   {
     id: "design-diagram", group: "behind", en: "Design Diagram", km: "គំនូសប្រព័ន្ធ",
     about: [
-      ["រូប 1 ដែលបង្ហាញផ្នែកទាំងអស់នៃគេហទំព័រ និងរបៀបភ្ជាប់គ្នា។", "One picture of every part of the website and how they connect."],
+      ["រូប 1 ដែលបង្ហាញផ្នែកទាំងអស់នៃ Website និងរបៀបភ្ជាប់គ្នា។", "One picture of every part of the website and how they connect."],
       ["AI និងក្រុមការងារ យល់ប្រព័ន្ធដូចគ្នា មុនបង្កើត។", "The AI and your team understand the same system before building."],
-      ["កែរូបលឿនជាងកែគេហទំព័រ។", "Changing a picture is faster than changing a website."]],
+      ["កែរូបលឿនជាងកែ Website។", "Changing a picture is faster than changing a website."]],
     say: ["គូរ Design Diagram។ អ្វីត្រូវការឥឡូវ អ្វីមិនទាន់?", "Draw the design diagram. What is needed now, what is not yet?"],
     vis: `{{sys:domain,frontend,hosting,github}}<p class="src">{{t:ពណ៌ទឹកក្រូច៖ ត្រូវការឥឡូវ សម្រាប់ទំព័រសាមញ្ញ|Orange: needed now, for a simple page}}</p>`
   },
   {
-    id: "domain", group: "behind", en: "Domain", km: "ឈ្មោះគេហទំព័រ",
+    id: "domain", group: "behind", en: "Domain", km: "ឈ្មោះ Website",
     about: [
-      ["ឈ្មោះគេហទំព័រ ដូចជា myshop.com។", "The website’s name, such as myshop.com."],
-      ["ភ្ញៀវវាយឈ្មោះនេះ ដើម្បីបើកគេហទំព័រ។", "People type it to open the website."],
+      ["ឈ្មោះ Website ដូចជា myshop.com។", "The website’s name, such as myshop.com."],
+      ["ភ្ញៀវវាយឈ្មោះនេះ ដើម្បីបើក Website។", "People type it to open the website."],
       ["ចុះឈ្មោះក្នុងនាមអ្នក ហើយបង់មុនផុតកំណត់រាល់ឆ្នាំ។", "Register it in your own name and pay every year before it expires."]],
     say: ["ខ្ញុំទិញ domain រួចហើយ។ ប្រាប់ខ្ញុំម្តងមួយជំហាន ដើម្បីភ្ជាប់វា។", "I bought a domain. Tell me one step at a time how to connect it."],
     vis: `{{sys:domain}}`
   },
   {
-    id: "hosting-server", group: "behind", en: "Hosting + Server", km: "សេវាដាក់គេហទំព័រ",
+    id: "hosting-server", group: "behind", en: "Hosting + Server", km: "សេវាដាក់ Website",
     about: [
-      ["Hosting ជាសេវាដែលដាក់គេហទំព័រលើ Server។ Server ជាកុំព្យូទ័រដែលបើក 24 ម៉ោង។", "Hosting is a service that keeps the website on a server. A server is a computer that runs 24 hours."],
-      ["ភ្ញៀវបើកគេហទំព័របាន ទោះកុំព្យូទ័ររបស់អ្នកបិទ។", "People can open the website even when your computer is off."],
+      ["Hosting ជាសេវាដែលដាក់ Website លើ Server។ Server ជាកុំព្យូទ័រដែលបើក 24 ម៉ោង។", "Hosting is a service that keeps the website on a server. A server is a computer that runs 24 hours."],
+      ["ភ្ញៀវបើក Website បាន ទោះកុំព្យូទ័ររបស់អ្នកបិទ។", "People can open the website even when your computer is off."],
       ["ជ្រើសឱ្យត្រូវនឹងតម្រូវការ ដើម្បីកុំបង់លើស។", "Choose what fits your need, so you do not overpay."]],
-    say: ["គេហទំព័រនេះត្រូវការ hosting បែបណា? តម្លៃប៉ុន្មានក្នុងមួយខែ?", "What kind of hosting does this website need? How much per month?"],
+    say: ["Website នេះត្រូវការ hosting បែបណា? តម្លៃប៉ុន្មានក្នុងមួយខែ?", "What kind of hosting does this website need? How much per month?"],
     vis: `{{sys:hosting}}`
   },
   {
@@ -224,7 +224,7 @@ const WORDS = [
       ["កន្លែងរក្សាទុកទិន្នន័យ៖ ផលិតផល ការកុម្ម៉ង់ ភ្ញៀវ ស្តុក។", "The place that stores the data: products, orders, customers, stock."],
       ["បិទទំព័រ ទិន្នន័យនៅដដែល។", "Close the page and the data stays."],
       ["អ្នកដឹងការលក់ និងស្តុកភ្លាមៗ។ Google Sheets អាចប្រើជា Database ឥតគិតថ្លៃ។", "You know sales and stock at once. Google Sheets can be a free database."]],
-    say: ["គេហទំព័រនេះចាំអ្វីខ្លះ? តើត្រូវការ database ឬទេ?", "What does this website remember? Does it need a database?"],
+    say: ["Website នេះចាំអ្វីខ្លះ? តើត្រូវការ database ឬទេ?", "What does this website remember? Does it need a database?"],
     vis: `{{sys:database}}`
   },
   {
@@ -287,7 +287,7 @@ const WORDS = [
       ["Firewall រារាំងការចូលដែលមានគ្រោះថ្នាក់។ HTTPS ការពារព័ត៌មានពេលផ្ញើ។", "A firewall blocks harmful visits. HTTPS protects data while it is sent."],
       ["ភ្ញៀវផ្ញើឈ្មោះ និងលេខទូរស័ព្ទមកអ្នក។", "Customers send you their name and phone number."],
       ["អាសយដ្ឋានត្រូវចាប់ផ្តើមដោយ https://។", "The address must start with https://."]],
-    say: ["ប្រើ /cohub-security ពិនិត្យគេហទំព័ររបស់ខ្ញុំ។", "Use /cohub-security to check my website."],
+    say: ["ប្រើ /cohub-security ពិនិត្យ Website របស់ខ្ញុំ។", "Use /cohub-security to check my website."],
     vis: `{{sys:firewall}}`
   },
   {
@@ -302,10 +302,10 @@ const WORDS = [
   {
     id: "publish", group: "online", en: "Publish", km: "ដាក់អនឡាញ",
     about: [
-      ["ដាក់ឯកសារគេហទំព័រលើ Hosting ហើយបានតំណ 1។", "Putting the website files on hosting, which gives you a link."],
+      ["ដាក់ឯកសារ Website លើ Hosting ហើយបានតំណ 1។", "Putting the website files on hosting, which gives you a link."],
       ["ឯកសារក្នុងកុំព្យូទ័ររបស់អ្នក ភ្ញៀវមើលមិនឃើញ។", "Customers cannot see a file on your computer."],
       ["ពិនិត្យមុនដាក់ ព្រោះអ្នកណាក៏បើកបាន។", "Check first, because anyone can open it."]],
-    say: ["រៀបចំគេហទំព័រជាឯកសារ index.html តែមួយ សម្រាប់ដាក់អនឡាញ។", "Prepare the website as one index.html file, ready to publish."],
+    say: ["រៀបចំ Website ជាឯកសារ index.html តែមួយ សម្រាប់ដាក់អនឡាញ។", "Prepare the website as one index.html file, ready to publish."],
     vis: `<div class="stp"><div><em>1</em>{{i:upload}}<b>{{t:ទាញយកឯកសារ index.html ពី Claude|Download index.html from Claude}}</b></div><div><em>2</em>{{i:share}}<b>{{t:អូសវាទៅ cloudflare.com/drop|Drag it to cloudflare.com/drop}}</b></div><div><em>3</em>{{i:person}}<b>{{t:ចុច Claim ក្នុង 60 នាទី ដើម្បីរក្សាទុក|Press Claim within 60 minutes to keep it}}</b></div><div><em>4</em>{{i:phone}}<b>{{t:បើកតំណលើទូរស័ព្ទ|Open the link on a phone}}</b></div></div>`
   },
   {
@@ -324,7 +324,7 @@ const WORDS = [
       ["ភ្ញៀវថ្មីរកឃើញអ្នក។", "New customers can find you."],
       ["ចំណងជើង និងរូបល្អ មានគេចុចច្រើនជាង។", "A good title and picture get more clicks."]],
     say: ["ដាក់ចំណងជើង ការពិពណ៌នា និងរូបសម្រាប់ចែករំលែក។", "Add a title, a description and a picture for sharing."],
-    vis: `<div class="find"><div class="gg">{{i:search}}<div><u>Kafe Sample · កាហ្វេនៅភ្នំពេញ</u><small>កាហ្វេឆុងថ្មីៗ។ កុម្ម៉ង់មុន មកដល់យកបានភ្លាម។</small></div></div><div class="tg"><img src="img/coffee.jpg" alt=""><b>Kafe Sample</b><small>កុម្ម៉ង់កាហ្វេមុន</small></div><div class="gg">{{i:pin}}<div><u>Google Maps</u><small>{{t:ដាក់តំណគេហទំព័រក្នុងទំព័រហាង|Add your website link to the shop’s page}}</small></div></div></div>`
+    vis: `<div class="find"><div class="gg">{{i:search}}<div><u>Kafe Sample · កាហ្វេនៅភ្នំពេញ</u><small>កាហ្វេឆុងថ្មីៗ។ កុម្ម៉ង់មុន មកដល់យកបានភ្លាម។</small></div></div><div class="tg"><img src="img/coffee.jpg" alt=""><b>Kafe Sample</b><small>កុម្ម៉ង់កាហ្វេមុន</small></div><div class="gg">{{i:pin}}<div><u>Google Maps</u><small>{{t:ដាក់តំណ Website ក្នុងទំព័រហាង|Add your website link to the shop’s page}}</small></div></div></div>`
   },
   {
     id: "speed", group: "online", en: "Speed / lag", km: "ល្បឿន និងការគាំង",
@@ -333,7 +333,7 @@ const WORDS = [
       ["គោលដៅ៖ ឃើញមាតិកាធំក្នុង 2.5 វិនាទី។", "Goal: the main content shows within 2.5 seconds."],
       ["យឺត ភ្ញៀវចាកចេញ។ មូលហេតុញឹកញាប់គឺរូបធំពេក។", "If it is slow, people leave. Photos that are too big are the usual cause."]],
     say: ["បង្រួមរូបទាំងអស់ឱ្យតូចជាង 300 KB ដោយមិនបាត់ភាពច្បាស់។", "Make every photo smaller than 300 KB and keep it sharp."],
-    vis: `<div class="spd"><div class="bad"><b>5 MB</b><div class="ld"><s style="width:100%"></s></div>{{t:រូបពីកាមេរ៉ាផ្ទាល់|Photo straight from the camera}}</div><div class="good"><b>0.2 MB</b><div class="ld"><s style="width:8%"></s></div>{{t:រូបបង្រួមសម្រាប់គេហទំព័រ|Photo made smaller for the web}}</div></div>`
+    vis: `<div class="spd"><div class="bad"><b>5 MB</b><div class="ld"><s style="width:100%"></s></div>{{t:រូបពីកាមេរ៉ាផ្ទាល់|Photo straight from the camera}}</div><div class="good"><b>0.2 MB</b><div class="ld"><s style="width:8%"></s></div>{{t:រូបបង្រួមសម្រាប់ Website|Photo made smaller for the web}}</div></div>`
   },
   {
     id: "order-pay", group: "online", en: "Order + Pay", km: "កុម្ម៉ង់ និងបង់ប្រាក់",
@@ -363,12 +363,12 @@ const WORDS = [
     vis: `<img class="shot" src="img/steps/lesson-9-wide.jpg" alt="">`
   },
   {
-    id: "mini-app", group: "online", en: "Telegram Mini App", km: "គេហទំព័រក្នុង Telegram",
+    id: "mini-app", group: "online", en: "Telegram Mini App", km: "Website ក្នុង Telegram",
     about: [
-      ["គេហទំព័រដែលបើកនៅខាងក្នុង Telegram។", "A website that opens inside Telegram."],
+      ["Website ដែលបើកនៅខាងក្នុង Telegram។", "A website that opens inside Telegram."],
       ["ភ្ញៀវមើល និងកុម្ម៉ង់ ដោយមិនចេញពី Telegram។", "Customers look and order without leaving Telegram."],
-      ["អ្នកប្រើគេហទំព័រដែលមានស្រាប់ ហើយភ្ជាប់វាទៅ Bot។", "You use the website you already have and connect it to a bot."]],
-    say: ["យកគេហទំព័រដែលខ្ញុំភ្ជាប់ ធ្វើជា Telegram Mini App។", "Turn the website I attached into a Telegram Mini App."],
+      ["អ្នកប្រើ Website ដែលមានស្រាប់ ហើយភ្ជាប់វាទៅ Bot។", "You use the website you already have and connect it to a bot."]],
+    say: ["យក Website ដែលខ្ញុំភ្ជាប់ ធ្វើជា Telegram Mini App។", "Turn the website I attached into a Telegram Mini App."],
     vis: `<img class="shot" src="img/steps/lesson-9-tall.jpg" alt="">`
   }
 ];
